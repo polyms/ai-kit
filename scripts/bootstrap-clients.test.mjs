@@ -359,3 +359,24 @@ test('portable setup, feature-map, E2E and implementation distinguish drafts fro
   }
   assert.match(read('skills/code-review/SKILL.md'), /A clean review is a finding, not a merge instruction/)
 })
+
+
+test('portable implementation authority and visual evidence gates stay distinct', () => {
+  const read = path => readFileSync(join(repo, path), 'utf8')
+  const agents = read('AGENTS.md')
+  assert.match(agents, /only when implementation was requested and authorized/)
+  assert.doesNotMatch(agents, /spec packet with no blocking questions authorizes/)
+  const dev = read('skills/dev/SKILL.md')
+  assert.match(dev, /selects this workflow, not additional authority/)
+  assert.match(dev, /Stop dependent tests and\s+implementation/)
+  assert.match(dev, /Missing required rendered\s+evidence blocks readiness/)
+  const alternatives = read('skills/arch/DESIGN-IT-TWICE.md')
+  assert.match(alternatives, /Otherwise use separate\s+inline design passes/)
+  assert.match(alternatives, /never claim independent agents that did not run/)
+  assert.doesNotMatch(alternatives, /Spawn 3\+ sub-agents/)
+  const visual = read('skills/dev/visual-ship.md')
+  assert.match(visual, /A design-spec\s+visual reference describes the target; it is not evidence/)
+  assert.match(visual, /never relabel it as verification or waive a mandatory gate/)
+  assert.match(visual, /Source review may proceed with visual gaps recorded/)
+  assert.doesNotMatch(visual, /self-attested pass/)
+})

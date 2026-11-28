@@ -16,15 +16,16 @@ Do not ship a vertical slice that is correct in React but still using default un
 
 ## Default posture
 
-**Not ship-ready** until every hard check below passes. Claims without evidence do not
-count — cite visual-acceptance rows, a browser screenshot/snapshot, or an explicit gap
-list. Prefer finding **1–3 concrete visual issues** over a soft “looks fine.”
+**Not ship-ready** while a required check fails or lacks the evidence it needs. Cite actual
+evidence for each result and record gaps separately; a checklist row or gap list is not proof.
+Prefer concrete visual issues over a soft "looks fine"; do not manufacture findings.
 
 ## Evidence (required for UI slices)
 
-Capture proof for the primary journey the slice ships. Prefer tools already in the
-session (browser MCP snapshot/screenshot, existing Playwright, or design-spec visual
-reference). Do not invent a new E2E harness for a one-slice change.
+Capture proof for the primary journey the slice ships. Prefer available browser tools, existing
+Playwright, or authorized matching rendered evidence from the target build and state. A design-spec
+visual reference describes the target; it is not evidence of the implemented result. Do not invent
+a new E2E harness for a one-slice change.
 
 | Surface      | What to capture                                                   |
 | ------------ | ----------------------------------------------------------------- |
@@ -38,27 +39,33 @@ reference). Do not invent a new E2E harness for a one-slice change.
 ```markdown
 ## Visual evidence
 
-- Desktop in project-approved theme: [path or "browser snapshot — HH:MM"]
-- Mobile: [n/a | path]
-- Interaction: [what changed — before/after]
-- Spec rows: [IDs pass/fail]
-- Issues found: [1–3 concrete | none]
+- Target: [revision/build, environment, observed state]
+- Desktop in project-approved theme: [evidence ref | unverified]
+- Mobile: [evidence ref | unverified | n/a with reason]
+- Interaction: [before/after evidence | unverified]
+- Spec rows: [ID, result, evidence type/ref]
+- Issues found: [concrete findings | none observed in checked scope]
+- Residual risk: [unverified checks, policy and authorized acceptance if any]
 ```
 
-Default to **needs work** if evidence is missing or any hard check fails.
+### Evidence types and missing capture
 
-### No capture tool available
+- **Rendered verification:** observed target UI evidence matching the revision/build and relevant
+  state, theme and viewport. A DOM snapshot alone cannot prove pixel-level composition or contrast.
+- **Static inspection:** source-backed checks such as token references, component mapping or absence
+  of invented content. It does not establish actual layout, appearance or interaction.
+- **Visual unverified:** a rendered check has no suitable evidence. Record it as unverified, not
+  passed, even when source inspection looks correct.
+- **Accepted residual risk:** the authorized owner explicitly accepts a particular evidence gap
+  when project policy permits that exception. Record scope, decision and remaining uncertainty;
+  never relabel it as verification or waive a mandatory gate.
 
-If none of the three evidence sources (browser MCP, existing Playwright, design-spec visual
-reference) is available in this session, do not silently default to **needs work** forever.
-Stop once and ask the user: attach a capture tool, or approve a self-attested pass for this
-session.
-
-If the user approves self-attesting: verify each hard check by reading code (class names,
-computed values, diffed against spec) instead of a screenshot. Mark the evidence log
-`self-attested — no capture tool in session (user-confirmed)` instead of a path/snapshot ref.
-This approval holds for **every remaining UI slice in the current session** — do not re-ask
-per slice. A new session re-asks from scratch.
+If capture is unavailable, use matching existing evidence if accessible, then perform useful
+static checks and report the rendered gaps. Continue independent authorized work, including
+source review, instead of repeatedly asking for a capture tool or approval. Request missing
+evidence or a policy-permitted risk decision only when it blocks the requested outcome.
+Reuse a still-applicable explicit decision for the same scope and evidence gap; do not assume
+blanket approval for later slices or other builds.
 
 ## Hard checks (before done)
 
@@ -70,7 +77,8 @@ per slice. A new session re-asks from scratch.
 - [ ] adopted project components used where mapped; otherwise accessible semantic controls
 - [ ] Compared to spec **visual reference** URL — composition tier in the same ballpark; gaps
       listed if not
-- [ ] Evidence log filled — hard checks traced to screenshot, snapshot, or visual-acceptance IDs
+- [ ] Evidence log filled — applicable checks traced to matching evidence; unverified rows and
+      any policy-permitted exceptions explicitly distinguished
 
 ## Visual acceptance section
 
@@ -80,5 +88,7 @@ If missing, still run hard checks above and note the gap in handoff.
 
 ## Handoff
 
-UI slice is not ready for `/code-review` until visual ship passes with an evidence log.
-Spec-only functional review will miss “styles very bad.”
+Source review may proceed with visual gaps recorded; it cannot substitute for rendered verification.
+Do not declare the slice shipped or ready for approval while a required visual gate remains
+unverified or failed. Where policy permits an exception to a nonmandatory check, report the
+accepted residual risk separately. Spec-only functional review does not establish visual quality.
