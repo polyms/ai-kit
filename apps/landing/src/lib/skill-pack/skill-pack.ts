@@ -65,6 +65,7 @@ export const REQS_REFERENCE_PATHS = [
 export const WORK_ARTIFACT_STANDARD = 'docs/agents/work-artifact-standard.md'
 
 export const WORK_SKILL_PATHS = {
+  polish: ['skills/polish/SKILL.md'],
   research: [
     'skills/research/SKILL.md',
     'skills/research/research-template.md',
@@ -224,6 +225,7 @@ const MANUAL_ENGINEERING_SKILLS: readonly EngineeringSkillName[] = ['setup', 'cr
 export type WorkSkillName = keyof typeof WORK_SKILL_PATHS
 
 export const WORK_REFERENCE_PATHS: Partial<Record<WorkSkillName, readonly string[]>> = {
+  polish: ['docs/agents/client-compatibility.md', PORTABLE_SKILL_STANDARD],
   docs: [...DOCS_REFERENCE_PATHS, PORTABLE_SKILL_STANDARD],
   research: ['docs/agents/client-compatibility.md', PORTABLE_SKILL_STANDARD],
   business: ['docs/agents/client-compatibility.md', PORTABLE_SKILL_STANDARD],
@@ -248,7 +250,7 @@ export type SkillInvocationPolicy = {
 export function skillInvocationPolicy(name: SkillPackName): SkillInvocationPolicy {
   const explicitIntent = isEngineeringSkill(name) && MANUAL_ENGINEERING_SKILLS.includes(name)
   return {
-    nativeInvocation: explicitIntent || name === 'reqs' || name === 'design' || name === 'docs' ? 'explicit' : 'model',
+    nativeInvocation: explicitIntent || name === 'reqs' || name === 'design' || name === 'polish' || name === 'docs' ? 'explicit' : 'model',
     mcpSelection: explicitIntent ? 'explicit-intent' : 'intent',
   }
 }
@@ -261,6 +263,7 @@ const PACK_DESCRIPTIONS: Record<SkillPackName, string> = {
   'e2e': "Browser automation harness, journey tests, flake elimination and CI sharding",
   reqs: 'Requirements discovery, enterprise and lean PRDs, stories and authorized publication',
   design: 'UI design specifications with optional Polyms UI Kit references',
+  polish: 'Targeted visual refinement of existing UI with scope preservation and before/after evidence',
   research: 'Evidence-based research and comparative analysis',
   business: 'Business cases, pricing, costs and decision analysis',
   docs: 'Business and technical documentation',

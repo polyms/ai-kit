@@ -34,6 +34,10 @@ a `/ui-kit` invocation to finish the spec.
 
 **Boundary vs `/reqs`:** `/reqs` writes requirements and PRD — `/design` consumes PRD and produces UI spec. Do not rewrite product scope.
 
+**Boundary vs `/polish`:** Use `/polish` for direct visual refinement of an existing interface.
+Use `/design` for a new or revised design spec, or a formal audit without implementation.
+An explicitly selected `/design` audit retains its existing behavior.
+
 **Boundary vs `arch`:** `arch` is code module/seam shape — not visual design.
 
 **Upstream:** `/align` → `/reqs` → `/task` (optional) → `/design`.
