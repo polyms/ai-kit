@@ -3,8 +3,9 @@
 Skip this file on a `collab` inference brief or any codebase-first run — see **Codebase-first**
 in [SKILL.md](SKILL.md). Those runs do not ask these questions.
 
-Discovery script for `/reqs` when the problem statement or scope boundary is missing. Questions 1–9, then
-confirmation, then the behavior pass, then [enterprise-prd-template.md](enterprise-prd-template.md).
+Discovery guide for `/reqs` when the problem statement or scope boundary is missing. Select relevant
+questions, confirm new or changed material decisions, run the behavior pass only for unresolved
+material gaps, then use [enterprise-prd-template.md](enterprise-prd-template.md).
 
 Adapted from the interviews on
 [AI PRD Generator](https://thehuman2ai.com/product/prompts/prd-generator),
@@ -18,9 +19,11 @@ language / English thrift / no internal repo links on
 
 ## How to ask
 
-- One numbered question per turn. Do not paste the list. Skip a question the conversation already settled.
-- When the answer lacks a specific — who, how often, a number, an exclusion, a non-user — ask one
-  follow-up, then move on.
+- Treat the questions as a gap checklist, not a mandatory sequence. Reuse confirmed answers from
+  the current conversation or accessible approved sources. Ask one focused question or a small
+  coherent batch when several independent decisions genuinely need the user's input.
+- Follow up only when the missing detail materially affects scope, acceptance or the requested
+  outcome; otherwise keep it as an explicit unknown or assumption.
 - Record "no data yet" as the user said it. The gap becomes `[NEEDS CLARIFICATION]` in the draft. Do not
   invent a metric, a persona, or a deadline.
 - When question 7 or 8 opens a real technical fork, stop and tell the user to invoke `/align`. Do not offer
@@ -50,16 +53,16 @@ language / English thrift / no internal repo links on
 Restate, in one short block of **plain language a non-builder can follow**: product sentence, problem and who
 suffers, primary user, who is not a user, in scope (from the key actions), out of scope. Use the confirmed
 prose language from `docs/agents/language.md` — when that is Vietnamese, restate in Vietnamese (English
-thrift: no ordinary English sprinkled in). Ask the user to confirm.
+thrift: no ordinary English sprinkled in). Ask the user to confirm new or materially changed decisions; reuse confirmed unchanged scope.
 
-If the PRD author is unknown, ask for the name once in this same turn.
+If the PRD requires an author and one is unknown, ask only if necessary; otherwise mark it pending.
 
 Confirmation completes the Discovery Workflow in [SKILL.md](SKILL.md). Do not draft yet.
 
 ## Behavior pass
 
-Run from the PRD workflow, after confirmation. Gate: business rules, error behavior, stored data,
-integrations, or model-output behavior are still unknown. Same asking rules as above. "None" is a valid
+Run from the PRD workflow after applicable confirmation. Gate: material business rules, error
+behavior, stored data, integrations, or model-output behavior are still unknown. Same asking rules as above. "None" is a valid
 answer — delete the matching template subsection and note that deletion in the Appendix.
 
 1. What business rules apply? Push until the rule names a threshold, a role, or a time window. "Refunds need

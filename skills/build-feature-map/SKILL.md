@@ -91,19 +91,22 @@ shortcuts, drag-and-drop. It uses the same four H2s and is always last in the in
 **Goal:** One journey, up to three area files, a router skill, and a pointer. Stop there. A legacy
 Cursor package → [Layout](#layout) before writing files.
 
-1. Read routes, screens, and existing tests. Propose **one** user journey. Ask once: keep it, or
-   name another. Do not ask the user to list the app's features.
-2. Cut that journey into **at most three** areas — fewer when the journey has fewer surfaces. Show
-   the index lines. Ask once which line mixes two preconditions. Split a struck line while the
-   total stays at three. Leave the rest.
+1. Read routes, screens, existing tests and the supplied journey. Reuse a confirmed journey;
+   otherwise propose **one** and ask only if the choice is material. Do not ask the user to list
+   the app's features.
+2. Cut that journey into **at most three** areas — fewer when the journey has fewer surfaces.
+   Reuse confirmed area boundaries when applicable. Show the index lines and ask only about
+   material precondition ambiguity; split a struck line while the total stays at three.
 3. For each area, draft [feature-file-template.md](feature-file-template.md) from labels, routes,
-   and tests already in the repo. Show the draft. The user edits **Gotchas** and paths the harness
-   cannot drive. Retain the actual draft content before starting the next area; write the file only in authorized write mode.
+   and tests already in the repo. Reuse supplied gotchas and harness limits; present the draft
+   and ask only about material unresolved behavior. Retain the actual draft content before
+   starting the next area; write the file only in authorized write mode.
 4. Write `.agents/skills/<slug>/SKILL.md` from [repo-skill-template.md](repo-skill-template.md),
    replacing `{slug}`. Write `agents/openai.yaml` there with
    `policy: { allow_implicit_invocation: false }`. Write the index from
-   [index-template.md](index-template.md) with the areas in sweep order. Ask once for a harness
-   command; record `none` when there is no command.
+   [index-template.md](index-template.md) with the areas in sweep order. Reuse a confirmed harness
+   command or confirmed `none` from the pointer/setup. Ask only if unknown and relevant; never
+   invent or claim harness execution.
 5. Write `docs/agents/feature-map.md` from [pointer-template.md](pointer-template.md), replacing
    `{slug}`. Create the Cursor and Claude symlinks in [Layout](#layout) only for configured local clients with a supported route; otherwise record not applicable or pending.
 
@@ -140,8 +143,9 @@ untouched areas were not rewritten.
 2. A flow that crosses areas (sessions, shortcuts, drag-and-drop) goes in `journeys.md`. Create it
    when missing; otherwise add the flow to it. Any other surface gets its own `<area>.md`.
 3. Draft from [feature-file-template.md](feature-file-template.md) using labels, routes, and tests
-   already in the repo. Show the draft. The user edits **Gotchas** and paths the harness cannot
-   drive. Return the draft; write the file only in authorized write mode.
+   already in the repo. Reuse confirmed gotchas and harness limits. Present the draft and ask
+   only about material unresolved behavior. Return the draft; write the file only in authorized
+   write mode.
 4. Add one index line in sweep order. `journeys.md` stays last.
 
 **Completion criterion:** The proposed or verified new/extended area has the four H2s; exactly one index line was

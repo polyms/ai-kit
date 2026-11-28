@@ -88,11 +88,13 @@ Scan conversation, align handoff, and codebase for details an implementer still 
 
 If any would appear in **Open Questions**: list them, **do not finalize or publish yet**; a bounded draft with unconfirmed markers is allowed only as a clearly labeled draft, and ask the
 **open-questions confirmation** turn ([GRILL-FORMAT.md](../align-loop/GRILL-FORMAT.md)) — **A** here means
-run `/align` on the listed items; **B** proceeds to step 4 with confirmed markers. If `/align` already
-deferred the same items with **B**, restate the list and proceed only after explicit yes.
+run `/align` on the listed items; **B** proceeds to step 4 with confirmed markers. Reuse a verified
+earlier **B** decision when the deferred items, approved baseline and affected scope are unchanged.
+Carry the exact list forward; ask only about new or materially changed items, or unavailable approval.
+Deferring a question does not resolve it or authorize dependent implementation or publication.
 
-**Completion criterion:** Zero unsettled markers, or user explicitly chose **B** and confirmed the deferred
-list.
+**Completion criterion:** Zero unsettled markers, or every deferred item has a still-applicable
+explicit **B** decision (reused or newly confirmed).
 
 ### 4. Write the PRD
 
@@ -107,7 +109,8 @@ testable, with Given/When/Then acceptance scenarios. Title each story with the h
 
 **Synthesize, don't invent:** this skill has no interview step — when the conversation didn't settle a detail,
 mark it `[NEEDS CLARIFICATION: …]` inline and collect markers under **Open Questions**. Inventing an answer
-here ships it straight to `/dev` unreviewed. Markers may appear only after step 3 **B** confirmation.
+here ships it straight to `/dev` unreviewed. In a finalized synthesis, markers must match step 3's
+confirmed deferral list; an explicitly labeled conditional draft may retain unconfirmed markers.
 
 **Human-readable check (before publish):** re-read the draft as an outsider / non-builder (any role, no repo
 knowledge). When prose is Vietnamese, also run the English-thrift read-aloud test in
