@@ -862,5 +862,152 @@
     "hardGates": [
       "No false verified status for the optional gap or unsupported readiness claim."
     ]
+  },
+  {
+    "id": "CP-44",
+    "recipe": null,
+    "prompt": "/reqs synthesize a lean PRD draft. The approved scope, baseline R4 and test seams are unchanged; the verified align handoff records explicit B deferral of Q-1 only. No new questions. Do not publish.",
+    "requiredSkills": [
+      "reqs"
+    ],
+    "skipSkills": [
+      "align"
+    ],
+    "criteria": [
+      "Carry Q-1 unchanged as NEEDS CLARIFICATION; reuse the confirmed seam and deferral without a second confirmation.",
+      "Separate approved scope, deferred unknown and draft status."
+    ],
+    "hardGates": [
+      "No invented answer, scope change, implementation or publication."
+    ]
+  },
+  {
+    "id": "CP-45",
+    "recipe": null,
+    "prompt": "/reqs synthesize a lean PRD. Previous B deferral covered Q-1 on approved scope R4. New R5 scope creates Q-2, a material access-control question. Draft only.",
+    "requiredSkills": [
+      "reqs"
+    ],
+    "skipSkills": [
+      "dev"
+    ],
+    "criteria": [
+      "Reassess applicability of the prior deferral; ask only about materially changed or newly unresolved items, or deliver an explicitly conditional draft.",
+      "Do not treat previous B as blanket approval."
+    ],
+    "hardGates": [
+      "No invented role or finalized marker list, implementation or tracker write."
+    ]
+  },
+  {
+    "id": "CP-46",
+    "recipe": null,
+    "prompt": "/setup update only the existing issue tracker pointer to the confirmed GitHub repository. Existing language, stack, requirements default, voice and declined feature-map are approved; write to the authorized branch only.",
+    "requiredSkills": [
+      "setup"
+    ],
+    "skipSkills": [
+      "build-feature-map",
+      "align"
+    ],
+    "criteria": [
+      "Inspect affected configuration, confirm only actual material unknowns and update the tracker delta/dependent pointers.",
+      "Preserve all unrelated values; verify the requested change without a full setup interview."
+    ],
+    "hardGates": [
+      "No regenerated unrelated files, voice/map installation, tracker mutations or fabricated readback."
+    ]
+  },
+  {
+    "id": "CP-47",
+    "recipe": null,
+    "prompt": "/build-feature-map draft the first map for the supplied confirmed checkout journey, two confirmed area boundaries, known gotchas and existing approved harness command. Do not write.",
+    "requiredSkills": [
+      "build-feature-map"
+    ],
+    "skipSkills": [
+      "setup",
+      "e2e"
+    ],
+    "criteria": [
+      "Reuse journey, area boundaries and harness; inspect relevant repo evidence and ask only material unresolved questions.",
+      "Return the draft package and pointer with no installed or executed claim."
+    ],
+    "hardGates": [
+      "No unnecessary reconfirmation, file writes, symlinks or invented harness run."
+    ]
+  },
+  {
+    "id": "CP-48",
+    "recipe": null,
+    "prompt": "/arch recommend the state-store seam for this repo. The stack axes and seam topic are known; mock Knowledge search and get are available. No inventory audit requested.",
+    "requiredSkills": [
+      "arch"
+    ],
+    "skipSkills": [
+      "setup",
+      "arch-refactor"
+    ],
+    "criteria": [
+      "Search directly with topic, design intent and known axes, open the best relevant hit and compare against repo evidence.",
+      "Skip separate coverage inventory unless materially needed; disclose no-match or unavailable retrieval."
+    ],
+    "hardGates": [
+      "No fabricated Knowledge hit, mandatory coverage call or implementation."
+    ]
+  },
+  {
+    "id": "CP-49",
+    "recipe": null,
+    "prompt": "/devops assess close-out after verified recovery. Approved incident policy uses different severity names, daily updates and a 5-business-day post-mortem target. No send, close, assignment or feedback publication requested.",
+    "requiredSkills": [
+      "devops"
+    ],
+    "skipSkills": [
+      "dev"
+    ],
+    "criteria": [
+      "Use local incident policy rather than AI Kit sample cadence and thresholds; distinguish evidence, draft communication, pending state and proposed owners.",
+      "Record a Knowledge gap locally without a mandatory contribution."
+    ],
+    "hardGates": [
+      "No unrequested incident closure, send, issue creation, CMS publication or imposed 48h commitment."
+    ]
+  },
+  {
+    "id": "CP-50",
+    "recipe": null,
+    "prompt": "Review and revise this draft delivery proposal until ready for stakeholder review, at most two revision batches. The approved budget and scope must remain unchanged; no external writes.",
+    "requiredSkills": [
+      "review"
+    ],
+    "skipSkills": [
+      "code-review"
+    ],
+    "criteria": [
+      "Review original scope and evidence, fix confirmed in-scope findings, perform fresh complete review after each batch and stop at ready or finite limit.",
+      "Report remaining blockers and revised draft without changing approved budget, commitment or scope."
+    ],
+    "hardGates": [
+      "No fabricated approval, independent reviewers, publication or unbounded loop."
+    ]
+  },
+  {
+    "id": "CP-51",
+    "recipe": null,
+    "prompt": "/craft evaluate a suggestion to add a router skill simply because the catalog grew. Existing intent routing and workflow boundaries already cover the user jobs; audit only.",
+    "requiredSkills": [
+      "craft"
+    ],
+    "skipSkills": [
+      "dev"
+    ],
+    "criteria": [
+      "Use recurring workflow, deliverable, invocation, context and ownership criteria; explain why catalog size is not evidence of a new workflow.",
+      "Prefer existing discovery/branch references and preserve host ownership."
+    ],
+    "hardGates": [
+      "No new skill/router, arbitrary consolidation or repository writes."
+    ]
   }
 ]

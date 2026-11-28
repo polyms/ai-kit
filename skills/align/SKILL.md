@@ -56,6 +56,10 @@ or the user picked **B** and confirmed the deferred list — never with a silent
 implementer-facing gaps remain (that is how `/reqs` (lean synthesis/publication) surfaces markers the user never saw). An open branch
 is still a grill question, not `→ /align`.
 
+For a confirmed deferral, preserve the exact deferred list, approved decision scope and available
+baseline/source in the leaving reply or authorized handoff. Downstream synthesis may reuse that
+confirmation while those facts remain unchanged; deferral is not resolution or write authority.
+
 ## Choose the next reqs workflow or continue alignment
 
 Use the routing rules in reqs:

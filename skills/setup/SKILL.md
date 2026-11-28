@@ -32,7 +32,9 @@ See **Feature map publication** in that guide.
 
 ### 1. Explore
 
-Read what exists; don't assume:
+Read what exists; don't assume. For a targeted update, inspect only the affected configuration,
+its dependent pointers, and relevant project evidence. The full inventory below is for initial or
+broad setup:
 
 - Resolve the repository/provider from host context or `git remote -v` in a matching checkout.
 - Discover actual host tools and read `docs/agents/execution-profile.md` if accessible.
@@ -45,7 +47,8 @@ Read what exists; don't assume:
 - `.cursor/rules/agent-voice.mdc`, `.claude/rules/` — prior opt-in chat voice?
 
 **Completion criterion:** Current repo state documented; no assumptions about missing config;
-candidate stack axes listed from signals when detectable.
+candidate stack axes listed from signals when relevant and detectable. For targeted setup, the
+requested delta and relevant existing values are identified; unrelated configuration is preserved.
 
 ### 2. Walk decisions one at a time
 
@@ -414,7 +417,9 @@ Never write a map package, and never remove an existing map or pointer.
 Cursor rule and Claude symlink verified if required and supported; if feature map Yes, pointer + empty skill package with
 `agents/openai.yaml` and required configured client links verified; unsupported native links are pending or not applicable, and generated files contain no `{slug}`;
 if feature map No, a declined pointer or the existing pointer is present.
-For Keep existing, the agent config links the actual Skill path and pointer, and existing map
+For a targeted update, verify only the authorized delta and affected dependencies; unchanged
+sections are not required to be rewritten or newly verified. For Keep existing in full setup,
+the agent config links the actual Skill path and pointer, and existing map
 contents are preserved. For both Yes and Keep existing, the Feature map subsection appears once.
 
 ### 5. Done

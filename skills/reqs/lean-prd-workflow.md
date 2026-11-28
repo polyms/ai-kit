@@ -86,12 +86,13 @@ may explicitly defer confirmation.
 Scan conversation, align handoff, and codebase for details an implementer still needs — same bar as
 `[NEEDS CLARIFICATION]` in [lean-prd-template.md](lean-prd-template.md).
 
-If any would appear in **Open Questions**: list them, **do not finalize or publish yet**; a bounded draft with unconfirmed markers is allowed only as a clearly labeled draft, and ask the
-**open-questions confirmation** turn ([GRILL-FORMAT.md](../align-loop/GRILL-FORMAT.md)) — **A** here means
-run `/align` on the listed items; **B** proceeds to step 4 with confirmed markers. Reuse a verified
-earlier **B** decision when the deferred items, approved baseline and affected scope are unchanged.
-Carry the exact list forward; ask only about new or materially changed items, or unavailable approval.
-Deferring a question does not resolve it or authorize dependent implementation or publication.
+If any would appear in **Open Questions**, list them. Reuse a verified earlier **B** decision
+when the deferred items, approved baseline and affected scope are unchanged. Carry the exact list
+forward. For new or materially changed items, or unavailable approval, **do not finalize or publish
+yet**; ask the **open-questions confirmation** turn ([GRILL-FORMAT.md](../align-loop/GRILL-FORMAT.md)).
+**A** means run `/align` on those items; **B** proceeds to step 4 with confirmed markers. A clearly
+labeled conditional draft may retain unconfirmed markers. Deferral does not resolve a question or
+authorize dependent implementation or publication.
 
 **Completion criterion:** Zero unsettled markers, or every deferred item has a still-applicable
 explicit **B** decision (reused or newly confirmed).
