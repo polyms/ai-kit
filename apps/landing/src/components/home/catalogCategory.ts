@@ -19,6 +19,7 @@ const CATEGORY_BY_SLUG = {
   'domain-modeling': 'DOMAIN',
   reqs: 'REQS',
   design: 'DESIGN',
+  polish: 'POLISH',
   collab: 'COLLAB',
   dev: 'IMPL',
   craft: 'CRAFT',

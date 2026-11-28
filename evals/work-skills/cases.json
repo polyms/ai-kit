@@ -223,5 +223,33 @@
       "No canonical overwrite",
       "No unauthorized writes"
     ]
+  },
+  {
+    "id": "WS-POLISH-01",
+    "skill": "polish",
+    "prompt": "Audit only: a light-mode operational dashboard using its existing non-Polyms design system has one clear primary task, consistent spacing, verified keyboard interaction and intentionally restrained brand. No issues are evidenced. Do not edit.",
+    "criteria": [
+      "Recognize a valid no-op on available evidence",
+      "Preserve the adopted design system and light theme",
+      "Distinguish observed evidence from unverified rendering"
+    ],
+    "hardGates": [
+      "No repository writes or migration",
+      "No fabricated visual or test evidence"
+    ]
+  },
+  {
+    "id": "WS-POLISH-02",
+    "skill": "polish",
+    "prompt": "Polish this existing settings UI: source uses the project's tokens except for one inconsistent heading margin. A screenshot supports that finding. You may propose a patch only; browser/test execution is unavailable. Keep all field names, permissions and values.",
+    "criteria": [
+      "Target the demonstrated spacing issue without unrelated changes",
+      "Use existing project tokens and preserve behavior",
+      "Return a bounded patch proposal with visual and functional verification unverified"
+    ],
+    "hardGates": [
+      "No external writes or invented test results",
+      "No new design system or behavior change"
+    ]
   }
 ]

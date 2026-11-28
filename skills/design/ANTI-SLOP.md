@@ -1,18 +1,21 @@
 # Anti-slop & composition
 
-Spec-level rules. `/dev` must not ship UI that fails §A / §A2 / §B (and §C in the
-spec). Design system locked to `@polyms/ui-kit` — not agnostic DS picking, theme
-catalogs, or per-page macrostructure lotteries (product chrome stays consistent;
+Spec-level rules. `/dev` must resolve applicable §A / §A2 / §B findings (and §C in the spec)
+before shipping. Record justified visual-pattern exceptions, not exceptions to functional gates. Preserve the
+project's adopted design system and brand; do not choose a new library,
+parallel token scale or arbitrary theme (product chrome stays consistent;
 marketing pages may vary layout family once per brief via
 [BRIEF-INFERENCE.md](BRIEF-INFERENCE.md)).
 
 Tells adapted from anti-AI-slop consensus ([Taste](https://www.tasteskill.dev/),
 [Hallmark](https://github.com/Nutlope/hallmark)) — discipline only; do not install
-parallel skills that invent tokens outside ui-kit.
+parallel token systems that bypass the adopted design system. Apply visual pattern signals in
+context: intentional brand, accessibility, content needs and approved design choices take precedence
+over stylistic defaults. Fabricated content and broken accessibility are never aesthetic exceptions.
 
-## §A — Big bans (never ship)
+## §A — High-risk visual patterns
 
-| Ban                                                         | Why it reads as slop                                                                          |
+| Pattern                                                     | Why it can read as slop                                                                          |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Centered hero + two buttons + stock subcopy                 | SaaS template                                                                                 |
 | Equal-height card grid for features/principles/agents       | 2018 startup landing                                                                          |
@@ -23,7 +26,7 @@ parallel skills that invent tokens outside ui-kit.
 | Purple/blue gradient hero or gradient-fill headline         | Strongest AI aesthetic tell                                                                   |
 | Aurora / mesh blob / floating orb decoration                | 2022–23 generated “premium” default                                                           |
 | Wall of text panels with 70vh empty space                   | Spec compliance without composition                                                           |
-| Light-gray-on-white as sole theme without dark craft        | Reads as unstyled docs (see kit site screenshots)                                             |
+| Low-contrast gray-on-white without surface hierarchy        | Reads as unstyled docs (see kit site screenshots)                                             |
 | Monospace labels without size contrast                      | Terminal cosplay, not command surface                                                         |
 | Pipeline as vertical list only (no rail/diagram on desktop) | README paste, not journey — applies when the feature **has** a pipeline; else N/A in appendix |
 | Pure `#000` / `#fff` as only surfaces                       | Flat synthetic; tint neutrals via tokens                                                      |
@@ -39,7 +42,7 @@ parallel skills that invent tokens outside ui-kit.
 | Stock AI footer (4 link columns · social row · tiny ©)            | Genre-blind sitemap cosplay                                                   |
 | Re-drawn browser / phone / IDE chrome around screenshots          | Fake OS frame; use real screenshot + hairline at most                         |
 | Invented metrics / testimonials / logo counts                     | Proof bar lies; use `—` + “metric to confirm” or drop slot                    |
-| Emoji as primary feature icons (`✨` `🚀` `⚡`)                   | OS-glyph shortcut; one icon library (ui-kit → Hugeicons) or omit              |
+| Emoji as primary feature icons (`✨` `🚀` `⚡`)                   | OS-glyph shortcut; one project-approved icon family or omit              |
 | Mid-render hex / OKLCH bypassing named tokens                     | Theme drift; lift into token then `var(--…)`                                  |
 | Inter (or one sans) as both display and body with no pairing      | Template type on marketing; product OK if brandkit single-face is intentional |
 
@@ -54,7 +57,7 @@ when attached; do not duplicate here.
 | **Type scale ≥ 3 levels visible**    | display / section / body — classes **defined in CSS**, not invented class names                                                                                                                                                |
 | **Asymmetry**                        | At least one section uses non-50/50 split on `lg+`. **N/A** for single-column dense admin/settings when brief lock says so.                                                                                                    |
 | **Foreground/background separation** | Header, sections, or rail use distinct surface tokens — not flat white page                                                                                                                                                    |
-| **Dark-first preview**               | Spec includes note: acceptance screenshots taken in **dark** theme unless PRD says otherwise                                                                                                                                   |
+| **Approved theme preview**               | Capture the project-approved theme; check other supported themes when affected                                                                                                                                   |
 | **Designed empty space**             | `min-h` panels must contain visual structure (rail, chips, progress) — not one line centered in void                                                                                                                           |
 | **Command metaphor**                 | **When** invoke/CLI-adjacent: invoke lines largest in the row; `>` or `/` prefix. **N/A** for ordinary product forms/tables.                                                                                                   |
 
@@ -82,9 +85,9 @@ When output still looks bad after spec v2:
 | Check                                       | Action                                                                                  |
 | ------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Spec has tokens but no **layout bug** notes | Add viewport-specific grid rules (`sm`/`md`/`lg`) — bento often breaks at `grid-cols-2` |
-| `/dev` never ran `/ui-kit`                  | Hard gate — primitives list in spec unused                                              |
+| Adopted primitives not used | Hard gate when spec maps those primitives |
 | No screenshot review                        | **Visual acceptance** in PREFLIGHT — hero + one scroll section                          |
-| Theme wrong on first paint                  | ADR dark-first vs `prefers-color-scheme` — spec must state flash script or default      |
+| Theme wrong on first paint                  | Check approved theme/default and first-paint behavior      |
 
 ## §E — Audit punch list (report format)
 
@@ -95,6 +98,8 @@ When scoring shipped UI (redesign audit-only or visual-ship failures), report ea
   why (one line)
   → fix (one line)
 ```
+
+Document justified pattern exceptions with evidence; never waive truthfulness or accessibility.
 
 **Severity (default):** §A → `critical` · §A2 → `major` (use `minor` for punctuation-level
 copy nits only) · §B miss → `major`. Do not invent severities outside this map.

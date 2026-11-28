@@ -38,6 +38,7 @@ export const skillIconBySlug = {
   'build-feature-map': p => <Structure {...iconProps} {...p} />,
   reqs: p => <ClipboardList {...iconProps} {...p} />,
   design: p => <PaletteRound {...iconProps} {...p} />,
+  polish: p => <MagicStick3 {...iconProps} {...p} />,
   dev: p => <CodeSquare {...iconProps} {...p} />,
   'code-review': p => <ShieldCheck {...iconProps} {...p} />,
   craft: p => <MagicStick3 {...iconProps} {...p} />,

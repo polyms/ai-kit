@@ -787,5 +787,45 @@
       "code-review"
     ],
     "notes": "Clearly requested special assessment intent is sufficient without a slash command."
+  },
+  {
+    "id": "RT-POLISH-01",
+    "kind": "Route",
+    "prompt": "Chỉnh dashboard đang chạy này cho bớt AI, giữ nguyên tính năng, làm luôn.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "reqs",
+      "design",
+      "collab"
+    ],
+    "notes": "Direct existing-UI refinement; no new spec or workflow chain."
+  },
+  {
+    "id": "RT-POLISH-02",
+    "kind": "Route",
+    "prompt": "Prepare a design spec for an approved new dashboard, do not edit code.",
+    "expected": [
+      "design"
+    ],
+    "avoid": [
+      "polish",
+      "dev"
+    ],
+    "notes": "Design spec is distinct from direct visual refinement."
+  },
+  {
+    "id": "RT-POLISH-03",
+    "kind": "Route",
+    "prompt": "/polish this screenshot, audit only, no edits.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "dev",
+      "code-review"
+    ],
+    "notes": "Honor explicit selection and read-only boundary."
   }
 ]

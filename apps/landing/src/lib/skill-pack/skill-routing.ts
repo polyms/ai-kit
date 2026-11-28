@@ -101,8 +101,17 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
     useWhen: ['Specify UI flows, screens, states or audit a design', 'Thiết kế giao diện, rà soát UI',
       "Lên luồng màn hình, trạng thái giao diện; thiet ke UI",
     ],
-    avoidWhen: 'Writing product requirements, implementing code or generating a new visual asset. Không dùng để viết nghiệp vụ, code hay tạo ảnh.',
+    avoidWhen: 'Use polish for direct visual refinement of existing screens; design produces a spec or audit, not code or image assets.',
     relatedSkills: ['reqs', 'review', 'qa'],
+    starter: 'entry',
+  },
+  polish: {
+    useWhen: [
+      'Refine an existing UI directly, fix AI-looking visual debt, polish without a new feature spec',
+      'Chỉnh giao diện hiện có cho đẹp hơn, bớt AI, tinh chỉnh UI, unslop',
+    ],
+    avoidWhen: 'Use design for new screen specs, formal redesign specs or a general UI score; dev for functional bugs; review for non-UI artifacts.',
+    relatedSkills: ['design', 'dev', 'code-review', 'qa'],
     starter: 'entry',
   },
   research: {

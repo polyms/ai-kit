@@ -313,12 +313,47 @@ export const skillOverlays: SkillOverlay[] = [
     ],
   },
   {
+    name: 'polish',
+    invoke: '/polish',
+    slug: 'polish',
+    domain: 'design',
+    invocation: 'user',
+    githubPath: 'skills/polish/',
+    description: {
+      en: 'Refine existing UI without changing product behavior or requiring a new design spec.',
+      vi: 'Tinh chỉnh giao diện hiện có, giữ nguyên hành vi sản phẩm và không cần đặc tả mới.',
+    },
+    summary: {
+      en: 'Inspect the current screen, fix justified visual issues, and verify the result against the original.',
+      vi: 'Quan sát màn hình hiện tại, sửa vấn đề thị giác có căn cứ và đối chiếu kết quả với ban đầu.',
+    },
+    whenToUse: {
+      en: 'A working interface feels generic, inconsistent, overly decorative, or visually unfinished.',
+      vi: 'Giao diện đang hoạt động nhưng thiếu bản sắc, thiếu nhất quán hoặc có quá nhiều trang trí.',
+    },
+    boundaries: {
+      en: 'No new feature, rebrand, design-system migration, or functional changes without approval. Use /design for a new spec.',
+      vi: 'Không tự thêm tính năng, đổi thương hiệu, design system hoặc hành vi. Dùng /design khi cần đặc tả mới.',
+    },
+    prerequisites: [{ en: 'An existing UI or screenshot and requested scope.', vi: 'Giao diện hoặc ảnh hiện có và phạm vi yêu cầu.' }],
+    howTo: [
+      { en: 'Inspect the screen and preserve the existing identity and behavior.', vi: 'Quan sát màn hình và xác định bản sắc, hành vi cần giữ.' },
+      { en: 'Rank concrete issues and choose the smallest justified refinement.', vi: 'Xếp hạng vấn đề cụ thể và chọn thay đổi nhỏ nhất có căn cứ.' },
+      { en: 'Apply only authorized changes and compare the visual and functional results.', vi: 'Chỉ thực hiện thay đổi được phép và đối chiếu kết quả thị giác, chức năng.' },
+    ],
+    doneWhen: {
+      en: 'Findings are resolved or dispositioned; visual and behavior evidence or limitations are explicit.',
+      vi: 'Vấn đề đã được xử lý hoặc ghi nhận, kèm bằng chứng thị giác, hành vi hoặc giới hạn xác minh.',
+    },
+    samplePrompt: { en: '/polish this dashboard without changing behavior', vi: '/polish dashboard này, giữ nguyên hành vi' },
+  },
+  {
     name: 'design',
     invoke: '/design',
     slug: 'design',
     description: {
-      en: 'Turn a PRD or feature brief into an engineering-ready UI spec mapped to @polyms/ui-kit.',
-      vi: 'Biến PRD hoặc tóm tắt tính năng thành đặc tả UI sẵn sàng cho kỹ thuật, map theo @polyms/ui-kit.',
+      en: 'Turn a PRD or feature brief into an engineering-ready UI spec using the existing project design system.',
+      vi: 'Biến PRD hoặc tóm tắt tính năng thành đặc tả UI sẵn sàng cho kỹ thuật, map theo design system hiện có của dự án.',
     },
     invocation: 'user',
     domain: 'design',
@@ -327,15 +362,15 @@ export const skillOverlays: SkillOverlay[] = [
     relatedAgents: ['designer'],
     agentPanel: {
       role: 'PRINCIPAL DESIGNER',
-      owns: ['docs/design/', '@polyms/ui-kit component maps'],
+      owns: ['docs/design/', 'project design-system component maps'],
       invokeHint: {
         en: 'Use the designer to spec UI from PRD #42',
         vi: 'Nhờ agent designer viết đặc tả giao diện từ PRD #42',
       },
     },
     summary: {
-      en: 'Write UI specs at `docs/design/<feature>.md` — flows, empty/loading/error/success states, accessibility, and ui-kit component maps.',
-      vi: 'Viết đặc tả UI tại `docs/design/<feature>.md` — luồng, bốn trạng thái empty/loading/error/success, a11y, và map component ui-kit.',
+      en: 'Write UI specs at `docs/design/<feature>.md` — flows, empty/loading/error/success states, accessibility, and project component maps.',
+      vi: 'Viết đặc tả UI tại `docs/design/<feature>.md` — luồng, bốn trạng thái empty/loading/error/success, a11y, và map component của dự án.',
     },
     whenToUse: {
       en: 'A PRD exists and screens or flows need a spec before `/dev` ships UI.',
@@ -372,8 +407,8 @@ export const skillOverlays: SkillOverlay[] = [
         vi: 'Đi qua màn hình và luồng — chốt trạng thái empty, loading, error, success.',
       },
       {
-        en: 'Confirm the spec lands at `docs/design/<feature>.md` with `@polyms/ui-kit` maps.',
-        vi: 'Xác nhận đặc tả nằm tại `docs/design/<feature>.md` kèm map `@polyms/ui-kit`.',
+        en: 'Confirm the spec lands at `docs/design/<feature>.md` with project component maps.',
+        vi: 'Xác nhận đặc tả nằm tại `docs/design/<feature>.md` kèm map component của dự án.',
       },
       {
         en: 'Hand off to `/dev` with the design path.',
