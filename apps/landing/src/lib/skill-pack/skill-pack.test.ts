@@ -71,6 +71,7 @@ describe('skill pack manifest', () => {
       'e2e',
       'reqs',
       'design',
+      'polish',
       'research',
       'business',
       'docs',
@@ -423,7 +424,7 @@ describe('consolidated engineering packs', () => {
 
   it('lists exactly the canonical native skill entries and resolves retired names without duplicate catalog entries', async () => {
     const names = listSkillPacks().map(pack => pack.name)
-    expect(names).toHaveLength(26)
+    expect(names).toHaveLength(27)
     const nativeNames = readdirSync(join(repoRoot, 'skills')).filter(name => existsSync(join(repoRoot, 'skills', name, 'SKILL.md'))).sort()
     expect([...names].sort()).toEqual(nativeNames)
     for (const [alias, canonical] of Object.entries(LEGACY_SKILL_ALIASES)) {
@@ -437,7 +438,7 @@ describe('consolidated engineering packs', () => {
 describe('portable engineering packs', () => {
   it('separates native invocation from conversational selection for every canonical pack', async () => {
     const manualEngineering = ['setup', 'craft', 'build-feature-map', 'align', 'arch-refactor', 'e2e']
-    const nativeManual = [...manualEngineering, 'reqs', 'design', 'docs']
+    const nativeManual = [...manualEngineering, 'reqs', 'design', 'polish', 'docs']
     for (const pack of listSkillPacks()) {
       const source = readFileSync(join(repoRoot, 'skills', pack.name, 'SKILL.md'), 'utf8')
       const frontmatter = source.split('---')[1] ?? ''
@@ -449,7 +450,7 @@ describe('portable engineering packs', () => {
       const result = await executeGetSkillPack(pack.name, vi.fn<typeof fetch>(), [])
       expect(JSON.parse(result.content[0]!.text), pack.name).toMatchObject(skillInvocationPolicy(pack.name))
     }
-    for (const name of ['reqs', 'design', 'docs'] as const) {
+    for (const name of ['reqs', 'design', 'polish', 'docs'] as const) {
       expect(skillInvocationPolicy(name)).toEqual({ nativeInvocation: 'explicit', mcpSelection: 'intent' })
     }
     const alias = await executeGetSkillPack('to-prd', vi.fn<typeof fetch>(), [])
@@ -563,6 +564,19 @@ describe('skill intelligence', () => {
         }
       }
     }
+  })
+
+  it('keeps polish scoped and independently retrievable', async () => {
+    const pack = getSkillPack('polish')!
+    expect(pack.files.map(file => file.path)).toContain('skills/polish/SKILL.md')
+    expect('uiKit' in pack).toBe(false)
+    expect(starterPaths('polish')).toEqual([
+      'skills/polish/SKILL.md', WORK_ARTIFACT_STANDARD, CONTEXT_PROTOCOL, PORTABLE_SKILL_STANDARD,
+    ])
+    const fetchFile = vi.fn<typeof fetch>(async () => new Response('# Polish'))
+    const result = await executeGetSkillPack('polish', fetchFile, starterPaths('polish'))
+    expect(result.isError).toBeUndefined()
+    expect(fetchFile.mock.calls.map(call => call[0]).sort()).toEqual(starterPaths('polish').map(skillPackRawUrl).sort())
   })
 
   it('keeps routing evaluation fixtures valid and covers every published pack', () => {

@@ -249,6 +249,16 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     readyWhen:
       'Required screen states, constraints and handoff evidence are stated; unapproved design changes are flagged.',
   },
+  polish: {
+    context: [
+      { key: 'target', importance: 'required', description: 'Existing screen, source, screenshot or reachable preview.' },
+      { key: 'intent', importance: 'required', description: 'Requested visual refinement and permitted scope.' },
+      { key: 'brand-system', importance: 'recommended', description: 'Existing identity, visual system, behavior and constraints.' },
+    ],
+    accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
+    produces: ['review-findings', 'change-receipt', 'evidence'],
+    readyWhen: 'A scoped audit or authorized refinement is delivered; for edits, applicable visual and behavioral checks pass or readiness is explicitly blocked.',
+  },
   docs: {
     context: [
       { key: 'goal', importance: 'required', description: 'Document purpose, audience and format.' },

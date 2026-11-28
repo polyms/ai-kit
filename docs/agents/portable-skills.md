@@ -52,8 +52,8 @@ workspace. A cloud sandbox is not necessarily a checkout; a connector is not nec
   policy. Reconcile ambiguous outcomes before retrying; never fall through to another write tool
   blindly. Draft, publication, actual test evidence and human approval are distinct.
 - In native clients, preserve manual-only frontmatter for setup, craft, build-feature-map, reqs,
-  design, docs, align, arch-refactor and e2e. In conversational MCP, use `mcpSelection`: ordinary
-  relevant intent selects reqs, design and docs; setup, craft, build-feature-map, align, arch-refactor
+  design, polish, docs, align, arch-refactor and e2e. In conversational MCP, use `mcpSelection`: ordinary
+  relevant intent selects reqs, design, polish and docs; setup, craft, build-feature-map, align, arch-refactor
   and e2e require clearly requested workflow intent or a bounded authorized assignment, not literal
   slash syntax. Align-loop, domain-modeling and collab remain model-invocable. Do not start a full interactive grill without a relevant request. A canonical skill may select a relevant reference branch without
   automatically invoking a second skill. Lean publication, slice creation, triage mutations, ADR writes,
