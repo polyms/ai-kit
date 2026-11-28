@@ -40,7 +40,8 @@ Resolve deploy/CI/infra incidents via **Knowledge** retrieval — symptom → ca
 ### 1. Orient
 
 - Capture the **symptom** exactly — error message, failing step, platform (Vercel, GitHub Actions, …)
-- Classify **severity** when user impact is unclear — [incident-templates.md](incident-templates.md)
+- Classify **severity** from evidence using approved incident policy; otherwise label it provisional
+  — [incident-templates.md](incident-templates.md)
 - Read **`docs/agents/stack-profile.md`** when present — pass manifest `axes` to search
 - Read per-app **`apps/*/DEPLOY.md`** when the incident is app-scoped — env vars, project paths, local repro commands
 - Read [Knowledge pointer](../../docs/agents/knowledge.md) (`intent: incident`) — MCP setup at
@@ -87,14 +88,20 @@ gap documented with next search terms.
 
 ### 5. Close & communicate
 
-After verify is green (or when the incident is SEV1/SEV2 even mid-flight):
+Use approved local policy for severity, cadence, escalation and post-mortem requirements. Draft
+interim status when useful or required, including before verification is green. Closure requires
+matching verification and all applicable local gates.
 
 1. Draft a [status update](incident-templates.md#status-update) when stakeholders need cadence; send only when requested and authorized
 2. Run the [close checklist](incident-templates.md#close-checklist); close or update actual incident state only when specifically authorized
-3. Draft a [post-mortem](incident-templates.md#post-mortem) for SEV1/SEV2 (or repeated same class)
-   within 48h — blameless; action items have owners
+3. Draft a [post-mortem](incident-templates.md#post-mortem) when local policy requires it or the
+   user asks; recommend one for severe/repeated incidents if policy is unknown. Suggested 48h
+   timing, owners and due dates are proposals unless confirmed.
+4. Record Knowledge gaps without requiring external feedback or publication.
 
-**Completion criterion:** Close checklist done; post-mortem drafted when required.
+**Completion criterion:** Applicable verification, communication and closure items have actual
+statuses; pending evidence or authority is explicit. A draft or recommendation is not a sent
+update, assignment, closure or approved post-mortem.
 
 ### 6. Handoff
 

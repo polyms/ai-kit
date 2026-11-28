@@ -32,6 +32,26 @@ feature map and QA evidence. Distinguish an approval gap from an implementation 
 and a stale or missing observation. Do not treat a repository test export as authoritative
 when the owning project designates a separate canonical feature map.
 
-**Done when:** Findings are grounded, prioritized, actionable and independent of the author's intent.
+## Requested review and revision
+
+Review-only stops at findings. When the user requests a revised artifact, apply confirmed,
+in-scope fixes to the draft and recheck affected criteria against the original approved baseline.
+If the user explicitly requests iterative review and revision until ready, repeat a fresh review
+of the complete revised artifact after each fix batch. Use the same evidence and decision scope;
+do not reopen approved decisions or treat a proposed change as approved.
+
+Default to at most three revision batches, with a final review after the last batch. Honor an
+explicit tighter or larger finite limit. Stop sooner after two consecutive batches without
+material progress, a missing decision or evidence that blocks the remaining work, or exhausted
+host budget. Continue useful independent fixes where possible. Do not add cosmetic churn merely
+to fill the budget.
+
+Report the final draft, material finding dispositions, evidence and unresolved blockers. Mark
+ready for the requested next review only when applicable criteria are satisfied; readiness is
+not approval, publication or permission to write. Do not claim independent reviewers unless
+they actually ran.
+
+**Done when:** Findings are grounded, prioritized, actionable and independent of the author's
+intent; requested revisions are rechecked or their remaining blockers explicitly reported.
 
 Use `code-review` for source-code changes. Use `qa` to execute or assess tests, not to review prose.
