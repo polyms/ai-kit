@@ -1,7 +1,7 @@
 # Anti-slop & composition
 
-Spec-level rules. `/dev` must not ship UI that fails §A / §A2 / §B (and §C in the
-spec). Preserve the project's adopted design system and brand; do not choose a new library,
+Spec-level rules. `/dev` must resolve applicable §A / §A2 / §B findings (and §C in the spec)
+before shipping. Record justified visual-pattern exceptions, not exceptions to functional gates. Preserve the project's adopted design system and brand; do not choose a new library,
 parallel token scale or arbitrary theme (product chrome stays consistent;
 marketing pages may vary layout family once per brief via
 [BRIEF-INFERENCE.md](BRIEF-INFERENCE.md)).
@@ -14,7 +14,7 @@ over stylistic defaults. Fabricated content and broken accessibility are never a
 
 ## §A — High-risk visual patterns
 
-| Ban                                                         | Why it reads as slop                                                                          |
+| Pattern                                                     | Why it can read as slop                                                                          |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Centered hero + two buttons + stock subcopy                 | SaaS template                                                                                 |
 | Equal-height card grid for features/principles/agents       | 2018 startup landing                                                                          |

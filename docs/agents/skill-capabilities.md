@@ -12,7 +12,6 @@ integrations at runtime. These names are capability concepts, not new MCP tools 
 | web-research    | Retrieve and verify public evidence                         | Search, browser                   |
 | data-analysis   | Inspect tables, calculate, validate                         | Local runtimes, analytics systems |
 | test-execution  | Execute and collect actual test evidence                    | Browser, CI, test harness         |
-| polish          | Refine existing UI with visual and behavior evidence         | Browser, source editor, local tools |
 | design          | Inspect or author design artifacts                          | Figma, local design resources     |
 | deployment      | Check status, deploy only with authorization                | CI/CD provider                    |
 

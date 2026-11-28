@@ -86,7 +86,7 @@ Use existing project-specific guides to implement; no forced invocation of anoth
 Compare before/after with matching viewport, theme, content and state whenever possible.
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Use the project's existing tests/browser tools where authorized. Review the diff
-for scope and unintended changes. For a larger authorized source change, use the project's
+for scope and unintended changes. For authorized source changes, use the project's applicable
 review-fix policy; do not invent a separate runtime or force an unrelated workflow.
 
 Report the target, depth, direction, resolved/remaining findings, actual changes, before/after
