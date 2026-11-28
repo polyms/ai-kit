@@ -63,8 +63,9 @@ AI Kit **augments** host assistants; it does not replace them or take over user 
 AI Kit's server may deliver skill content and Knowledge, but does **not** perform LLM inference for
 end-user work. See [canonical product positioning](docs/product/positioning.md) before changing
 architecture or product messaging. The [augmentation roadmap](docs/product/augmentation-roadmap.md)
-records current and planned capabilities, including consumer inheritance. AI Kit does not store or manage agent or business memory;
-its live Memory Protocol guides the executing agent to reuse its own available memory and context, not to connect to an external memory system. The roadmap links the
+records current and planned capabilities, including consumer inheritance. AI Kit does not store or manage
+agent or business memory; its live Memory Protocol guides the executing agent to reuse its own available
+memory and context, not to connect to an external memory system. The roadmap links the
 architecture, memory, Knowledge and quality strategies; these describe direction, not shipped features.
 
 ## Real engineering

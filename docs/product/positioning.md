@@ -1,6 +1,7 @@
 # AI Kit product positioning
 
-> **Canonical positioning:** AI Kit is a Polyms-curated **AI Augmentation Layer** for existing LLMs and AI tools.
+> **Canonical positioning:** AI Kit is a Polyms-curated **AI Augmentation Layer** for existing LLMs
+> and AI tools.
 > It extends their capabilities with reusable skills, structured methodologies, domain knowledge,
 > templates, context contracts, and composable workflow guidance. The product direction also includes
 > guidance for effective use of the executing host AI's own available memory and context.

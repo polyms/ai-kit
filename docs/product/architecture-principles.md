@@ -108,7 +108,7 @@ workspace, not necessarily no network. Do not migrate the engineering pipeline i
 orchestration or force a common runtime. Remote packs are the immediate focus of contract evolution;
 local skills can reference shared methods when useful.
 
-## Distribution and consumer inheritance
+## Distribution and ecosystem
 
 - Existing outward SDK consumption is the foundation: business MCP servers reuse curated AI Kit
   skills without requiring a separate AI Kit connection in the end-user client.
