@@ -18,8 +18,8 @@ Independent skills can coexist in the host; they do not need to be registered wi
 
 Polyms maintains and verifies the official core. Skills follow everyday user workflows, not a
 taxonomy of expertise. AI Kit supplies reusable methods and general expertise; product owners
-supply specialized guidance. The goal is less friction in real work, not a target skill count
-or a community marketplace. Consumers own their adaptations and integration behavior.
+supply specialized guidance. The goal is less friction in real work, not a target skill count.
+AI Kit is not a community marketplace. Consumers own their adaptations and integration behavior.
 
 **Kit site:** [ai-kit.polyms.dev](https://ai-kit.polyms.dev) — browse skills, copy sample prompts, quick start. Source in `apps/landing/`.
 

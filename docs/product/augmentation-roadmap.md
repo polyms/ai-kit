@@ -107,8 +107,8 @@ captured in the strategy documents, not assigned release numbers or a fixed deli
 
 The 26-pack live MCP catalog and bounded host-executed review-fix protocol extend the foundation.
 The SDK source is at 1.0.0; immutable HTTP 0.3.5 remains a separate 13-pack snapshot.
-Preserve lightweight discovery, selective retrieval, reuse of applicable shared guidance and
-measurable delivery overhead as workflow capabilities evolve. The MCP routing projection and direct
+Preserve lightweight discovery, selective retrieval and reuse of applicable shared guidance;
+measure delivery overhead as workflow capabilities evolve. The MCP routing projection and direct
 starter selection preserve full legacy responses and leave the immutable HTTP/SDK contract intact.
 Do not treat mutable main as a pinned revision or introduce stale cross-request caching.
 

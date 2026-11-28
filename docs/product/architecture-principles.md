@@ -85,8 +85,8 @@ boundaries by intent, deliverables, invocation and handoff needs; avoid duplicat
 consolidation. Domain composition is additive: AI Kit provides general methodology and enough
 general expertise for independent workflow use; product owners supply specialized knowledge,
 APIs and conventions. The business supplies trusted domain rules, context requirements,
-destination templates and authorized actions. Core safeguards
-and quality gates cannot be weakened. Keep private values in the consumer, not in AI Kit.
+destination templates and authorized actions. Core safeguards and quality gates cannot be weakened.
+Keep private values in the consumer, not in AI Kit.
 Astra issue authoring illustrates this boundary: generic bug/task/reqs methodology plus Astra's
 own issue rules and template; applying a skill does not grant permission to create an issue.
 

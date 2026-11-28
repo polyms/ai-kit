@@ -43,6 +43,7 @@ The goal is less friction in everyday work, not a larger or smaller skill count.
   a prerequisite for the general workflow.
 - **Capability expansion:** expand useful workflows and general Knowledge as real needs justify.
   Bound system responsibilities, not the number of capabilities; preserve host and consumer ownership.
+
 Polyms owns the official catalog, quality criteria, review, verification and release decisions.
 Apply the existing [quality strategy](quality-strategy.md): review methodology and overlap,
 verify relevant contracts, references and regressions, and record actual evidence and limitations.
