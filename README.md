@@ -472,7 +472,7 @@ Categorises (`bug` / `enhancement`), verifies claims, grills via `align-loop` an
 
 ### `/craft` — Writing Great Skills
 
-Matt Pocock's [`writing-great-skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-great-skills), adapted for ai-kit:
+Matt Pocock's [`writing-great-skills`](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/skills/productivity/writing-great-skills/SKILL.md), adapted for ai-kit:
 
 ```
 /craft
