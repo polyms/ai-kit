@@ -1,6 +1,8 @@
 # Skill Invocation
 
-How skills in ai-kit are reached — adapted from [Matt Pocock's `.agents/invocation.md`](https://github.com/mattpocock/skills/blob/main/.agents/invocation.md).
+How skills in AI Kit are reached. Historical adaptation from
+[Matt Pocock's invocation guide](https://github.com/mattpocock/skills/blob/6e178c6826d7a06fa21c1ae1c85a3c3c32b1f63b/.agents/invocation.md)
+(MIT, copyright Matt Pocock). AI Kit's current invocation rules below govern.
 
 This is the source of truth for skill invocation and agent routing conventions when authoring or editing
 `skills/` and `agents/`.

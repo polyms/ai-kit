@@ -177,7 +177,9 @@ Existing clients may continue to omit both paths and strategy and receive comple
 `strategy: "manifest"` is equivalent to `paths: []`; `strategy: "full"` is the legacy core default.
 Combining `paths` with `strategy` fails with `INVALID_SELECTION` before upstream retrieval.
 Prefer the catalog's `starterPaths` for new calls: this returns entry content, shared standard for work packs and the default
-template where applicable; all other file paths remain metadata. For large packs:
+template where applicable. Research includes its short evidence guide; the legacy `to-issues`
+starter selects the vertical-slicing workflow and slice template, not the generic task template.
+Other file paths remain metadata. Full retrieval is unchanged. For large packs:
 
 - Discover file paths with `get_skill_pack({name: "design", paths: []})`; this performs no upstream fetch.
 - Fetch the entry point using `paths: ["skills/design/SKILL.md"]`, then request referenced files as needed.

@@ -116,13 +116,13 @@ specified. Blameless: frame _system_ gaps, not people. Proposed owners and due d
 Record each applicable item as verified, pending, blocked or not applicable, with evidence.
 
 - [ ] Severity recorded under approved policy, or explicitly provisional
-- [ ] Knowledge match or gap recorded locally (search terms + stack axes); contribution voluntary
+- [ ] Knowledge match or gap recorded in available context (search terms + axes); contribution voluntary
 - [ ] Required verification passed on the affected target; unresolved evidence blocks resolution
 - [ ] Required communication drafted or sent, with actual receipt if sent; no implied send authority
 - [ ] Post-mortem drafted when required; action owners and due dates confirmed or proposed
 - [ ] Incident state closed only with specific authority and all applicable local closure gates met
 
-A Knowledge gap never requires an issue or CMS publication. Follow the voluntary feedback and
+A Knowledge gap never requires an issue, file write or CMS publication. Follow the voluntary feedback and
 maintainer review policy when a contribution is useful and requested.
 
 Hand off app-code follow-ups to `/dev`. Hand off irreversible **why** to ADR / `/align`.

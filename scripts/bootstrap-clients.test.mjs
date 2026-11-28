@@ -264,7 +264,7 @@ test('restored engineering skill responsibilities retain their semantic handoffs
     ['skills/qa/SKILL.md', /Use `e2e` for browser automation/, /\(e2e-workflow\.md\)/],
     ['skills/arch/SKILL.md', /Use `arch-refactor` for an evidence-led codebase scan/, /\(refactor-workflow\.md\)/],
     ['skills/review/SKILL.md', /Use `code-review` for source-code changes/, /\(code-review-workflow\.md\)/],
-    ['docs/agents/knowledge.md', /`\/arch`, and `\/arch-refactor`/, /`\/arch`, and `\/arch`/],
+    ['docs/agents/knowledge.md', /seams in `\/arch` or `\/arch-refactor`, search directly/, /`\/arch`, and `\/arch`/],
     ['apps/landing/src/content/overlay.ts', /For a maintenance scan of deepening debt, use `\/arch-refactor` instead/, /For a maintenance scan of deepening debt, use `\/arch` instead/],
     ['apps/landing/src/content/overlay.ts', /optional `\/e2e` how-to/, /optional `\/qa` how-to/],
   ]

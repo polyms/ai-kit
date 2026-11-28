@@ -97,7 +97,7 @@ matching verification and all applicable local gates.
 3. Draft a [post-mortem](incident-templates.md#post-mortem) when local policy requires it or the
    user asks; recommend one for severe/repeated incidents if policy is unknown. Suggested 48h
    timing, owners and due dates are proposals unless confirmed.
-4. Record Knowledge gaps without requiring external feedback or publication.
+4. Record Knowledge gaps in available context without requiring a file, external feedback or publication.
 
 **Completion criterion:** Applicable verification, communication and closure items have actual
 statuses; pending evidence or authority is explicit. A draft or recommendation is not a sent
