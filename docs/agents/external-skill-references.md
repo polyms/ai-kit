@@ -17,6 +17,12 @@ no third-party skill, code or substantial text is imported in this change.
 | [VoltAgent Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills/blob/main/LICENSE)           | MIT for the catalog                        | Discovery only; linked projects have independent licenses        |
 | [Agent Skills Specification](https://github.com/agentskills/agentskills)                                        | Apache-2.0                                 | Progressive disclosure and interoperable packaging concepts      |
 
+Existing `craft` guidance identifies its adapted source as
+[writing-great-skills at 6bcbcb0](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/skills/productivity/writing-great-skills/SKILL.md).
+Preserve that attribution when revising the methodology. The historic invocation adaptation in
+`docs/agents/invocation.md` links to a moving upstream document; its original revision is not
+established. Do not substitute an unrelated current revision as historical provenance.
+
 ## Research, adaptation and ownership
 
 Follow [canonical positioning](../product/positioning.md). External research may inform the

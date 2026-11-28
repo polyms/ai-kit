@@ -566,6 +566,19 @@ describe('skill intelligence', () => {
     }
   })
 
+  it('keeps active design handoffs and visual-reference anchors valid', () => {
+    const preflight = readFileSync(join(repoRoot, 'skills/design/PREFLIGHT.md'), 'utf8')
+    expect(preflight).toContain('`/task` (vertical slicing)')
+    expect(preflight).not.toContain('`/to-issues`')
+    const brief = readFileSync(join(repoRoot, 'skills/design/BRIEF-INFERENCE.md'), 'utf8')
+    const quality = readFileSync(join(repoRoot, 'skills/design/QUALITY-BAR.md'), 'utf8')
+    const heading = quality.match(/^## (Visual reference — DNA optional)$/m)?.[1]
+    expect(heading).toBeDefined()
+    const anchor = heading!.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').replace(/ /g, '-')
+    expect(brief).toContain(`(QUALITY-BAR.md#${anchor})`)
+    expect(brief).not.toContain('(QUALITY-BAR.md)#')
+  })
+
   it('keeps polish scoped and independently retrievable', async () => {
     const pack = getSkillPack('polish')!
     expect(pack.files.map(file => file.path)).toContain('skills/polish/SKILL.md')
