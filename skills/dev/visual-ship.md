@@ -1,12 +1,16 @@
 # Visual ship — UI from design spec
 
-When `/dev` implements from `docs/design/<feature>.md` with UI, **functional completeness is not done**. Run this after tests pass and before declaring the slice shipped.
+When `/dev` implements UI, **functional completeness is not done**. Run applicable checks after
+tests pass and before declaring the slice shipped. When no formal design spec is required, use the
+confirmed scope, existing design system and applicable visual checks; do not invent a spec.
 
-Design pre-flight ([PREFLIGHT.md](../design/PREFLIGHT.md)) gates the spec. This file gates **shipped pixels**.
+Design pre-flight ([PREFLIGHT.md](../design/PREFLIGHT.md)) gates an applicable spec. This file gates
+**shipped pixels**.
 
 ## CSS-first slice order
 
-1. Read spec **Typography & visual system** ( [CSS-INTENT.md](../design/CSS-INTENT.md) ) and **Visual acceptance** sections
+1. Read applicable spec **Typography & visual system** ([CSS-INTENT.md](../design/CSS-INTENT.md))
+   and **Visual acceptance** sections, or use the existing visual system and confirmed scope
 2. Implement project-specific theme/stylesheets/type scale/grid styles **first**
 3. Section shells (wrappers, borders, surfaces) **second**
 4. existing project components and data wiring **third**
@@ -75,8 +79,8 @@ blanket approval for later slices or other builds.
       in scope, no §B misses either; failures → §E punch-list format before claiming done
 - [ ] No invented metrics / proof bars unless sourced from PRD/CONTEXT
 - [ ] adopted project components used where mapped; otherwise accessible semantic controls
-- [ ] Compared to spec **visual reference** URL — composition tier in the same ballpark; gaps
-      listed if not
+- [ ] Compared to spec **visual reference** URL when specified — composition tier in the same
+      ballpark; gaps listed if not
 - [ ] Evidence log filled — applicable checks traced to matching evidence; unverified rows and
       any policy-permitted exceptions explicitly distinguished
 

@@ -2,14 +2,17 @@
 name: dev
 description: Fullstack implementation with TDD and disciplined debugging. Use when user mentions /dev,
   implement from spec, fix bug, sửa lỗi, red-green-refactor, test-first, triển khai, or ship from
-  spec. Do NOT start a new page or CRUD that has no PRD and no design spec — use `collab`. Unaccented Vietnamese examples include sua loi, trien khai theo spec.
+  spec. For a new page or CRUD without a spec packet, use `collab` unless explicitly selecting
+  `/dev` or the developer workflow with clear scope. Unaccented Vietnamese examples include sua loi, trien khai theo spec.
 ---
 
 # Dev — Fullstack Implementation
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md) and the target execution profile. Use actual authorized tools and verified target revision. If a gate cannot be performed, report it as blocked; do not invent execution, approval or delegation.
 
-Use `collab` for a new feature without a spec packet. This skill owns implementation and disciplined debugging. Never invent missing business scope.
+Default to `collab` for a new feature without a spec packet; explicit implementation follows the
+spec-packet gate below. This skill owns implementation and disciplined debugging. Never invent missing
+business scope.
 
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
 
@@ -103,9 +106,9 @@ Name the public interface under test. Prefer an existing seam. Add a seam only w
 public interface reaches the behavior. For module vocabulary, use **`arch`** — do not stop the
 slice to invoke it.
 
-A complete packet, or an explicit `/dev`, already approved the work. When the spec and the existing
-module agree, record the seam in one line and continue to the ladder and the tests in this same
-turn. Do not ask the user to confirm it.
+When implementation is already authorized and the approved scope and existing module agree on
+the seam, record it in one line and continue to the ladder and tests in this same turn. Do not
+ask the user to confirm it again. Neither a packet nor explicit invocation grants authority.
 
 Ask once, then stop, only when two existing public interfaces both match and picking one changes
 what the tests lock. Recommend one option, with the repo fact that supports it. Do not ask about
@@ -119,8 +122,9 @@ answered the one blocking seam fork. No test is written before that. A settled s
 the turn.
 
 When implementing UI, reuse the **project's adopted design system and components**.
-Read design spec **§4 CSS** and **§8 visual acceptance** first; run
-[visual-ship.md](visual-ship.md) (CSS before wiring). Polyms `@polyms/ui-kit`
+Read applicable design spec **§4 CSS** and **§8 visual acceptance** when present; otherwise use
+confirmed behavior and the existing design system. Run [visual-ship.md](visual-ship.md) for UI
+changes (CSS before wiring). Polyms `@polyms/ui-kit`
 is an optional integration: consult its skill only when the user selects it or
 the project already uses it. Never require `/ui-kit` installation/invocation
 or replace a project's library merely to implement a screen. Use accessible
@@ -190,7 +194,7 @@ prerequisite still blocks the affected action.
 - [ ] **Scope self-check** — fill [scope-self-check.md](scope-self-check.md); shrink
       any line that fails the pass rule (incl. **Colocate** / single-call helpers/utils)
       before declaring done
-- [ ] **UI from `docs/design/`:** apply [visual-ship.md](visual-ship.md); verify applicable
+- [ ] **UI changes:** apply [visual-ship.md](visual-ship.md); verify applicable
       checks with matching rendered or static evidence as appropriate. Missing required rendered
       evidence blocks readiness. Record an authorized, policy-permitted exception separately;
       never mark an unverified check as passed
