@@ -458,7 +458,8 @@ export function starterPaths(name: SkillPackName): string[] {
   const paths = [entry, WORK_ARTIFACT_STANDARD, CONTEXT_PROTOCOL]
   paths.push(PORTABLE_SKILL_STANDARD)
   if (name !== 'reqs' && SKILL_ROUTING[name].starter === 'primary') {
-    paths.push(WORK_SKILL_PATHS[name][1])
+    const primary = WORK_SKILL_PATHS[name][1]
+    if (primary) paths.push(primary)
   }
   return paths
 }
