@@ -97,16 +97,18 @@ captured in the strategy documents, not assigned release numbers or a fixed deli
   via authorized external evidence or opt-in synthetic harnesses. No inspection of hidden model
   reasoning, no collection of private conversations or memory records, no central agent telemetry
   platform. Separate operational telemetry from memory and Knowledge.
-- Ecosystem: support authorized external skill sources and consumer-specific extensions where
-  they add value, preserving licensing, version/provenance and quality boundaries. Avoid a
-  mandatory registry, orchestration engine or vendor-specific runtime.
+- Consumer inheritance and compatibility: prioritize a focused, verified Polyms-curated core and
+  reuse existing contracts and SDK overlays for consumer-owned domain extensions. Independent
+  external skills coexist through the host. No third-party aggregator, registry, marketplace,
+  community skill publication or extension engine is planned. Evaluate standards-based delivery
+  of official skills only against demonstrated consumer needs and actual host support.
 
 ## Delivered: delivery and context efficiency
 
 The 26-pack live MCP catalog and bounded host-executed review-fix protocol extend the foundation.
 The SDK source is at 1.0.0; immutable HTTP 0.3.5 remains a separate 13-pack snapshot.
-Prioritize lightweight discovery, selective retrieval, reuse of applicable shared guidance and
-measurable delivery overhead before adding more skills. The MCP routing projection and direct
+Preserve lightweight discovery, selective retrieval and reuse of applicable shared guidance;
+measure delivery overhead as workflow capabilities evolve. The MCP routing projection and direct
 starter selection preserve full legacy responses and leave the immutable HTTP/SDK contract intact.
 Do not treat mutable main as a pinned revision or introduce stale cross-request caching.
 
@@ -116,13 +118,33 @@ service before asserting an improvement. Production MCP 0.4.0 verified 26 packs 
 projection (19,620 vs 55,416 prior full JSON characters); this is not a token or latency benchmark.
 Real host behavior and model effectiveness require separate evidence.
 
-## Next focus: reflection and Knowledge contribution
+## Delivered: reflection and Knowledge contribution
 
-[Reflection and Knowledge Contribution](../agents/reflection-protocol.md) adds conditional host-led
-reflection, sanitized provenance, overlap checks, review-ready candidates and explicit publication
-boundaries using the existing Knowledge CMS and feedback flow. Voluntary non-admin contributions
-use a separate Knowledge category in GitHub Issues for maintainer review, not CMS writes. No extra starter files, runtime,
-mandatory reflection, automatic write or CMS schema are introduced. Verify delivery and use manual
-synthetic scenarios before claiming behavioral effectiveness. Future work may evaluate revision-aware
-retrieval, bounded operational telemetry and extensions when actual needs justify them.
+PR #26 delivered [Reflection and Knowledge Contribution](../agents/reflection-protocol.md):
+conditional host-led reflection, sanitized provenance, overlap checks, review-ready candidates
+and explicit publication boundaries using the existing Knowledge CMS and feedback flow.
+Voluntary non-admin contributions use a separate Knowledge category in GitHub Issues for
+maintainer review, not CMS writes. No extra starter files, runtime, mandatory reflection,
+automatic write or CMS schema are introduced. Verify delivery and use manual synthetic
+scenarios before claiming behavioral effectiveness. Future work may evaluate revision-aware
+retrieval, bounded operational telemetry and delivery compatibility when actual needs justify them.
 No new memory storage, agent runtime or release dates are committed by this roadmap.
+
+## Next direction: curated core and consumer inheritance
+
+See [canonical positioning](positioning.md#product-strategy-curated-core-consumer-inheritance).
+Prioritize improvements to everyday user workflows, informed by external research and feedback.
+Extend or separate skills according to practical workflow boundaries, not catalog size or expertise
+taxonomy. Maintain general expertise for independent use; leave deep product-specific guidance
+with its owner. Preserve skill review, regression evidence, clear responsibility boundaries and
+low-overhead retrieval as capabilities expand. Validate direct use and consumer inheritance
+separately. Reuse Context Contract, Skill Composition and existing SDK domain extensions before
+proposing new APIs.
+
+When a concrete integration requires it, evaluate Agent Skills packaging and standard MCP skill
+delivery: check actual host support, reference closure, identity, integrity, collisions and
+invocation parity. Any adapter must be optional and backward compatible, with no extra default
+retrieval. This is a research direction, not a shipped capability or release commitment.
+
+Keep public feedback and Knowledge proposals in the existing GitHub Issues process. Polyms owns
+review, verification, release and CMS publication. No community catalog or publisher platform.

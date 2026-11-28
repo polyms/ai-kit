@@ -1,17 +1,33 @@
 # ai-kit
 
-Polyms AI Augmentation Layer for existing LLMs and AI tools.
+Polyms-curated AI Augmentation Layer for existing LLMs and AI tools.
 
 ## Product positioning (required for all changes)
 
 Read [canonical product positioning](docs/product/positioning.md) before changing the landing page,
 MCP, SDK, skills, composition, or architecture. AI Kit extends the host AI with skills, methodology,
-Knowledge and guidance. The **host** owns inference, reasoning, conversation, context and authorized
-tool execution. Memory in AI Kit hints means the executing host agent's own available memory and context. AI Kit defines memory-use methodology, not storage, APIs, provider engines or synchronization. Do not seek external memory connectors for a hint; business evidence retrieval is a separate task.
-Do not propose a server-side LLM, agent runtime, model router or AI orchestration engine. Metadata delivery, static retrieval,
-versioning and deterministic checks are in scope. See the [augmentation roadmap](docs/product/augmentation-roadmap.md)
-for planned capabilities and linked strategy documents; planned work is not implementation authorization. Product copy must address end-user benefit without
-claiming that AI Kit independently reasons, executes or has verified compatibility it has not tested.
+Knowledge and guidance. Polyms owns the official core, quality criteria and release decisions.
+Research and curate useful external methods. Organize skills by real, recurring user workflows,
+not expertise taxonomy. Extend or separate skills according to user intent, deliverables, handoffs,
+invocation and context needs; do not optimize for catalog size. Provide general expertise sufficient
+for independent workflow use; deep product-specific APIs, conventions and domain rules belong to
+their owners. Expand useful capabilities without expanding system responsibilities. Apply the
+[quality strategy](docs/product/quality-strategy.md) and record actual verification limits.
+
+Support direct use and consumer inheritance through existing delivery and contracts. Consumers own
+their additive extensions and private context. Independent skills may coexist in the host. Do not
+propose a third-party skill registry, aggregator, marketplace or proprietary extension engine.
+
+The **host** owns inference, reasoning, conversation, context and authorized tool execution. Memory
+in AI Kit hints means the executing host agent's own available memory and context. AI Kit defines
+memory-use methodology, not storage, APIs, provider engines or synchronization. Do not seek external
+memory connectors for a hint; business evidence retrieval is a separate task.
+Do not propose a server-side LLM, agent runtime, model router or AI orchestration engine. Metadata
+delivery, static retrieval, versioning and deterministic checks are in scope. See the
+[augmentation roadmap](docs/product/augmentation-roadmap.md) for planned capabilities and linked
+strategy documents; planned work is not implementation authorization. Product copy must address
+end-user benefit without claiming that AI Kit independently reasons, executes or has verified
+compatibility it has not tested.
 
 ## Agent skills
 

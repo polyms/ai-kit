@@ -17,7 +17,27 @@ no third-party skill, code or substantial text is imported in this change.
 | [VoltAgent Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills/blob/main/LICENSE)           | MIT for the catalog                        | Discovery only; linked projects have independent licenses        |
 | [Agent Skills Specification](https://github.com/agentskills/agentskills)                                        | Apache-2.0                                 | Progressive disclosure and interoperable packaging concepts      |
 
-## Future imports
+## Research, adaptation and ownership
+
+Follow [canonical positioning](../product/positioning.md). External research may inform the
+Polyms-curated core; it is not a roadmap for third-party skill delivery.
+
+- **Research:** actively study external methods and real workflow gaps. Prefer independently written
+  guidance that improves existing methods or addresses a distinct, recurring workflow. A reference
+  does not imply a dependency or an import.
+- **Adaptation:** Polyms reviews proposed core changes against existing methods, contracts and
+  quality gates. Verify provenance, licensing and reference/dependency closure before reusing
+  content; document attribution, applicable terms and changes. Only Polyms approves official releases.
+- **Consumer inheritance:** consumers reuse versioned AI Kit methodology with their own additive
+  domain guidance; they own and verify their extensions and private context.
+- **Coexistence:** independent skills remain host-selected and host-executed, without registration,
+  aggregation or hosting by AI Kit. Resolve material conflicts at the host without weakening
+  core gates or approved scope.
+
+Community suggestions use the existing [GitHub Issues feedback flow](../feedback.md); research or
+a suggestion does not authorize an import, a new skill, or Knowledge publication.
+
+## Maintainer-reviewed content reuse
 
 Check the license of the exact revision and file, including referenced assets, dependencies and
 third-party notices. Public availability is not a license. If importing or adapting MIT expression,

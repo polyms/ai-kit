@@ -12,7 +12,7 @@ parallel token systems that bypass the adopted design system. Apply visual patte
 context: intentional brand, accessibility, content needs and approved design choices take precedence
 over stylistic defaults. Fabricated content and broken accessibility are never aesthetic exceptions.
 
-## §A — Big bans (never ship)
+## §A — High-risk visual patterns
 
 | Ban                                                         | Why it reads as slop                                                                          |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ over stylistic defaults. Fabricated content and broken accessibility are never a
 | Stock AI footer (4 link columns · social row · tiny ©)            | Genre-blind sitemap cosplay                                                   |
 | Re-drawn browser / phone / IDE chrome around screenshots          | Fake OS frame; use real screenshot + hairline at most                         |
 | Invented metrics / testimonials / logo counts                     | Proof bar lies; use `—` + “metric to confirm” or drop slot                    |
-| Emoji as primary feature icons (`✨` `🚀` `⚡`)                   | OS-glyph shortcut; one icon library (ui-kit → Hugeicons) or omit              |
+| Emoji as primary feature icons (`✨` `🚀` `⚡`)                   | OS-glyph shortcut; one project-approved icon family or omit              |
 | Mid-render hex / OKLCH bypassing named tokens                     | Theme drift; lift into token then `var(--…)`                                  |
 | Inter (or one sans) as both display and body with no pairing      | Template type on marketing; product OK if brandkit single-face is intentional |
 
@@ -86,7 +86,7 @@ When output still looks bad after spec v2:
 | Spec has tokens but no **layout bug** notes | Add viewport-specific grid rules (`sm`/`md`/`lg`) — bento often breaks at `grid-cols-2` |
 | Adopted primitives not used | Hard gate when spec maps those primitives |
 | No screenshot review                        | **Visual acceptance** in PREFLIGHT — hero + one scroll section                          |
-| Theme wrong on first paint                  | ADR dark-first vs `prefers-color-scheme` — spec must state flash script or default      |
+| Theme wrong on first paint                  | Check approved theme/default and first-paint behavior      |
 
 ## §E — Audit punch list (report format)
 
@@ -97,6 +97,8 @@ When scoring shipped UI (redesign audit-only or visual-ship failures), report ea
   why (one line)
   → fix (one line)
 ```
+
+Document justified pattern exceptions with evidence; never waive truthfulness or accessibility.
 
 **Severity (default):** §A → `critical` · §A2 → `major` (use `minor` for punctuation-level
 copy nits only) · §B miss → `major`. Do not invent severities outside this map.

@@ -96,7 +96,9 @@ never claim rendered success or a test pass without evidence. Stop when scoped a
 met; do not continue restyling good UI.
 
 **Done when:** requested audit/proposal is delivered, or authorized changes and evidence are
-reported with remaining blockers. A no-op is valid when no change is justified.
+reported with remaining blockers. Implementation is ready only when applicable acceptance gates
+pass or are explicitly not applicable; unverified gates block readiness. A no-op is valid when
+no change is justified by the available evidence.
 
 ## Provenance
 

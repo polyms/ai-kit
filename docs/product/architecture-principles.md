@@ -80,9 +80,13 @@ criteria, assumptions, blockers and actual receipts. The receiving skill checks 
 keeps approved facts separate from proposals and stops affected work if a material gap remains.
 Session-local context is sufficient; do not create a persistent ledger merely for composition.
 
-Domain composition is additive: AI Kit provides general methodology; the business supplies trusted
-domain rules, context requirements, destination templates and authorized actions. Core safeguards
-and quality gates cannot be weakened. Keep private values in the consumer, not in AI Kit.
+Organize skills around recurring user workflows, not product or expertise taxonomies. Define
+boundaries by intent, deliverables, invocation and handoff needs; avoid duplicate methods and forced
+consolidation. Domain composition is additive: AI Kit provides general methodology and enough
+general expertise for independent workflow use; product owners supply specialized knowledge,
+APIs and conventions. The business supplies trusted domain rules, context requirements,
+destination templates and authorized actions. Core safeguards and quality gates cannot be weakened.
+Keep private values in the consumer, not in AI Kit.
 Astra issue authoring illustrates this boundary: generic bug/task/reqs methodology plus Astra's
 own issue rules and template; applying a skill does not grant permission to create an issue.
 
@@ -117,9 +121,18 @@ local skills can reference shared methods when useful.
 - Compatibility is proven for actual adapters and host clients, not inferred from shared syntax.
   Forward relevant contract and guidance in consumer responses. Preserve independence of SDK and
   skill release versions; early experimental snapshots may be retired by explicit decision.
-- Future inward external skill sources may reuse the same packaging, discovery and quality
-  principles. Do not make an external registry or aggregator mandatory. Check provenance,
-  licensing, dependency closure and exact revision before any import.
+- Consumer inheritance reuses existing versioned core bundles, contracts and additive domain
+  guidance (including SDK `extendSkill()` where useful). It does not require a new extension
+  schema, dependency resolver or runtime. Consumers own and verify their extensions.
+- Independent external or private skills coexist through host-native selection and composition.
+  Resolve material conflicts at the host without weakening core gates or approved scope.
+  AI Kit does not discover, aggregate, register or host third-party skills as a product capability.
+- Prefer standard-compatible delivery of Polyms-curated skills when an actual consumer benefits.
+  Validate package dependency closure, source identity, invocation semantics and host behavior
+  before claiming compatibility. Preserve current delivery and add no mandatory retrieval.
+- External methodology may inform a maintainer-reviewed core change. Before importing any content,
+  verify its license, provenance, dependency closure and exact revision. Community suggestions use
+  the existing GitHub Issues flow; only Polyms approves official releases and Knowledge publication.
 - Memory hints refer to the executing agent's own available native memory and context, not an external memory integration. No connector discovery, lookup, synchronization or persistence is implied. External business records are separate task evidence; access them only for an actual authorized task need.
 - Keep AI Kit internals unobtrusive for ordinary business users; expose version/source diagnostics
   when technically requested, without hiding failures or inventing compatibility.

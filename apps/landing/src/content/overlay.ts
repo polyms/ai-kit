@@ -352,8 +352,8 @@ export const skillOverlays: SkillOverlay[] = [
     invoke: '/design',
     slug: 'design',
     description: {
-      en: 'Turn a PRD or feature brief into an engineering-ready UI spec mapped to @polyms/ui-kit.',
-      vi: 'Biến PRD hoặc tóm tắt tính năng thành đặc tả UI sẵn sàng cho kỹ thuật, map theo @polyms/ui-kit.',
+      en: 'Turn a PRD or feature brief into an engineering-ready UI spec mapped to the project's existing design system.',
+      vi: 'Biến PRD hoặc tóm tắt tính năng thành đặc tả UI sẵn sàng cho kỹ thuật, map theo design system hiện có của dự án.',
     },
     invocation: 'user',
     domain: 'design',
@@ -362,15 +362,15 @@ export const skillOverlays: SkillOverlay[] = [
     relatedAgents: ['designer'],
     agentPanel: {
       role: 'PRINCIPAL DESIGNER',
-      owns: ['docs/design/', '@polyms/ui-kit component maps'],
+      owns: ['docs/design/', 'project design-system component maps'],
       invokeHint: {
         en: 'Use the designer to spec UI from PRD #42',
         vi: 'Nhờ agent designer viết đặc tả giao diện từ PRD #42',
       },
     },
     summary: {
-      en: 'Write UI specs at `docs/design/<feature>.md` — flows, empty/loading/error/success states, accessibility, and ui-kit component maps.',
-      vi: 'Viết đặc tả UI tại `docs/design/<feature>.md` — luồng, bốn trạng thái empty/loading/error/success, a11y, và map component ui-kit.',
+      en: 'Write UI specs at `docs/design/<feature>.md` — flows, empty/loading/error/success states, accessibility, and project component maps.',
+      vi: 'Viết đặc tả UI tại `docs/design/<feature>.md` — luồng, bốn trạng thái empty/loading/error/success, a11y, và map component của dự án.',
     },
     whenToUse: {
       en: 'A PRD exists and screens or flows need a spec before `/dev` ships UI.',
@@ -407,8 +407,8 @@ export const skillOverlays: SkillOverlay[] = [
         vi: 'Đi qua màn hình và luồng — chốt trạng thái empty, loading, error, success.',
       },
       {
-        en: 'Confirm the spec lands at `docs/design/<feature>.md` with `@polyms/ui-kit` maps.',
-        vi: 'Xác nhận đặc tả nằm tại `docs/design/<feature>.md` kèm map `@polyms/ui-kit`.',
+        en: 'Confirm the spec lands at `docs/design/<feature>.md` with project component maps.',
+        vi: 'Xác nhận đặc tả nằm tại `docs/design/<feature>.md` kèm map component của dự án.',
       },
       {
         en: 'Hand off to `/dev` with the design path.',
