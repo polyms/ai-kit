@@ -92,8 +92,10 @@ Ids come from search results — never from skill memory or seed fixtures.
 ## Knowledge coverage
 
 Gap/hit check for intentional axis **subsets** — complements `search_knowledge`, does not replace
-it. Soft-required for `/setup` (persist into stack-profile), `/arch`, and `/arch-refactor`
-(those two **re-call MCP** for the subset under work; do not trust stale stack-profile alone).
+it. Useful for optional `/setup` Coverage notes and broad architecture inventories. For targeted
+seams in `/arch` or `/arch-refactor`, search directly and open relevant recipes; do not require
+a separate coverage call. Refresh coverage when the inventory itself matters; stale stack-profile
+notes are not current evidence.
 
 ### Tool: `get_knowledge_coverage`
 

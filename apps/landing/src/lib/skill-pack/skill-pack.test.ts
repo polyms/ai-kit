@@ -232,6 +232,24 @@ describe('skill pack MCP tools', () => {
     }
   })
 
+  it('loads evidence guidance with research and the selected slice template with to-issues', async () => {
+    const research = starterPaths('research')
+    expect(research).toContain('skills/research/research-template.md')
+    expect(research).toContain('skills/research/evidence-guide.md')
+    const slice = legacyWorkflow('to-issues')!.starterPaths
+    expect(slice).toContain('skills/task/vertical-slicing.md')
+    expect(slice).toContain('skills/task/vertical-slice-template.md')
+    expect(slice).not.toContain('skills/task/task-template.md')
+    expect(getSkillPack('to-issues')).toEqual(getSkillPack('task'))
+    expect(getSkillPack('task')!.files.map(file => file.path)).toContain('skills/task/task-template.md')
+    for (const [name, paths] of [['research', research], ['to-issues', slice]] as const) {
+      const fetchFile = vi.fn<typeof fetch>(async () => new Response('# Starter'))
+      const result = await executeGetSkillPack(name, fetchFile, undefined, 'starter')
+      expect(result.isError).toBeUndefined()
+      expect(fetchFile.mock.calls.map(call => call[0]).sort()).toEqual(paths.map(skillPackRawUrl).sort())
+    }
+  })
+
   it('preserves manifest and full strategies and rejects ambiguous selection before fetching', async () => {
     const fetchFile = vi.fn<typeof fetch>(async () => new Response('# Content'))
     const manifest = await executeGetSkillPack('qa', fetchFile, undefined, 'manifest')

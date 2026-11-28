@@ -379,7 +379,10 @@ export function legacyWorkflow(name: string) {
     requestedName: alias,
     canonical,
     workflowPath,
-    starterPaths: [...new Set([...starterPaths(canonical), workflowPath])],
+    starterPaths: alias === 'to-issues'
+      ? [...starterPaths(canonical).filter(path => path !== 'skills/task/task-template.md'),
+          workflowPath, 'skills/task/vertical-slice-template.md']
+      : [...new Set([...starterPaths(canonical), workflowPath])],
   }
 }
 
@@ -461,5 +464,7 @@ export function starterPaths(name: SkillPackName): string[] {
     const primary = WORK_SKILL_PATHS[name][1]
     if (primary) paths.push(primary)
   }
+  // Research commonly needs both the short output shape and source verification guidance.
+  if (name === 'research') paths.push('skills/research/evidence-guide.md')
   return paths
 }

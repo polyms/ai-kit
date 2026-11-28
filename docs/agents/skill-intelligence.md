@@ -51,8 +51,10 @@ await get_skill_pack({
 The first retrieval already returns other files' metadata; a separate manifest-only call is usually
 unnecessary. Short work packs start with workflow, shared standard, context guidance and default template;
 reqs/docs start with workflow, standard and context guidance; design starts with workflow and context
-guidance. Load additional templates/references
-before the step that needs them. Reuse files within the current session. No server-side session state.
+guidance. Research includes its short evidence guide with the output template; the legacy
+`to-issues` starter loads the vertical slicing workflow and slice template instead of the generic
+task template. Full retrieval and canonical task starters remain unchanged. Load additional
+templates/references before the step that needs them. Reuse files within the current session. No server-side session state.
 If a single skill is known, `get_skill_pack({name, strategy: "starter"})` skips catalog discovery.
 For multi-skill composition, discover recipe metadata if it is not already available.
 For composition, use explicit starter paths minus still-applicable shared files already loaded

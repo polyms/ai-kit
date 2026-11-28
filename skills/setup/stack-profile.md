@@ -59,7 +59,8 @@ Do **not** pass the full axes list in one shot. For each intent:
 ```markdown
 ## Coverage
 
-Bootstrap only — re-call `get_knowledge_coverage` in `/arch` / `/arch-refactor`.
+Bootstrap only — refresh coverage when an architecture inventory needs it; targeted seam work
+searches Knowledge directly.
 
 | Intent    | Axes subset                              | Covered | Article ids |
 | --------- | ---------------------------------------- | ------- | ----------- |

@@ -27,20 +27,18 @@ Knowledge before inventing conventions — [Knowledge pointer](../../docs/agents
 
 1. Read **`docs/agents/stack-profile.md`** when present — pass `axes` to search. Coverage notes
    there are **bootstrap only** — not live SSOT.
-2. Soft-require: call **`get_knowledge_coverage`** for the design-intent axis **subset under work**
-   (heuristic subset from [setup stack-profile](../setup/stack-profile.md), or a tighter subset for
-   this session). Do not invent seams when coverage already lists a hit — still
-   **`search_knowledge`** to open recipes.
-3. Call **`search_knowledge`** with `q` (seam topic) and `intent: "design"` — no MCP: browse
-   `/knowledge?q=…&intent=design` on the kit site
-4. Open **`get_knowledge`** on the **best search hit** — read chunks in **`sortOrder`** (ids from
-   results, not memorized)
-5. No match: fall back to [stack-defaults.md](../dev/stack-defaults.md); irreversible **why** stays
-   in `docs/adr/`
+2. For a known seam, call **`search_knowledge`** directly with `q` (seam topic) and
+   `intent: "design"` — no MCP: browse `/knowledge?q=…&intent=design` on the kit site.
+   Use **`get_knowledge_coverage`** only when a gap/hit inventory for a stack-axis subset is useful
+   (e.g. a broad audit or unclear coverage); it is not a prerequisite to a targeted search.
+3. Open **`get_knowledge`** on the **best relevant search hit** — read chunks in **`sortOrder`**
+   (ids from results, not memorized).
+4. No match: fall back to [stack-defaults.md](../dev/stack-defaults.md); irreversible **why** stays
+   in `docs/adr/`. If retrieval is unavailable, state that limit rather than claiming no match.
 
-**Completion criterion:** At least one design article opened in sortOrder, or explicit no-match with
-search terms documented before applying stack-defaults / ADR; coverage re-called for the subset under
-work when MCP is available.
+**Completion criterion:** Relevant design recipe opened in sortOrder, or search terms and no-match
+or retrieval limitation documented before applying the appropriate fallback. Coverage inventory
+is performed only when useful; a coverage hit does not substitute for reading a recipe.
 
 Skip this section when the session is vocabulary-only (defining seam/depth with no stack-combo
 choice).
