@@ -118,13 +118,13 @@ service before asserting an improvement. Production MCP 0.4.0 verified 26 packs 
 projection (19,620 vs 55,416 prior full JSON characters); this is not a token or latency benchmark.
 Real host behavior and model effectiveness require separate evidence.
 
-## Next focus: reflection and Knowledge contribution
+## Delivered: reflection and Knowledge contribution
 
-[Reflection and Knowledge Contribution](../agents/reflection-protocol.md) adds conditional host-led
+PR #26 delivered [Reflection and Knowledge Contribution](../agents/reflection-protocol.md): conditional host-led
 reflection, sanitized provenance, overlap checks, review-ready candidates and explicit publication
 boundaries using the existing Knowledge CMS and feedback flow. Voluntary non-admin contributions
-use a separate Knowledge category in GitHub Issues for maintainer review, not CMS writes. No extra starter files, runtime,
-mandatory reflection, automatic write or CMS schema are introduced. Verify delivery and use manual
+use a separate Knowledge category in GitHub Issues for maintainer review, not CMS writes. No extra
+starter files, runtime, mandatory reflection, automatic write or CMS schema are introduced. Verify delivery and use manual
 synthetic scenarios before claiming behavioral effectiveness. Future work may evaluate revision-aware
 retrieval, bounded operational telemetry and delivery compatibility when actual needs justify them.
 No new memory storage, agent runtime or release dates are committed by this roadmap.

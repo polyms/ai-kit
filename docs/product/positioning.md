@@ -29,8 +29,9 @@ AI Kit is a focused, Polyms-maintained methodology library, not a community skil
 Prefer improving the coherence, usefulness and verification of the existing catalog over increasing
 its size. Add a core skill only when a distinct, recurring need cannot be met by existing methods.
 Polyms owns the official catalog, quality criteria, review, verification and release decisions.
-Record the actual verification scope and limitations; curation does not imply universal host
-compatibility or measured model-quality improvement.
+Apply the existing [quality strategy](quality-strategy.md): review methodology and overlap,
+verify relevant contracts, references and regressions, and record actual evidence and limitations.
+Delivery checks alone do not establish host behavior or model-quality improvement.
 
 There are two complementary consumption models:
 
@@ -79,7 +80,8 @@ effectiveness. That is testing infrastructure, not product-side inference.
 - No execution proxy that assumes control of the host AI's external integrations.
 - No mandatory workflow chain: the host selects the smallest useful skill set for the user's goal.
 - No marketplace, third-party skill registry, external skill aggregator or community publishing platform.
-- No proprietary extension engine or mandatory extension metadata; use existing contracts and host capabilities.
+- No proprietary extension engine or mandatory extension metadata; use existing contracts and host
+  capabilities.
 
 Metadata-driven discovery, static retrieval, caching, versioning and deterministic validation **are**
 within AI Kit's scope because they make augmentation dependable without duplicating host AI features.
@@ -146,7 +148,8 @@ conflict with the agreed ownership boundary, this positioning takes precedence.
 
 ## Product language
 
-**Use:** "AI Augmentation Layer", "extend the AI tools you already use",
+**Use:** "AI Augmentation Layer", "Polyms-curated", "consumer inheritance",
+"extend the AI tools you already use",
 "reusable skills and methodology", "host AI", "skill delivery", "AI Chat Tools" and
 "AI Development Tools".
 
