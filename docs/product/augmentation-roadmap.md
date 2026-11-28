@@ -97,9 +97,11 @@ captured in the strategy documents, not assigned release numbers or a fixed deli
   via authorized external evidence or opt-in synthetic harnesses. No inspection of hidden model
   reasoning, no collection of private conversations or memory records, no central agent telemetry
   platform. Separate operational telemetry from memory and Knowledge.
-- Ecosystem: support authorized external skill sources and consumer-specific extensions where
-  they add value, preserving licensing, version/provenance and quality boundaries. Avoid a
-  mandatory registry, orchestration engine or vendor-specific runtime.
+- Consumer inheritance and compatibility: prioritize a focused, verified Polyms-curated core and
+  reuse existing contracts and SDK overlays for consumer-owned domain extensions. Independent
+  external skills coexist through the host. No third-party aggregator, registry, marketplace,
+  community skill publication or extension engine is planned. Evaluate standards-based delivery
+  of official skills only against demonstrated consumer needs and actual host support.
 
 ## Delivered: delivery and context efficiency
 
@@ -124,5 +126,20 @@ boundaries using the existing Knowledge CMS and feedback flow. Voluntary non-adm
 use a separate Knowledge category in GitHub Issues for maintainer review, not CMS writes. No extra starter files, runtime,
 mandatory reflection, automatic write or CMS schema are introduced. Verify delivery and use manual
 synthetic scenarios before claiming behavioral effectiveness. Future work may evaluate revision-aware
-retrieval, bounded operational telemetry and extensions when actual needs justify them.
+retrieval, bounded operational telemetry and delivery compatibility when actual needs justify them.
 No new memory storage, agent runtime or release dates are committed by this roadmap.
+
+## Next direction: curated core and consumer inheritance
+
+See [canonical positioning](positioning.md#product-strategy-curated-core-consumer-inheritance).
+Prioritize skill review, regression evidence, clear responsibility boundaries and low-overhead
+retrieval over catalog growth. Validate direct use and consumer inheritance separately. Reuse
+Context Contract, Skill Composition and existing SDK domain extensions before proposing new APIs.
+
+When a concrete integration requires it, evaluate Agent Skills packaging and standard MCP skill
+delivery: check actual host support, reference closure, identity, integrity, collisions and
+invocation parity. Any adapter must be optional and backward compatible, with no extra default
+retrieval. This is a research direction, not a shipped capability or release commitment.
+
+Keep public feedback and Knowledge proposals in the existing GitHub Issues process. Polyms owns
+review, verification, release and CMS publication. No community catalog or publisher platform.

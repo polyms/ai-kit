@@ -78,7 +78,7 @@ hero_ctaPrimary: "Set up AI Kit for chat"
 hero_ctaSecondary: "Explore skills →"
 hero_line1: "Extend the AI"
 hero_line2: "you already use"
-hero_sub: "Equip the AI tools you already use with reusable skills and structured methods for research, business requirements, planning, QA and software development. AI Kit supplies guidance; your AI handles reasoning and authorized actions."
+hero_sub: "Equip your AI tools with Polyms-curated skills and structured methods for research, requirements, planning, QA and software development. AI Kit provides guidance; your AI handles reasoning and authorized actions."
 
 # --- positioning ---
 positioning_ask_title: "Ask your AI"
@@ -90,7 +90,7 @@ positioning_apply_body: "Your AI checks available authorized evidence, flags unv
 positioning_label: "How it works"
 positioning_title: "Your AI, with a better playbook."
 positioning_intro: "Your AI chooses and applies the relevant guidance in a compatible client. AI Kit provides the methodology, not a separate execution engine."
-positioning_note: "AI Kit supplies methodology and references, not another model or agent runtime. Memory means the host agent's own available context; private business data stays with its owner. MCP, SDK, native skills and plugins are delivery options where supported."
+positioning_note: "Use AI Kit directly in compatible tools or reuse its core methodology in your own product. Polyms maintains and verifies the official skills; your product owns its extensions and private data. Memory stays with the host. MCP, SDK, native skills and plugins are delivery options where supported, not another agent runtime."
 
 intelligence_technical_details: "View technical MCP retrieval example"
 
@@ -165,8 +165,8 @@ principles_3_body: "Use tests, type checks and debugging evidence rather than ge
 principles_3_title: Feedback loops
 principles_4_body: "Document important boundaries and design decisions before changes spread."
 principles_4_title: Design every day
-principles_5_body: "Inspect, adapt and version local skills to fit your team's standards."
-principles_5_title: "Open and adaptable"
+principles_5_body: "Polyms reviews and verifies a focused core catalog. Reuse it with your own team standards; share feedback through GitHub Issues."
+principles_5_title: "Curated and adaptable"
 principles_titleAccent: "principles."
 principles_titlePrefix: "Engineering"
 
@@ -336,7 +336,7 @@ recipe_release_body: "Reconcile scope and QA evidence against release gates, the
 nav_sdk: "SDK"
 sdk_hero_path: "For Business MCP developers · versioned skill delivery and local caching"
 sdk_title: "Bring AI Kit to your own MCP."
-sdk_intro: "Use the same requirements, planning and review methodology inside your business server. Your MCP owns domain context and operations; AI Kit supplies reusable skill instructions."
+sdk_intro: "Inherit Polyms-curated requirements, planning and review methodology in your business server. Your MCP owns its domain extensions, context and operations; AI Kit supplies the reusable core."
 sdk_release_note: "Install the latest SDK package. Skill releases update independently; the SDK resolves the latest skill version by default."
 sdk_feature_static: "Versioned static bundles"
 sdk_feature_static_body: "Pinned Git content is verified and bundled at build time. No GitHub fetch is needed on the provider request path."

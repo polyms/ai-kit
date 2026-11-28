@@ -1,6 +1,6 @@
 # ai-kit
 
-**AI Kit is an AI Augmentation Layer for the AI tools you already use.**
+**AI Kit is a Polyms-curated AI Augmentation Layer for the AI tools you already use.**
 
 It extends existing LLMs and AI clients with reusable skills, structured methodologies, domain knowledge,
 templates, context contracts and composable workflow guidance. The **host AI** remains responsible for
@@ -12,6 +12,12 @@ and QA inside compatible AI chat tools. For engineers, the same methodology supp
 in coding assistants. Client capabilities and invocation methods vary.
 
 Use native/local skill installation, MCP or the SDK to deliver the same version-controlled methodology.
+Use AI Kit directly in compatible tools, or inherit its core methodology in products such as Astra
+and add trusted domain rules, templates and context requirements on the consumer side.
+Independent skills can coexist in the host; they do not need to be registered with AI Kit.
+
+Polyms maintains and verifies the official core. The goal is a focused, coherent catalog rather
+than a community marketplace. Consumers own their adaptations and integration behavior.
 
 **Kit site:** [ai-kit.polyms.dev](https://ai-kit.polyms.dev) — browse skills, copy sample prompts, quick start. Source in `apps/landing/`.
 
@@ -40,7 +46,8 @@ Simply tell your AI client what worked or what should change. AI Kit's
 uses an independently connected GitHub `create_issue` action to publish
 on your behalf. If no GitHub integration is available, you get a
 **prefilled issue link**, not a blank form. No benchmarks or trace exports
-required. See [AI-assisted feedback](docs/feedback.md).
+required. Polyms reviews proposals and decides what enters the official core or Knowledge catalog;
+feedback does not grant publication rights. See [AI-assisted feedback](docs/feedback.md).
 
 ## Product boundary
 
@@ -56,7 +63,7 @@ AI Kit **augments** host assistants; it does not replace them or take over user 
 AI Kit's server may deliver skill content and Knowledge, but does **not** perform LLM inference for
 end-user work. See [canonical product positioning](docs/product/positioning.md) before changing
 architecture or product messaging. The [augmentation roadmap](docs/product/augmentation-roadmap.md)
-records current and planned capabilities. AI Kit does not store or manage agent or business memory;
+records current and planned capabilities, including consumer inheritance. AI Kit does not store or manage agent or business memory;
 its live Memory Protocol guides the executing agent to reuse its own available memory and context, not to connect to an external memory system. The roadmap links the
 architecture, memory, Knowledge and quality strategies; these describe direction, not shipped features.
 
@@ -70,7 +77,7 @@ Inspired by [Matt Pocock's skills](https://github.com/mattpocock/skills) — bui
 | **Small and composable**   | Short-named skills (`/reqs`, `/design`, `/dev`) you combine per task — no heavyweight process that takes away control |
 | **Feedback loops**         | `/dev` encodes TDD, types, and debugging discipline — agents need fast signal, not blind codegen                      |
 | **Design every day**       | Specs name modules and seams; code skills resist the ball of mud agents accelerate                                    |
-| **Hack and own them**      | Fork, adapt, commit back — skills are yours, not black-box prompts                                                    |
+| **Curated and adaptable** | Inspect, reuse or adapt skills locally; Polyms reviews and verifies official releases. |
 
 Heavy frameworks that own the whole process can hide bugs in the process itself. These skills stay **small, explicit, and composable** — you stay in control.
 

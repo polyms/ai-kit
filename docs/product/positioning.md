@@ -1,6 +1,6 @@
 # AI Kit product positioning
 
-> **Canonical positioning:** AI Kit is an **AI Augmentation Layer** for existing LLMs and AI tools.
+> **Canonical positioning:** AI Kit is a Polyms-curated **AI Augmentation Layer** for existing LLMs and AI tools.
 > It extends their capabilities with reusable skills, structured methodologies, domain knowledge,
 > templates, context contracts, and composable workflow guidance. The product direction also includes
 > guidance for effective use of the executing host AI's own available memory and context.
@@ -21,6 +21,35 @@ context contracts, evidence boundaries, and verifiable handoff/checking practice
 The host model still determines how well it understands and carries out the work;
 skills may influence **process consistency and artifact structure**, not the
 model's underlying capability. Evaluation must distinguish those effects.
+
+## Product strategy: curated core, consumer inheritance
+
+AI Kit is a focused, Polyms-maintained methodology library, not a community skill platform.
+Prefer improving the coherence, usefulness and verification of the existing catalog over increasing
+its size. Add a core skill only when a distinct, recurring need cannot be met by existing methods.
+Polyms owns the official catalog, quality criteria, review, verification and release decisions.
+Record the actual verification scope and limitations; curation does not imply universal host
+compatibility or measured model-quality improvement.
+
+There are two complementary consumption models:
+
+- **Direct use:** users apply selected AI Kit skills in compatible chat and development tools.
+  Direct use does not mean AI Kit is a standalone assistant or execution runtime.
+- **Consumer inheritance:** products such as Astra reuse versioned core methodology and compose
+  trusted local domain instructions, templates and context requirements with it. Inheritance is
+  semantic and additive, not a new class hierarchy, runtime or permission model.
+
+Consumers own their extensions, private context and integration behavior. The host owns skill
+selection and execution. Independent third-party skills can coexist in the host without registration,
+import or hosting by AI Kit. Neither a consumer extension nor an independent skill is an official
+Polyms-verified AI Kit skill. Preserve existing contracts, invocation and quality gates when claiming
+to apply AI Kit methodology; local adaptations remain the responsibility of their owner.
+
+Community feedback, defects, ideas and sanitized Knowledge proposals enter through the existing
+[GitHub Issues feedback flow](../feedback.md). Polyms reviews, validates and refines accepted
+contributions before any official release or Knowledge publication. No community publisher catalog,
+self-service skill publishing or automatic promotion is planned. The MIT license and users' ability
+to inspect, fork and adapt the repository remain unchanged; a fork is not an official release.
 
 ## Ownership boundaries
 
@@ -48,6 +77,8 @@ effectiveness. That is testing infrastructure, not product-side inference.
 - No mandatory memory backend, schema, storage technology or transfer of private context to AI Kit.
 - No execution proxy that assumes control of the host AI's external integrations.
 - No mandatory workflow chain: the host selects the smallest useful skill set for the user's goal.
+- No marketplace, third-party skill registry, external skill aggregator or community publishing platform.
+- No proprietary extension engine or mandatory extension metadata; use existing contracts and host capabilities.
 
 Metadata-driven discovery, static retrieval, caching, versioning and deterministic validation **are**
 within AI Kit's scope because they make augmentation dependable without duplicating host AI features.
@@ -103,7 +134,7 @@ action occurred.
 ## Strategy documents
 
 - [Architecture principles](architecture-principles.md): context, composition, local/remote skills,
-  integrations and ownership.
+  consumer inheritance, integrations and ownership.
 - [Memory strategy](memory-strategy.md): research rationale and shipped provider-neutral guidance.
 - [Knowledge strategy](knowledge-strategy.md): catalog evolution and reviewed improvement.
 - [Quality strategy](quality-strategy.md): evaluation, governance and bounded observability.
@@ -133,5 +164,6 @@ Before proposing a feature, documentation change or landing-page claim, ask:
 4. Does it preserve the boundary between public methodology, Knowledge and private user context?
 5. Does memory remain with its existing owner, and can skills work without access to memory?
 6. Are performance, quality and cross-client compatibility claims backed by actual tests?
+7. Does this improve the curated core or a demonstrated consumer need without expanding AI Kit into a platform?
 
 Keep this document, the README, the landing introduction and agent-facing instructions consistent.
