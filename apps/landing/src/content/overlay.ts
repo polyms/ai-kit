@@ -313,6 +313,41 @@ export const skillOverlays: SkillOverlay[] = [
     ],
   },
   {
+    name: 'polish',
+    invoke: '/polish',
+    slug: 'polish',
+    domain: 'design',
+    invocation: 'user',
+    githubPath: 'skills/polish/',
+    description: {
+      en: 'Refine existing UI without changing product behavior or requiring a new design spec.',
+      vi: 'Tinh chỉnh giao diện hiện có, giữ nguyên hành vi sản phẩm và không cần đặc tả mới.',
+    },
+    summary: {
+      en: 'Inspect the current screen, fix justified visual issues, and verify the result against the original.',
+      vi: 'Quan sát màn hình hiện tại, sửa vấn đề thị giác có căn cứ và đối chiếu kết quả với ban đầu.',
+    },
+    whenToUse: {
+      en: 'A working interface feels generic, inconsistent, overly decorative, or visually unfinished.',
+      vi: 'Giao diện đang hoạt động nhưng thiếu bản sắc, thiếu nhất quán hoặc có quá nhiều trang trí.',
+    },
+    boundaries: {
+      en: 'No new feature, rebrand, design-system migration, or functional changes without approval. Use /design for a new spec.',
+      vi: 'Không tự thêm tính năng, đổi thương hiệu, design system hoặc hành vi. Dùng /design khi cần đặc tả mới.',
+    },
+    prerequisites: [{ en: 'An existing UI or screenshot and requested scope.', vi: 'Giao diện hoặc ảnh hiện có và phạm vi yêu cầu.' }],
+    howTo: [
+      { en: 'Inspect the screen and preserve the existing identity and behavior.', vi: 'Quan sát màn hình và xác định bản sắc, hành vi cần giữ.' },
+      { en: 'Rank concrete issues and choose the smallest justified refinement.', vi: 'Xếp hạng vấn đề cụ thể và chọn thay đổi nhỏ nhất có căn cứ.' },
+      { en: 'Apply only authorized changes and compare the visual and functional results.', vi: 'Chỉ thực hiện thay đổi được phép và đối chiếu kết quả thị giác, chức năng.' },
+    ],
+    doneWhen: {
+      en: 'Findings are resolved or dispositioned; visual and behavior evidence or limitations are explicit.',
+      vi: 'Vấn đề đã được xử lý hoặc ghi nhận, kèm bằng chứng thị giác, hành vi hoặc giới hạn xác minh.',
+    },
+    samplePrompt: { en: '/polish this dashboard without changing behavior', vi: '/polish dashboard này, giữ nguyên hành vi' },
+  },
+  {
     name: 'design',
     invoke: '/design',
     slug: 'design',
