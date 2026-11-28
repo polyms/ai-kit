@@ -5,7 +5,7 @@
 AI Kit extends its existing engineering workflows with reusable research, business, requirements,
 documentation and ticket-authoring capabilities. The same skill source serves local coding assistants
 and remote MCP clients, without client-specific workflow forks. The native and live MCP catalogs
-in the portable-skills implementation have 26 canonical packs; the live MCP expansion takes effect
+in the portable-skills implementation have 27 canonical packs; the live MCP expansion takes effect
 only after deployment. Immutable SDK release 0.3.5 retains its original 13 packs and content.
 Use the actual returned packCount and source/version metadata to distinguish these channels.
 
@@ -38,7 +38,7 @@ Agent applies workflow -> drafts Markdown -> authorized client integration (if r
 Knowledge retrieval and authoring remain the separate Ops CMS/Postgres capability on the same
 MCP endpoint. No new service, database, cache, dependency or MCP tool is introduced for skill delivery.
 
-## Canonical native and live MCP catalog (26 packs)
+## Canonical native and live MCP catalog (27 packs)
 
 | Pack     | Intended output                                        | Bundled references                                                           |
 | -------- | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
@@ -48,6 +48,7 @@ MCP endpoint. No new service, database, cache, dependency or MCP tool is introdu
 | docs     | Business documents or developer documentation          | business-doc-template.md, work-records.md                                    |
 | task     | Actionable standalone task ticket or vertical slices   | task-template.md, vertical-slicing.md, vertical-slice-template.md                                                             |
 | bug      | Evidence-based defect report                           | bug-template.md                                                              |
+| polish | Existing UI visual refinement | Scope preservation, visual and behavior evidence |
 | design   | UI specification                                       | Existing design references; optional Polyms uiKit files                                   |
 | track    | Ticket review, backlog snapshot, verified update or triage | tracking-templates.md, triage-workflow.md                                                        |
 | plan     | Effort estimate and delivery plan                      | delivery-plan-template.md                                                    |
@@ -93,6 +94,7 @@ skills/
   task/      SKILL.md, task-template.md
   bug/       SKILL.md, bug-template.md
   design/    SKILL.md, existing design references
+  polish/    SKILL.md
   track/     SKILL.md, tracking-templates.md
   plan/      SKILL.md, delivery-plan-template.md
   qa/        SKILL.md, qa-templates.md
@@ -117,7 +119,7 @@ can connect or automatically invoke remote skills.
 
 1. For uncertain intent, call `list_skill_packs({view: "routing"})`. If a single skill is already known,
    call `get_skill_pack({name, strategy: "starter"})` directly without discovery.
-2. Select only relevant packs using descriptions and routing hints; honor native client policy and explicit user choices. For conversational MCP, `mcpSelection: intent` permits natural-language task selection, including reqs/design/docs. `explicit-intent` requires a clearly requested special workflow/outcome or bounded authorized assignment, not slash syntax. `nativeInvocation` is present for all packs and preserves installed skill policy. Legacy engineering `invocation` remains for backward compatibility. Selection grants no action authority.
+2. Select only relevant packs using descriptions and routing hints; honor native client policy and explicit user choices. For conversational MCP, `mcpSelection: intent` permits natural-language task selection, including reqs/design/polish/docs. `explicit-intent` requires a clearly requested special workflow/outcome or bounded authorized assignment, not slash syntax. `nativeInvocation` is present for all packs and preserves installed skill policy. Legacy engineering `invocation` remains for backward compatibility. Selection grants no action authority.
    Call `get_skill_pack` with the selected name and that pack's `starterPaths` as `paths`;
    exclude applicable shared files already loaded in the task. Read the selected pack's full contract.
    For multi-skill composition, discover recipe metadata if not already available.
@@ -147,7 +149,7 @@ controlled test fixture are needed for pre-merge content checks.
 
 ## Workflow boundaries and legacy aliases
 
-The expanded live MCP catalog exposes 26 canonical packs, including all engineering responsibilities, after deployment.
+The expanded live MCP catalog exposes 27 canonical packs, including all engineering responsibilities, after deployment.
 Use reqs for discovery or lean PRD publication; task for standard tickets or vertical slicing;
 track for inspect/update or triage. Align composes align-loop and domain-modeling. Arch designs
 interfaces; arch-refactor assesses the codebase. Collab prepares feature packets; dev implements.
@@ -241,7 +243,7 @@ pnpm build
 
 After merge and Vercel deployment, smoke-test with an authenticated MCP client:
 
-- Discover the actual packCount (26 for the expanded live MCP); fetch each and verify every expected file is populated. Independently verify the immutable 0.3.5 catalog still has 13 packs.
+- Discover the actual packCount (27 for the expanded live MCP); fetch each and verify every expected file is populated. Independently verify the immutable 0.3.5 catalog still has 13 packs.
 - Confirm unknown pack handling; verify design still includes uiKit and no raw-URL follow-up is needed.
 - Draft a task, bug and BRD using their templates; check standalone context, testable criteria and unknowns.
 - Test at least two client implementations that support the endpoint's transport and OAuth.
