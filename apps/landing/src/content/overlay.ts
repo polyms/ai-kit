@@ -352,7 +352,7 @@ export const skillOverlays: SkillOverlay[] = [
     invoke: '/design',
     slug: 'design',
     description: {
-      en: 'Turn a PRD or feature brief into an engineering-ready UI spec mapped to the project's existing design system.',
+      en: 'Turn a PRD or feature brief into an engineering-ready UI spec using the existing project design system.',
       vi: 'Biến PRD hoặc tóm tắt tính năng thành đặc tả UI sẵn sàng cho kỹ thuật, map theo design system hiện có của dự án.',
     },
     invocation: 'user',
