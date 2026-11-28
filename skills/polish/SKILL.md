@@ -102,7 +102,8 @@ no change is justified by the available evidence.
 
 ## Provenance
 
-Methodology research: Damir Sokolovsky's [Unslop](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d)
+Methodology research: Damir Sokolovsky's
+[Unslop](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d)
 (CC BY 4.0). Independently written guidance informed by the audit, product-specific intent
 and incremental refinement concepts; no upstream code, assets, tokens or skill text imported.
 See the [license](https://github.com/heydamir/unslop/blob/620163eedb3529d9cd23a3994ed8d287d06f760d/LICENSE).

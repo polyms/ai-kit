@@ -119,7 +119,12 @@ can connect or automatically invoke remote skills.
 
 1. For uncertain intent, call `list_skill_packs({view: "routing"})`. If a single skill is already known,
    call `get_skill_pack({name, strategy: "starter"})` directly without discovery.
-2. Select only relevant packs using descriptions and routing hints; honor native client policy and explicit user choices. For conversational MCP, `mcpSelection: intent` permits natural-language task selection, including reqs/design/polish/docs. `explicit-intent` requires a clearly requested special workflow/outcome or bounded authorized assignment, not slash syntax. `nativeInvocation` is present for all packs and preserves installed skill policy. Legacy engineering `invocation` remains for backward compatibility. Selection grants no action authority.
+2. Select only relevant packs using descriptions and routing hints; honor native client policy and explicit
+  user choices. For conversational MCP, `mcpSelection: intent` permits natural-language task selection,
+  including reqs/design/polish/docs. `explicit-intent` requires a clearly requested special workflow/outcome
+  or bounded authorized assignment, not slash syntax. `nativeInvocation` is present for all packs and
+  preserves installed skill policy. Legacy engineering `invocation` remains for backward compatibility.
+  Selection grants no action authority.
    Call `get_skill_pack` with the selected name and that pack's `starterPaths` as `paths`;
    exclude applicable shared files already loaded in the task. Read the selected pack's full contract.
    For multi-skill composition, discover recipe metadata if not already available.
@@ -149,7 +154,8 @@ controlled test fixture are needed for pre-merge content checks.
 
 ## Workflow boundaries and legacy aliases
 
-The expanded live MCP catalog exposes 27 canonical packs, including all engineering responsibilities, after deployment.
+The expanded live MCP catalog exposes 27 canonical packs, including all engineering responsibilities, after
+deployment.
 Use reqs for discovery or lean PRD publication; task for standard tickets or vertical slicing;
 track for inspect/update or triage. Align composes align-loop and domain-modeling. Arch designs
 interfaces; arch-refactor assesses the codebase. Collab prepares feature packets; dev implements.
@@ -243,7 +249,8 @@ pnpm build
 
 After merge and Vercel deployment, smoke-test with an authenticated MCP client:
 
-- Discover the actual packCount (27 for the expanded live MCP); fetch each and verify every expected file is populated. Independently verify the immutable 0.3.5 catalog still has 13 packs.
+- Discover the actual packCount (27 for the expanded live MCP); fetch each and verify every expected file is
+  populated. Independently verify the immutable 0.3.5 catalog still has 13 packs.
 - Confirm unknown pack handling; verify design still includes uiKit and no raw-URL follow-up is needed.
 - Draft a task, bug and BRD using their templates; check standalone context, testable criteria and unknowns.
 - Test at least two client implementations that support the endpoint's transport and OAuth.

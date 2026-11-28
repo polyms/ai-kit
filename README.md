@@ -116,7 +116,8 @@ The goal: a coherent pipeline where PM artifacts hand off cleanly to design and 
 
 ### Catalog
 
-27 canonical skills are available both as native skill entries and live MCP packs. Select the relevant workflow within each skill; actual execution depends on the host.
+27 canonical skills are available both as native skill entries and live MCP packs. Select the relevant
+workflow within each skill; actual execution depends on the host.
 
 | Invoke | Scope |
 | --- | --- |

@@ -1,7 +1,8 @@
 # Anti-slop & composition
 
 Spec-level rules. `/dev` must resolve applicable §A / §A2 / §B findings (and §C in the spec)
-before shipping. Record justified visual-pattern exceptions, not exceptions to functional gates. Preserve the project's adopted design system and brand; do not choose a new library,
+before shipping. Record justified visual-pattern exceptions, not exceptions to functional gates. Preserve the
+project's adopted design system and brand; do not choose a new library,
 parallel token scale or arbitrary theme (product chrome stays consistent;
 marketing pages may vary layout family once per brief via
 [BRIEF-INFERENCE.md](BRIEF-INFERENCE.md)).
