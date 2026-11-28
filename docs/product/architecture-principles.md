@@ -80,8 +80,12 @@ criteria, assumptions, blockers and actual receipts. The receiving skill checks 
 keeps approved facts separate from proposals and stops affected work if a material gap remains.
 Session-local context is sufficient; do not create a persistent ledger merely for composition.
 
-Domain composition is additive: AI Kit provides general methodology; the business supplies trusted
-domain rules, context requirements, destination templates and authorized actions. Core safeguards
+Organize skills around recurring user workflows, not product or expertise taxonomies. Define
+boundaries by intent, deliverables, invocation and handoff needs; avoid duplicate methods and forced
+consolidation. Domain composition is additive: AI Kit provides general methodology and enough
+general expertise for independent workflow use; product owners supply specialized knowledge,
+APIs and conventions. The business supplies trusted domain rules, context requirements,
+destination templates and authorized actions. Core safeguards
 and quality gates cannot be weakened. Keep private values in the consumer, not in AI Kit.
 Astra issue authoring illustrates this boundary: generic bug/task/reqs methodology plus Astra's
 own issue rules and template; applying a skill does not grant permission to create an issue.

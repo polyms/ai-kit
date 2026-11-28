@@ -22,8 +22,9 @@ no third-party skill, code or substantial text is imported in this change.
 Follow [canonical positioning](../product/positioning.md). External research may inform the
 Polyms-curated core; it is not a roadmap for third-party skill delivery.
 
-- **Research:** study external methods, identify gaps and prefer independently written guidance
-  that improves existing skills. A reference does not imply a dependency or an import.
+- **Research:** actively study external methods and real workflow gaps. Prefer independently written
+  guidance that improves existing methods or addresses a distinct, recurring workflow. A reference
+  does not imply a dependency or an import.
 - **Adaptation:** Polyms reviews proposed core changes against existing methods, contracts and
   quality gates. Verify provenance, licensing and reference/dependency closure before reusing
   content; document attribution, applicable terms and changes. Only Polyms approves official releases.

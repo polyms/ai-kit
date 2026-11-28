@@ -107,8 +107,8 @@ captured in the strategy documents, not assigned release numbers or a fixed deli
 
 The 26-pack live MCP catalog and bounded host-executed review-fix protocol extend the foundation.
 The SDK source is at 1.0.0; immutable HTTP 0.3.5 remains a separate 13-pack snapshot.
-Prioritize lightweight discovery, selective retrieval, reuse of applicable shared guidance and
-measurable delivery overhead before adding more skills. The MCP routing projection and direct
+Preserve lightweight discovery, selective retrieval, reuse of applicable shared guidance and
+measurable delivery overhead as workflow capabilities evolve. The MCP routing projection and direct
 starter selection preserve full legacy responses and leave the immutable HTTP/SDK contract intact.
 Do not treat mutable main as a pinned revision or introduce stale cross-request caching.
 
@@ -133,9 +133,13 @@ No new memory storage, agent runtime or release dates are committed by this road
 ## Next direction: curated core and consumer inheritance
 
 See [canonical positioning](positioning.md#product-strategy-curated-core-consumer-inheritance).
-Prioritize skill review, regression evidence, clear responsibility boundaries and low-overhead
-retrieval over catalog growth. Validate direct use and consumer inheritance separately. Reuse
-Context Contract, Skill Composition and existing SDK domain extensions before proposing new APIs.
+Prioritize improvements to everyday user workflows, informed by external research and feedback.
+Extend or separate skills according to practical workflow boundaries, not catalog size or expertise
+taxonomy. Maintain general expertise for independent use; leave deep product-specific guidance
+with its owner. Preserve skill review, regression evidence, clear responsibility boundaries and
+low-overhead retrieval as capabilities expand. Validate direct use and consumer inheritance
+separately. Reuse Context Contract, Skill Composition and existing SDK domain extensions before
+proposing new APIs.
 
 When a concrete integration requires it, evaluate Agent Skills packaging and standard MCP skill
 delivery: check actual host support, reference closure, identity, integrity, collisions and

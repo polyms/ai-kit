@@ -16,8 +16,10 @@ Use AI Kit directly in compatible tools, or inherit its core methodology in prod
 and add trusted domain rules, templates and context requirements on the consumer side.
 Independent skills can coexist in the host; they do not need to be registered with AI Kit.
 
-Polyms maintains and verifies the official core. The goal is a focused, coherent catalog rather
-than a community marketplace. Consumers own their adaptations and integration behavior.
+Polyms maintains and verifies the official core. Skills follow everyday user workflows, not a
+taxonomy of expertise. AI Kit supplies reusable methods and general expertise; product owners
+supply specialized guidance. The goal is less friction in real work, not a target skill count
+or a community marketplace. Consumers own their adaptations and integration behavior.
 
 **Kit site:** [ai-kit.polyms.dev](https://ai-kit.polyms.dev) — browse skills, copy sample prompts, quick start. Source in `apps/landing/`.
 

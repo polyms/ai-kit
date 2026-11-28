@@ -26,8 +26,23 @@ model's underlying capability. Evaluation must distinguish those effects.
 ## Product strategy: curated core, consumer inheritance
 
 AI Kit is a focused, Polyms-maintained methodology library, not a community skill platform.
-Prefer improving the coherence, usefulness and verification of the existing catalog over increasing
-its size. Add a core skill only when a distinct, recurring need cannot be met by existing methods.
+Organize the core around real, recurring user workflows rather than a taxonomy of expertise.
+The goal is less friction in everyday work, not a larger or smaller skill count.
+
+- **Continuous improvement:** actively research and evaluate external methods and feedback to
+  improve the core. Polyms curates, adapts and verifies accepted changes; research does not imply
+  importing or hosting third-party skills.
+- **Workflow first:** define skill boundaries by user intent, practical workflow, deliverables and
+  handoffs. Extend an existing skill when it serves the same workflow well. Add or separate a skill
+  when a distinct, recurring workflow benefits from focused invocation, context or quality gates.
+  Avoid unnecessary duplication or forced consolidation solely to change the catalog size.
+- **Domain separation:** provide reusable workflows, templates, quality gates and general expertise
+  sufficient to apply the methodology independently of a particular product. Deep product-specific
+  expertise, APIs, implementation conventions and domain rules belong to the relevant product or
+  consumer. Use those sources when the task requires them; do not make an optional integration
+  a prerequisite for the general workflow.
+- **Capability expansion:** expand useful workflows and general Knowledge as real needs justify.
+  Bound system responsibilities, not the number of capabilities; preserve host and consumer ownership.
 Polyms owns the official catalog, quality criteria, review, verification and release decisions.
 Apply the existing [quality strategy](quality-strategy.md): review methodology and overlap,
 verify relevant contracts, references and regressions, and record actual evidence and limitations.
@@ -168,7 +183,10 @@ Before proposing a feature, documentation change or landing-page claim, ask:
 4. Does it preserve the boundary between public methodology, Knowledge and private user context?
 5. Does memory remain with its existing owner, and can skills work without access to memory?
 6. Are performance, quality and cross-client compatibility claims backed by actual tests?
-7. Does this improve the curated core or a demonstrated consumer need without expanding AI Kit into
-   a platform?
+7. What real user workflow or demonstrated consumer need does this improve, and what gap does it fill?
+8. Would extending an existing skill or defining a distinct workflow reduce friction, overlap and
+   unnecessary context more effectively?
+9. Does the change keep general methodology in AI Kit, product-specific expertise with its owner,
+   and reasoning and execution in the host, without taking on platform responsibilities?
 
 Keep this document, the README, the landing introduction and agent-facing instructions consistent.
