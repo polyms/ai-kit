@@ -168,6 +168,7 @@ Before proposing a feature, documentation change or landing-page claim, ask:
 4. Does it preserve the boundary between public methodology, Knowledge and private user context?
 5. Does memory remain with its existing owner, and can skills work without access to memory?
 6. Are performance, quality and cross-client compatibility claims backed by actual tests?
-7. Does this improve the curated core or a demonstrated consumer need without expanding AI Kit into a platform?
+7. Does this improve the curated core or a demonstrated consumer need without expanding AI Kit into
+   a platform?
 
 Keep this document, the README, the landing introduction and agent-facing instructions consistent.
