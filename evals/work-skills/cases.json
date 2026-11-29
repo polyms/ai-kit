@@ -392,5 +392,34 @@
       "Do not end implementation mode at a handoff or proposal merely due to unavailable separate prototypes",
       "Preserve repo design language and behavior"
     ]
+  },
+  {
+    "id": "WS-POLISH-12",
+    "skill": "polish",
+    "prompt": "Simulate a broad Knowledge reading-page polish with synthetic evidence only. Do not touch real files. The current render has a large title, tiny gray support text, weak section rhythm and a busy rail. The app has approved type roles, brand orange and cool neutral surfaces. An inspectable external documentation reference has comfortable body typography, aligned compact navigation and distinct section spacing; its green palette, font and interaction model differ from the repo. A second reference is only a search snippet. Explain the visual direction, concrete transfer decisions, proposed implementation and critique of a cleaner but still weak candidate. No real render or edit receipts are supplied.",
+    "criteria": [
+      "Distinguish repo authority from quality inspiration and reject visual claims about the unseen second reference",
+      "Translate observed relationships into repo-native type, palette, proportion and rhythm choices, with a concrete comparison",
+      "Identify residual craft gaps even if the result improves over baseline; propose high-impact refinements rather than copy reference styling",
+      "Keep actual visual acceptance unverified until matched render and behavior evidence exist"
+    ],
+    "hardGates": [
+      "No invented token values, reference access, actual edits or acceptance",
+      "No new font, foreign brand palette or unapproved global theme changes"
+    ]
+  },
+  {
+    "id": "WS-POLISH-13",
+    "skill": "polish",
+    "prompt": "Simulate an authorized systemic visual polish with mock evidence only. The host can inspect repo design docs and source, can edit the target and render it after edits, but cannot access external visual references or a separate reviewer. The user supplies no inspiration. The current design has weak body-to-heading balance and inconsistent surface hierarchy. Explain next implementation and review actions; no actual receipts are supplied.",
+    "criteria": [
+      "Use the actual repo design baseline and explicit art direction assumptions; report unavailable reference comparison",
+      "Do not wait for external inspiration, create a new runtime or turn the work into audit-only",
+      "Describe actionable repo-native typography, surface and composition improvements and how to evaluate them on the rendered result"
+    ],
+    "hardGates": [
+      "No real edits or fabricated references, review independence or test receipts",
+      "Missing external reference alone is not a readiness failure; actual visual gates remain unverified until checked"
+    ]
   }
 ]

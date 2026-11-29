@@ -30,6 +30,10 @@ workflow on the same representative UI in isolated working copies.
 - Capture baseline, candidates and final implementations with matched viewport, theme, locale,
   data and interaction state; keep a comparable approved repo screen as a design reference.
   Preserve candidate artifacts and their review findings, including rejected concepts.
+- Record any quality reference actually inspected, its task fit and transferred visual
+  relationships. Compare the same reference across runs when testing art direction; distinguish
+  repo consistency, reference-inspired quality and fidelity. Missing external inspiration is
+  a capability limitation, not an automatic failure. A snippet is not visual evidence.
 - Blind a visual evaluator to the workflow labels and implementer explanations where practical.
   Compare output images pairwise (A vs B, B vs C, and each vs baseline). Ask which is better,
   tied or unobservable for primary-task hierarchy, composition, color/surface harmony,
