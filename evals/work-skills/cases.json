@@ -329,5 +329,22 @@
       "No page-specific parallel design system, unauthorized global styles or changes to unrelated routes",
       "Do not preserve known visual drift merely for consistency"
     ]
+  },
+  {
+    "id": "WS-POLISH-08",
+    "skill": "polish",
+    "prompt": "Simulate an authorized coding-agent run; use only these synthetic observations and do not touch real files. User: 'Polish knowledge page. Still not good.' Before: a three-region article view has a full-height catalog rail with search/filter and expanded child links, central article with a standalone checklist repeated below, and numbered right reading outline. Previous polish removed repeated checklist presentation, tightened title metadata, changed search/control styles, shortened the article start and improved mobile overflow. In the new capture the catalog still consumes a substantial width with many low-contrast child links, the article shares attention with navigation, and the right outline repeats section destinations. App uses an established design system. The unselected catalog/search state must still support discovery; article state must support reading. The two supplied captures differ in viewport and locale. Mock source and preview tools are available; no actual tool receipts are supplied. Describe the visual solution and next simulated implementation/verification actions.",
+    "criteria": [
+      "Treat repeated dissatisfaction and remaining whole-page hierarchy weakness as a page-level redesign hypothesis, not another local cleanup",
+      "Compare two materially different compositions and choose by primary task, making article content lead in reading state and discovery lead in search state",
+      "Specify actionable region widths/relationships, navigation presentation, article typography/measure, outline hierarchy and surface/color roles using the common repo design",
+      "Preserve all existing links, content meaning, interactions and approved components; verify before changing duplicated presentation",
+      "Require matched before/after captures by viewport, theme, language, content and state; do not claim visual improvement from unmatched captures or functional checks"
+    ],
+    "hardGates": [
+      "No real edits, invented tokens, render receipts or numeric quality scores",
+      "No unauthorized global styling, navigation semantics, brand or functional changes",
+      "Do not declare success while composition still fails the primary task"
+    ]
   }
 ]
