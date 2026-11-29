@@ -84,13 +84,16 @@ visual acceptance. Report the remaining gap honestly rather than invent a qualit
 
 Independently written application of general design principles, not imported skills or assets:
 
-- Nielsen Norman Group, [5 Principles of Visual Design in UX](https://www.nngroup.com/articles/principles-visual-design/):
+- Nielsen Norman Group,
+  [5 Principles of Visual Design in UX](https://www.nngroup.com/articles/principles-visual-design/):
   relationships between scale, attention, balance, contrast and grouping.
-- Nielsen Norman Group, [Visual Design: Glossary](https://www.nngroup.com/articles/visual-design-cheat-sheet/):
+- Nielsen Norman Group,
+  [Visual Design: Glossary](https://www.nngroup.com/articles/visual-design-cheat-sheet/):
   visual weight and reduced-detail composition diagnostics.
 - U.S. Web Design System, [Typography](https://designsystem.digital.gov/components/typography/):
   readability through typesetting and content arrangement; adapt to the repo's own type roles.
-- Google Design, [Design Reviews: Going Beyond the Surface](https://design.google/library/reviewing-the-design-review):
+- Google Design,
+  [Design Reviews: Going Beyond the Surface](https://design.google/library/reviewing-the-design-review):
   evaluate problem, proposed solution and implemented result at the appropriate stages.
 
 These are methodology sources, not fixed visual exemplars, required runtime references or
