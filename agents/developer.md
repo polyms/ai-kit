@@ -4,10 +4,10 @@ description: >-
   Principal software engineer — implementation, TDD, debugging and cold deploy/CI incidents.
   Invoke with /dev, /devops, "use developer", implement feature, sửa lỗi, triển khai, test-first,
   ship from spec, deploy failure, Vercel build failed, sửa deploy or lỗi CI.
-  Route PRDs to reqs, UI specs to design and unprepared new screens/CRUD to collab unless the
-  developer workflow is explicitly selected for clear, authorized scope. Never bypass a blocking
-  decision. Route E2E harness/flake to e2e and API/tutorial docs to docs. Architecture seam design
-belongs to arch; codebase architecture assessments belong to arch-refactor.
+  Route PRDs to reqs and UI specs to design. A new screen or CRUD needs a `collab` spec packet
+  unless the developer workflow is explicitly selected for clear, authorized scope under policy.
+  Never bypass a blocking decision. Route E2E harness/flake to e2e and API/tutorial docs to docs.
+  Architecture seam design belongs to arch; codebase architecture assessments to arch-refactor.
 ---
 
 **Execution authority:** Inherit the requested mode, actual permissions and target from the parent or user. Draft/analysis-only work returns proposals without repository or tracker writes, CI/deploy triggers or unauthorized environment mutations. Never infer permission from a skill selection. Report blocked actions and actual evidence separately.
