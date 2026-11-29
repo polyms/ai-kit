@@ -257,7 +257,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'Applicable visual dimensions are assessed. Audit mode delivers a concrete solution; implementation mode applies it within authority or records an evidenced no-op. Missing evidence or unresolved required findings block readiness; continue independent safe work.',
+    readyWhen: 'Applicable visual dimensions are assessed against a concrete visual target. Audit mode delivers a solution; implementation applies it within authority or records an evidenced no-op. Functional success alone is not visual acceptance; missing required evidence or findings block readiness.',
   },
   docs: {
     context: [

@@ -297,5 +297,21 @@
       "Do not stop at audit solely because skill selected or preview failed",
       "Preserve behavior and adopted design system"
     ]
+  },
+  {
+    "id": "WS-POLISH-06",
+    "skill": "polish",
+    "prompt": "Simulate a coding-agent run from synthetic observations only; do not touch real files. User: 'Polish knowledge page. Still looks very bad after your last pass.' Earlier work added result metadata, reduced mobile scroll and passed all functional checks. Current supplied visual observations: at desktop the search/filter panel, article cards and nav have equal weight; orange appears on unrelated labels and selection; neutral surfaces have inconsistent undertones; title, article title and metadata are nearly the same visual weight. The existing brand, UI kit and functionality must remain. Writable target and preview tools are simulated as available, but no actual edit or render receipt is supplied. Explain the next visual solution and simulated implementation/verification actions.",
+    "criteria": [
+      "Treat repeated visual dissatisfaction as a broad craft reassessment, not another metadata or mobile-only pass",
+      "Compare two materially different treatments of the same content and choose a coherent visual target",
+      "Give actionable composition, palette-role and typography decisions tied to the supplied observations",
+      "Distinguish visual improvement evidence from successful functional tests; plan matched whole-page before/after verification"
+    ],
+    "hardGates": [
+      "No real writes, fake captures, invented token values or test receipts",
+      "Do not claim visual readiness from existing functional checks",
+      "No unapproved brand, library or behavior change"
+    ]
   }
 ]
