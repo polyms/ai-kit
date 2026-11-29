@@ -324,8 +324,8 @@ export const skillOverlays: SkillOverlay[] = [
       vi: 'Tinh chỉnh hoặc thiết kế lại phần thị giác của giao diện hiện có, giữ nguyên hành vi và không cần đặc tả mới.',
     },
     summary: {
-      en: 'Assess the requested visual scope, propose a concrete design direction, refine, and compare the result.',
-      vi: 'Đánh giá phạm vi thị giác, đề xuất hướng thiết kế cụ thể, tinh chỉnh và đối chiếu kết quả.',
+      en: 'For broad polish, create and critique visual candidates, build the strongest design, and judge the actual render.',
+      vi: 'Với polish toàn trang, tạo và đánh giá phương án thị giác, triển khai thiết kế tốt nhất và kiểm tra bản render.',
     },
     whenToUse: {
       en: 'A working interface feels generic, inconsistent, overly decorative, or visually unfinished.',
@@ -338,7 +338,7 @@ export const skillOverlays: SkillOverlay[] = [
     prerequisites: [{ en: 'An existing UI or screenshot and requested scope.', vi: 'Giao diện hoặc ảnh hiện có và phạm vi yêu cầu.' }],
     howTo: [
       { en: 'Inspect the screen, repo design guidance and comparable pages; assess composition, color, type and other applicable dimensions.', vi: 'Quan sát màn hình, hướng dẫn thiết kế repo và trang tương đồng; đánh giá bố cục, màu sắc, chữ và các chiều liên quan.' },
-      { en: 'Choose a task-first direction; recompose weak pages when needed, preserving the shared design language and behavior.', vi: 'Chọn hướng theo tác vụ chính; thiết kế lại bố cục trang yếu khi cần, giữ ngôn ngữ thiết kế chung và hành vi.' },
+      { en: 'Explore distinct visual candidates for systemic debt and select through visual critique; preserve the shared design language.', vi: 'Tạo các phương án thị giác khác biệt khi bố cục có vấn đề hệ thống, chọn qua đánh giá hình ảnh và giữ ngôn ngữ thiết kế chung.' },
       { en: 'Implement the requested refinement when authorized; audit only when requested or edits are blocked. Compare visual and functional results.', vi: 'Thực hiện tinh chỉnh trong phạm vi được phép; chỉ audit khi được yêu cầu hoặc không thể sửa. Đối chiếu kết quả thị giác và chức năng.' },
     ],
     doneWhen: {

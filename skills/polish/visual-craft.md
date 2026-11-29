@@ -43,14 +43,15 @@ content. Inspect existing tokens, type roles, component states and adjacent appr
 surfaces. If a suitable existing reference is available, borrow its visual principles, not its
 brand or content. External references are optional; do not block on research or copy a template.
 
-For systemic debt, consider two materially different treatments of the same existing content.
+For systemic debt, develop two materially different visual candidates of the same existing content.
+Use the Design gate in SKILL.md to create, compare and select actual visual artifacts.
 For example, a reading surface can emphasize a continuous editorial column or a structured
 workbench with distinct navigation and reading regions. Compare which makes content legible,
 which makes the primary task apparent, and how each expresses the product. These are alternatives
 to evaluate, not default layouts. Choose a direction and describe its visible consequences
-in terms of actual regions, palette, hierarchy and density. A brief sketch or rendered candidate
-can communicate the difference; use available preview tools when feasible. Do not generate
-an unrelated prototype or insist on a presentation artifact for a coding request.
+in terms of actual regions, palette, hierarchy and density.
+Prefer rendered candidates using available visual tools. A sketch is a degraded fallback, not
+proof of visual quality. Do not generate an unrelated prototype or insist on a presentation deck.
 
 ## Recompose by primary task
 
@@ -162,6 +163,8 @@ generic, visually crowded or inconsistent with the selected direction, revise wi
 polish loop budget rather than adding cosmetic churn. If a fresh reviewer is available, give
 them the actual views and target criteria; otherwise review inline and disclose the limitation.
 Report meaningful visible changes and unresolved visual debt with evidence, not arbitrary scores.
+The design director may reject both concepts; the final reviewer may reject a faithful build if
+the chosen concept itself is weak. Distinguish concept failure from implementation mismatch.
 
 When visual tools are unavailable, provide a source-supported design solution and perform safe
 authorized edits/checks; report the visual result as unverified. For a sound surface or genuinely

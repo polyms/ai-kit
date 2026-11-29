@@ -257,7 +257,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'Applicable visual dimensions are assessed against a concrete visual target. Audit mode delivers a solution; implementation applies it within authority or records an evidenced no-op. Systemic visual debt requires task-first page recomposition and evidence that primary visual hierarchy is improved. Verify consistency with the owning app design baseline and affected shared consumers. Functional success alone is not visual acceptance; missing required evidence or findings block readiness.',
+    readyWhen: 'Systemic work explores visual candidates, selects a concrete target through critique, and implements within authority or returns an audit solution. Accept only when matched rendered evidence supports visual quality, repo consistency and behavior; disclose reviewer independence and missing capabilities. Local fixes and evidenced no-op remain lightweight.',
   },
   docs: {
     context: [
