@@ -150,8 +150,8 @@ is available, refine again when the selected solution still misses the intended 
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Use the project's existing tests/browser tools where authorized. Review the diff
 for scope and unintended changes. For authorized source changes with a required or requested
-review gate, read and follow the [Review-Fix Protocol](../../docs/agents/review-fix-protocol.md). MCP: request that exact path from
-this pack. Native: resolve it from the real skill directory. Use `code-review` for the review axes
+review gate, follow the [Review-Fix Protocol](../../docs/agents/review-fix-protocol.md).
+MCP: request that exact path from this pack. Native: resolve it from the real skill directory. Use `code-review` for the review axes
 and `dev` for bounded fixes only when needed; keep the approved polish scope and return to the
 parent loop after each fix batch. Do not stop after findings while authorized fixes remain feasible.
 Without a required or requested review gate, verify the scoped changes and stop. Do not invent a
