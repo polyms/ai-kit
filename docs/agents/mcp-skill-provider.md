@@ -48,7 +48,7 @@ MCP endpoint. No new service, database, cache, dependency or MCP tool is introdu
 | docs     | Business documents or developer documentation          | business-doc-template.md, work-records.md                                    |
 | task     | Actionable standalone task ticket or vertical slices   | task-template.md, vertical-slicing.md, vertical-slice-template.md                                                             |
 | bug      | Evidence-based defect report                           | bug-template.md                                                              |
-| polish | Existing UI visual refinement | visual-craft.md, art-direction.md (on demand), visual and behavior evidence |
+| polish | Existing UI visual refinement | visual-craft.md, art-direction.md and prompt-recipes.md (on demand), visual and behavior evidence |
 | design   | UI specification                                       | Existing design references; optional Polyms uiKit files                                   |
 | track    | Ticket review, backlog snapshot, verified update or triage | tracking-templates.md, triage-workflow.md                                                        |
 | plan     | Effort estimate and delivery plan                      | delivery-plan-template.md                                                    |
@@ -95,7 +95,7 @@ skills/
   task/      SKILL.md, task-template.md
   bug/       SKILL.md, bug-template.md
   design/    SKILL.md, existing design references
-  polish/    SKILL.md, visual-craft.md, art-direction.md
+  polish/    SKILL.md, visual-craft.md, art-direction.md, prompt-recipes.md
   track/     SKILL.md, tracking-templates.md
   plan/      SKILL.md, delivery-plan-template.md
   qa/        SKILL.md, qa-templates.md

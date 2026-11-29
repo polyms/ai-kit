@@ -12,6 +12,8 @@ description: >-
 Make the interface visibly better, not merely cleaner in code. For broad requests, **design
 before building; judge the rendered design before accepting it**. For a narrow fix, skip
 unnecessary exploration. Preserve the design system, not a weak page composition.
+Optional user-facing [prompt recipes](prompt-recipes.md) express the desired design ambition.
+A short prompt remains valid; infer depth from the actual visual debt, not prompt length.
 
 **Mode:** An imperative request to polish an existing screen asks for implementation in an
 authorized writable workspace. Check target, permissions and project policy. Explicit audit-only,

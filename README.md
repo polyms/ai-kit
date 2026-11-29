@@ -131,7 +131,7 @@ workflow within each skill; actual execution depends on the host.
 | [`/business`](skills/business/) | Commercial and strategic decision analysis |
 | [`/comms`](skills/comms/) | Stakeholder messages and ticket replies |
 | [`/craft`](skills/craft/) | Skill methodology authoring and evaluation |
-| [`/polish`](skills/polish/) | Targeted visual refinement of existing UI (model-invoked) |
+| [`/polish`](skills/polish/) | Visual refinement of existing UI; [prompt recipes](skills/polish/prompt-recipes.md) (model-invoked) |
 | [`/design`](skills/design/) | UI flows, component mapping and specifications |
 | [`/dev`](skills/dev/) | Implementation, TDD and debugging |
 | [`/collab`](skills/collab/) | Coordinate feature PRD, ADR and UI spec packet |
