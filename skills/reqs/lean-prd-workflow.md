@@ -161,12 +161,11 @@ required mirror verified or explicitly pending; never claim full completion for 
 
 ### 6. Handoff
 
-Summarize what was published (issue number + title). End with `## Next Step` — prefer **exactly one** next
-skill (typically `/task` (vertical slicing) on the published PRD). Second option only when UI-heavy and design should land
-before slicing (`→ /design` with when). Never a 3+ menu.
+Summarize the actual outcome: draft, conditional draft, published issue and verified mirror, or
+blocked publication. End with `## Next Step` — prefer **exactly one** next skill. For an approved
+PRD, typically `/task` (vertical slicing); if UI-heavy and design should land before slicing,
+`/design` may be the alternative. Keep deferred material questions and publication authority visible.
 
 **Completion criterion:** Summary delivered; `## Next Step` names one preferred skill (two max with
 when/why).
 
-_Future:_ a dedicated `prd-view` skill for reading and presenting PRDs from issues is planned — for now, fetch
-via `issue-tracker.md` read commands.

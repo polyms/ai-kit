@@ -1,4 +1,4 @@
-# Visual ship — UI from design spec
+# Visual ship — UI implementation
 
 When `/dev` implements UI, **functional completeness is not done**. Run applicable checks after
 tests pass and before declaring the slice shipped. When no formal design spec is required, use the
@@ -73,8 +73,8 @@ blanket approval for later slices or other builds.
 
 ## Hard checks (before done)
 
-- [ ] Acceptance theme matches the approved project specification
-- [ ] Type scale from spec is visible — display / section / body / mono, not one size everywhere
+- [ ] Acceptance theme matches approved project requirements or the adopted visual baseline
+- [ ] Applicable type hierarchy and scale match the spec or existing visual system
 - [ ] No [ANTI-SLOP.md](../design/ANTI-SLOP.md) §A / §A2 violations in shipped UI; if layout is
       in scope, no §B misses either; failures → §E punch-list format before claiming done
 - [ ] No invented metrics / proof bars unless sourced from PRD/CONTEXT

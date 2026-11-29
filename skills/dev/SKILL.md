@@ -37,14 +37,14 @@ Ship production code from specs. Read `CONTEXT.md` and relevant ADRs before touc
 ### 0. Spec packet
 
 An explicit `/dev` (or "use developer") selects this workflow, not additional authority. It may
-skip formal PRD or design-spec creation when the requested behavior and scope are sufficiently clear.
+skip formal PRD or design-spec creation when scope and behavior are clear and project policy permits.
 Read available specifications and approved decisions; record nonblocking assumptions. Continue to
 Orient without duplicate confirmation when authorized. Do not invent material business behavior,
 permission rules or acceptance criteria to compensate for a missing document.
 
-Without an explicit `/dev`, a new screen or CRUD whose PRD or `docs/design/<feature>.md` is missing
-is not this skill. Stop and follow `collab`, which resumes from whichever file exists. Do not write
-tests or production code on that turn.
+Without explicit selection of the developer workflow, route a new screen or CRUD with a missing
+required spec to `collab`; reuse whichever artifacts exist. Do not start dependent tests or
+production code until the authorized implementation gate is met.
 
 A verified written `collab` packet with no `[NEEDS CLARIFICATION]` and no blocking fork enters here in the same turn only when implementation was requested and authorized. Do not wait for a second confirm of the same authorized action. A draft packet alone never starts implementation. A packet that still has a blocking marker stays in
 `collab` until that question is answered.

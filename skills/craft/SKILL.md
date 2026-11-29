@@ -10,7 +10,9 @@ disable-model-invocation: true
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md). Use the target project execution profile for read/write/test routes. For delegated hosts, return a proposed patch or branch/PR when authorized; do not claim unrun checks.
 
-Adapted from [Matt Pocock's `writing-great-skills`](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/skills/productivity/writing-great-skills/SKILL.md). (MIT, copyright Matt Pocock). A skill wrangles determinism out of a stochastic system. **Predictability** — same _process_ every run, not same output — is the root virtue.
+Adapted from
+[Matt Pocock's writing-great-skills](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/skills/productivity/writing-great-skills/SKILL.md)
+(MIT, copyright Matt Pocock). **Predictability** means a repeatable process, not identical output.
 
 **Bold terms** are defined in [glossary.md](glossary.md).
 
@@ -109,7 +111,7 @@ Compact pretrained concepts the agent thinks with (_tight_, _red_, _tracer bulle
 
 | Mode                     | Cure                                                                     |
 | ------------------------ | ------------------------------------------------------------------------ |
-| **Premature completion** | Sharpen completion criterion first; split sequence only if still rushing |
+| **Premature completion** | Sharpen the gate; disclose later references only when needed |
 | **Duplication**          | Single source of truth                                                   |
 | **Sediment**             | Prune stale layers aggressively                                          |
 | **Sprawl**               | Disclose references; split only for a distinct workflow                  |

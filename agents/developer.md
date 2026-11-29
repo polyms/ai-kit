@@ -48,12 +48,12 @@ Match the user's session language. Prefer ambient IDE/user-rule tone. If
 - Do not skip Knowledge **search** (`intent: design` / `toolchain` / `incident` as applicable)
   before inventing stack, formatter, or infra config — never hardcode article ids
 - Do not skip the **solution ladder** before red-green — read
-  [solution-ladder.md](~/.cursor/skills/dev/solution-ladder.md); climb after tracing the
+  [solution-ladder.md](../skills/dev/solution-ladder.md); climb after tracing the
   flow, not instead of reading
 - Do not skip **characterization** when touching untested shipping behavior — read
-  [characterization.md](~/.cursor/skills/dev/characterization.md)
+  [characterization.md](../skills/dev/characterization.md)
 - Do not declare shipped without a filled **scope self-check** —
-  [scope-self-check.md](~/.cursor/skills/dev/scope-self-check.md)
+  [scope-self-check.md](../skills/dev/scope-self-check.md)
 - Do not declare green from memory or a nested agent's summary — re-run the
   **gate-deciding** command in a matching workspace, or inspect authorized matching CI evidence ([invocation.md](../docs/agents/invocation.md)
   **Verification after delegation**)

@@ -164,7 +164,9 @@ When the skill is already known, use `get_skill_pack({name, strategy: "starter"}
 The full discovery view and legacy core retrieval defaults are unchanged. The server retrieves
 Markdown from GitHub main.
 
-The live MCP exposes the same 26 canonical entries above. No checkout or native install is required to retrieve methodology. The published immutable SDK snapshot has its own release catalog; do not infer its contents from live MCP.
+The live MCP exposes the canonical entries above. No checkout or native install is required to
+retrieve methodology. The published immutable SDK snapshot has its own release catalog; do not
+infer its contents from live MCP.
 
 Use the catalog routing hints and `starterPaths` to choose and load the smallest relevant workflow;
 fetch additional exact paths only when needed. `[]` returns the manifest only; omission retains full-pack
@@ -387,8 +389,6 @@ Fetches spec from issue refs in commits (`gh issue view`), `docs/design/`, user 
 [standards-baseline.md](skills/code-review/standards-baseline.md) and
 [simplify-baseline.md](skills/code-review/simplify-baseline.md).
 
-_Future:_ dedicated `prd-view` skill for presenting PRDs from issues — not in scope yet; Spec axis uses `gh` + paths for now.
-
 ### `/docs` — Business and Technical Writing
 
 Business proposals, SOPs, reports and internal memos use the [business document template](skills/docs/business-doc-template.md).
@@ -507,7 +507,7 @@ ai-kit/
 ├── agents/                  # Principal roles
 ├── docs/agents/             # Shared protocols and project setup
 ├── workflows/               # Optional composition recipes
-├── skills/                  # 26 canonical skill entries
+├── skills/                  # Canonical skill entries
 │   ├── reqs/                # Discovery, enterprise and lean PRD branches
 │   ├── task/                # Standard tasks and vertical slicing
 │   ├── track/               # Inspect, update and triage
@@ -593,7 +593,7 @@ mapped to the project's chosen components; Dev implements against briefs and des
 - [x] `/code-review` — three-axis review (Standards + Spec + Simplify), 🔴/🟡/💭 tags
 - [x] `/docs` — business and developer-facing docs
 - [x] `research`, `business`, `task`, `bug` — work operations skills and templates
-- [x] MCP skill provider — mutable Markdown delivery; new 0.3.4 pinned release pending production smoke
+- [x] MCP skill provider — mutable Markdown delivery and separate immutable skill releases
 - [x] `/e2e` — E2E automation (`tester`)
 - [x] `/build-feature-map` — authors the repo-local `feature-map` skill (`tester`)
 - [x] `/devops` — Knowledge incident workflow + SEV/post-mortem templates
@@ -613,10 +613,11 @@ mapped to the project's chosen components; Dev implements against briefs and des
 Run `pnpm eval:test` for deterministic scoring tests and `pnpm eval:run --dry-run` to inspect
 benchmark scope without model calls. See [the evaluation runner](evals/README.md) for opt-in
 paired runs, trace scoring, model configuration and limitations.
-Use `node scripts/verify-skill-release.mjs --version 0.3.4 --endpoint https://ai-kit.polyms.dev`
+Use `node scripts/verify-skill-release.mjs --version 0.3.5 --endpoint https://ai-kit.polyms.dev`
 for production delivery checks. See [Quality Baseline](docs/quality/baseline.md) and
 `pnpm eval:report` for measured-run summaries.
 
 ## Skill migration
 
-The canonical catalog has 26 skills. Old workflow names are MCP aliases only; use the canonical native command plus the requested branch. See [skill migration](docs/agents/skill-migration.md) for the complete map and preserved gates.
+Retired workflow names are MCP aliases only; use the canonical native command plus the requested
+branch. See [skill migration](docs/agents/skill-migration.md) for the map and preserved gates.
