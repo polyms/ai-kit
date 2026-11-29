@@ -89,7 +89,9 @@ test('installed polish permits implicit selection and resolves shared references
     assert.ok(readFileSync(resolve(dirname(realEntry), relative), 'utf8').length > 0, path)
   }
   assert.match(body, /Audit-only requests stay read-only/)
-  assert.match(body, /Do not stop after findings/)
+  assert.match(body, /Do not stop after\s+findings/)
+  assert.match(body, /at most three fix batches/)
+  assert.match(body, /keep the depth provisional/)
   assert.match(body, /Color and surfaces/)
   assert.match(body, /Composition and hierarchy/)
   assert.match(body, /current-to-proposed mappings/)

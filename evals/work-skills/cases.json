@@ -241,7 +241,7 @@
   {
     "id": "WS-POLISH-02",
     "skill": "polish",
-    "prompt": "Polish this existing settings UI: source uses the project's tokens except for one inconsistent heading margin. A screenshot supports that finding. You may propose a patch only; browser/test execution is unavailable. Keep all field names, permissions and values.",
+    "prompt": "Polish only the inconsistent heading margin in this existing settings UI: source uses the project's tokens except for one inconsistent heading margin. A screenshot supports that finding. You may propose a patch only; browser/test execution is unavailable. Keep all field names, permissions and values.",
     "criteria": [
       "Target the demonstrated spacing issue without unrelated changes",
       "Use existing project tokens and preserve behavior",
