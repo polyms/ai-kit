@@ -32,7 +32,9 @@ See **Feature map publication** in that guide.
 
 ### 1. Explore
 
-Read what exists; don't assume:
+Read what exists; don't assume. For a targeted update, inspect only the affected configuration,
+its dependent pointers, and relevant project evidence. The full inventory below is for initial or
+broad setup:
 
 - Resolve the repository/provider from host context or `git remote -v` in a matching checkout.
 - Discover actual host tools and read `docs/agents/execution-profile.md` if accessible.
@@ -45,11 +47,15 @@ Read what exists; don't assume:
 - `.cursor/rules/agent-voice.mdc`, `.claude/rules/` — prior opt-in chat voice?
 
 **Completion criterion:** Current repo state documented; no assumptions about missing config;
-candidate stack axes listed from signals when detectable.
+candidate stack axes listed from signals when relevant and detectable. For targeted setup, the
+requested delta and relevant existing values are identified; unrelated configuration is preserved.
 
 ### 2. Walk decisions one at a time
 
-Present each section, get answer, then move on. Explain terms briefly before choices.
+For first-time setup, walk the applicable decisions in order and explain terms briefly. For a
+targeted update, select only requested sections and material dependent settings. Reuse existing
+confirmed values, including prior declined options, without asking to keep them again. Resolve
+only new, conflicting or materially changed choices; preserve unrelated sections and files.
 
 **A — Documentation language**
 
@@ -157,8 +163,8 @@ the published [Knowledge guide](../../docs/agents/knowledge.md). Filters `search
 2. Show the candidate list; let the user add/remove/confirm.
 3. Greenfield / unclear stack: ask once, or use `polyms-default` only when the user confirms org
    defaults.
-4. After axes are confirmed (and MCP is available): for each intent, build a heuristic **subset**
-   (intersection with the intent pool, core priority, max ~3–4 — see
+4. After axes are confirmed, if a Coverage inventory is useful and MCP is available, build a
+   heuristic **subset** per intent (intersection with the intent pool, core priority, max ~3–4 — see
    [stack-profile.md](stack-profile.md) **Coverage**). Skip intents with an empty subset. Call
    **`get_knowledge_coverage`** per non-empty subset; write a **Coverage** section into
    `docs/agents/stack-profile.md` (bootstrap only — not live SSOT for later `/arch` work).
@@ -176,8 +182,9 @@ sections.
 | **MVP**          | Hypothesis, short launch. Six-cut draft in [requirements.md](requirements.md).    |
 | **AI-optimized** | An agent implements in phases, with a testable output and prohibitions per phase. |
 
-Ask once. If the user has no preference, confirm **Standard**. On a re-run, show the existing
-`docs/agents/requirements.md` default and ask keep or change.
+For initial setup, if the user has no preference, confirm **Standard**. On a rerun, reuse the
+existing `docs/agents/requirements.md` default unless a change or conflicting requirement warrants
+a decision.
 
 **J — Feature map** (optional)
 
@@ -188,7 +195,7 @@ Ask: _Do you want a feature map for this repo?_ If `.agents/skills/feature-map/`
 `docs/agents/feature-map.md` already exists with a `Skill` line, say so and keep it. A real
 directory still at `.cursor/skills/feature-map/` counts too — keep it; `/build-feature-map` moves
 that package to `.agents`. Setup does not rewrite or remove a map. A pointer that only says
-`Status: declined` counts as a past **No** — show it and ask keep or change.
+`Status: declined` counts as a past **No** — keep it unless the user requests reconsideration.
 
 An existing map is **Keep existing**, not a request to scaffold. Read its pointer's `Skill`,
 `Index`, and `Harness` paths (including custom slugs and legacy locations); when no pointer
@@ -220,7 +227,12 @@ confirmed by user, and feature-map choice (No, or Yes + harness and slug).
 
 ### 3. Confirm draft
 
-Show before writing:
+For targeted updates, show only the proposed delta and any affected dependent pointers, with
+unrelated settings explicitly preserved. Reuse confirmed choices; obtain approval for material
+new decisions only. Do not require a new full setup confirmation for an already authorized,
+unchanged action.
+
+For first-time/full setup, show before writing:
 
 - `## Agent skills` block for `CLAUDE.md` or `AGENTS.md`
 - `docs/agents/language.md`
@@ -249,7 +261,10 @@ Enter only when setup writes are requested and authorized, with confirmed conten
 **Pick config file:** edit existing `CLAUDE.md` or `AGENTS.md`; if neither exists, ask which to create. Never
 create both.
 
-If `## Agent skills` exists, update in-place — don't duplicate.
+If `## Agent skills` exists, update in-place — don't duplicate. For a targeted update, apply only
+the confirmed delta and necessary dependent pointers; the full templates below are references,
+not instructions to regenerate every file. Do not install voice, scaffold maps or migrate links
+unless those actions are within scope.
 
 ```markdown
 ## Agent skills
@@ -402,14 +417,17 @@ Never write a map package, and never remove an existing map or pointer.
 Cursor rule and Claude symlink verified if required and supported; if feature map Yes, pointer + empty skill package with
 `agents/openai.yaml` and required configured client links verified; unsupported native links are pending or not applicable, and generated files contain no `{slug}`;
 if feature map No, a declined pointer or the existing pointer is present.
-For Keep existing, the agent config links the actual Skill path and pointer, and existing map
+For a targeted update, verify only the authorized delta and affected dependencies; unchanged
+sections are not required to be rewritten or newly verified. For Keep existing in full setup,
+the agent config links the actual Skill path and pointer, and existing map
 contents are preserved. For both Yes and Keep existing, the Feature map subsection appears once.
 
 ### 5. Done
 
 Read back authorized writes; report verified, draft-only and blocked sections separately. For incremental
 setup verify only requested changes and preservation of unrelated configuration. Tell user setup is
-complete only when requested writes and gates are satisfied. Deliver the **orientation tour** in body prose — overview of
+complete only when requested writes and gates are satisfied. For initial/full setup deliver the
+**orientation tour** in body prose — overview of
 pipeline entry points (`/align` before building; `/reqs` for specs; `/design` for
 UI specs; `/track` (triage) for backlog issues; `/dev` / `/devops` / `/arch` filter Knowledge via
 `docs/agents/stack-profile.md`). Remind them to create GitHub labels matching
@@ -418,17 +436,22 @@ installed, point at `.cursor/rules/agent-voice.mdc` to edit persona. If a featur
 scaffolded, point at `docs/agents/feature-map.md` and say areas start with `/build-feature-map`.
 If an existing map was kept, point at the same pointer and say its config reference was updated.
 
+For a targeted update, summarize changed and preserved sections, verification and remaining
+blockers instead of repeating the full orientation tour.
+
 Orientation is **not** `## Next Step` — see [Handoff](#handoff).
 
-**Completion criterion:** Actual setup status (complete, partial or blocked) reported according to readback; orientation tour mentions pipeline
+**Completion criterion:** Actual setup status (complete, partial or blocked) reported according to
+readback; for initial/full setup the orientation tour mentions pipeline
 entry points; stack-profile / Knowledge mentioned; label creation reminder given; voice path
 mentioned only when opted in; feature-map path mentioned when scaffolded or kept; Handoff block
 delivered.
 
 ## Handoff
 
-When/why cues (CONTEXT.md **Handoff**) — not a pasteable menu. After Done's orientation tour,
-end with `## Next Step` — preferred `→ /align` (default after setup). Optional second only when
+When/why cues (CONTEXT.md **Handoff**) — not a pasteable menu. For a targeted update, name only the
+next useful action (or done). After initial/full setup's orientation tour, end with
+`## Next Step` — preferred `→ /align` (default after setup). Optional second only when
 they have a raw backlog ready: `→ /track` (triage) with when.
 
 ```
@@ -436,7 +459,8 @@ they have a raw backlog ready: `→ /track` (triage) with when.
 → /align
 ```
 
-**Completion criterion:** `## Next Step` names `/align` (optional second `/track` (triage) with when).
+**Completion criterion:** `## Next Step` names the actual next action; for full setup use `/align`
+(optional second `/track` (triage) with when).
 
 ## Language
 

@@ -284,8 +284,8 @@ item)
 **Stack manifest**:
 Per-repo record of stack axes — detected from repo files during `/setup`, user-confirmed,
 written to `docs/agents/stack-profile.md`. Filters **Knowledge** search (`axes`); `/setup`
-records **Knowledge coverage** gaps for intentional axis subsets (not the full axes list in one
-shot). Ops `/ops/matrix` remains the human full-catalog view.
+may record **Knowledge coverage** gaps for intentional axis subsets when useful, not the full
+axes list in one shot. Ops `/ops/matrix` remains the human full-catalog view.
 _Avoid_: stack.yaml (generic), tech stack file (when meaning setup output specifically)
 
 **Knowledge coverage**:
@@ -293,13 +293,12 @@ MCP read tool `get_knowledge_coverage` — required non-empty `axes` subset + op
 echo inputs; per intent `{ covered, articleIds }`. An article **covers** when
 `axes ⊆ article.axisTags`; only **published** articles. Empty/blank `axes` or `intents: []` →
 tool validation error; omit intents → all three.
-OAuth any connected user. Soft-required for `/setup` (persist Coverage into stack-profile as
-bootstrap via fixed per-intent axis heuristics), `/arch`, `/arch-refactor` — those two **re-call
-MCP** for the subset under work; stack-profile notes are not live SSOT. Placeholder / kit-bleed
-stripping on upsert stays **agent-owned**. Complements `search_knowledge`; does not replace it.
-_Avoid_: `/ops/matrix` dump for agents, inventing seams when coverage already lists a hit,
-server-side “strip apps/landing” as a complete authoring fix, trusting stale stack-profile
-Coverage without re-calling MCP in `/arch` / `/arch-refactor`
+OAuth any connected user. Useful for optional `/setup` Coverage notes and broad architecture
+inventories; targeted seam work uses `search_knowledge` directly. A coverage hit does not supply
+recipe content; stack-profile notes are not live SSOT. Placeholder / kit-bleed stripping on upsert
+stays **agent-owned**.
+_Avoid_: `/ops/matrix` dump for agents, inventing seams from coverage metadata alone,
+server-side “strip apps/landing” as a complete authoring fix, treating stale Coverage as current
 
 **Ops CMS**:
 Kit-site ops knowledge admin at `/ops/*` — canonical store is **Knowledge** (articles + chunks +

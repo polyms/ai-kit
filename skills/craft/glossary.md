@@ -46,11 +46,13 @@ Cost on human to remember user-invoked skills. Price of human agency — spend w
 
 ### Router Skill
 
-User-invoked skill pointing at other user-invoked skills. Cure for cognitive load when skills multiply.
+A skill that selects among materially distinct workflow branches when existing discovery and
+routing are insufficient. Catalog size alone does not justify a new router.
 
 ### Granularity
 
-How finely skills are divided. More model-invoked → more **context load**. More user-invoked → more **cognitive load**.
+How workflows are divided. Balance intent, deliverables, handoffs, invocation, context cost and
+human control; neither a larger nor smaller catalog is inherently better.
 
 ## Information Hierarchy
 
@@ -76,7 +78,8 @@ Definition, rules, caveats under one heading — not scattered.
 
 ### Sprawl
 
-_Failure mode._ Skill too long. Cure: hierarchy + split by branch or sequence.
+_Failure mode._ Excess instruction load. Cure: hierarchy and selective references; split only for
+a distinct workflow that earns its load cost.
 
 ## Steering
 
@@ -98,11 +101,13 @@ Behind-the-scenes work within a step — reading, exploring, digging. Controlled
 
 ### Post-Completion Steps
 
-Steps after current step. Visible → pull toward **premature completion**. Hide by splitting sequence.
+Later steps that can distract from the current gate. Use explicit completion criteria and
+progressive disclosure before considering a workflow split.
 
 ### Premature Completion
 
-_Failure mode._ Ending step before genuinely done. Sharpen criterion first; hide later steps only if still rushing.
+_Failure mode._ Ending a step before genuinely done. Sharpen the criterion first; disclose later
+references only when needed.
 
 ## Pruning
 

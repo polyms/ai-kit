@@ -247,5 +247,3 @@ Use the techlead to review diff since main
 
 The agent reads this skill when invoked.
 
-_Future:_ a dedicated `prd-view` skill for reading and presenting PRDs from issues is
-planned — for now, Spec axis fetches via `gh` and file paths above.

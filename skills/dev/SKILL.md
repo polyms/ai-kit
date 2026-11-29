@@ -2,14 +2,18 @@
 name: dev
 description: Fullstack implementation with TDD and disciplined debugging. Use when user mentions /dev,
   implement from spec, fix bug, sửa lỗi, red-green-refactor, test-first, triển khai, or ship from
-  spec. Do NOT start a new page or CRUD that has no PRD and no design spec — use `collab`. Unaccented Vietnamese examples include sua loi, trien khai theo spec.
+  spec. For a new page or CRUD without a spec packet, use `collab` unless explicitly selecting
+  `/dev` or the developer workflow with clear scope. Unaccented Vietnamese examples include
+  sua loi, trien khai theo spec.
 ---
 
 # Dev — Fullstack Implementation
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md) and the target execution profile. Use actual authorized tools and verified target revision. If a gate cannot be performed, report it as blocked; do not invent execution, approval or delegation.
 
-Use `collab` for a new feature without a spec packet. This skill owns implementation and disciplined debugging. Never invent missing business scope.
+Default to `collab` for a new feature without a spec packet; explicit implementation follows the
+spec-packet gate below. This skill owns implementation and disciplined debugging. Never invent missing
+business scope.
 
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
 
@@ -33,24 +37,30 @@ Ship production code from specs. Read `CONTEXT.md` and relevant ADRs before touc
 
 ### 0. Spec packet
 
-An explicit `/dev` (or "use developer") wins. Do not hand off to `collab`, even for a new screen with
-no spec. Read whatever spec exists, record the missing PRD or design spec as one line of assumptions,
-and continue to Orient.
+An explicit `/dev` (or "use developer") selects this workflow, not additional authority. It may
+skip formal PRD or design-spec creation when scope and behavior are clear and project policy permits.
+Read available specifications and approved decisions; record nonblocking assumptions. Continue to
+Orient without duplicate confirmation when authorized. Do not invent material business behavior,
+permission rules or acceptance criteria to compensate for a missing document.
 
-Without an explicit `/dev`, a new screen or CRUD whose PRD or `docs/design/<feature>.md` is missing
-is not this skill. Stop and follow `collab`, which resumes from whichever file exists. Do not write
-tests or production code on that turn.
+Without explicit selection of the developer workflow, route a new screen or CRUD missing its
+applicable spec-packet artifacts to `collab`; reuse whichever artifacts exist. Do not start
+dependent tests or production code until the authorized implementation gate is met.
 
 A verified written `collab` packet with no `[NEEDS CLARIFICATION]` and no blocking fork enters here in the same turn only when implementation was requested and authorized. Do not wait for a second confirm of the same authorized action. A draft packet alone never starts implementation. A packet that still has a blocking marker stays in
 `collab` until that question is answered.
 
-Any other ask (a field, an endpoint, a refactor, a change to an existing screen) skips this step.
-It needs no PRD or design spec. Go to Orient.
+Other asks (a field, an endpoint, a refactor, a change to an existing screen) need no formal
+PRD or design spec when their scope is clear. Go to Orient.
 
-**Completion criterion:** One of: the user typed `/dev` and any missing spec is recorded as
-assumptions; the ask is not a new screen or CRUD; the PRD and design spec are on disk with no
-blocking marker, including a packet `collab` just wrote; or the turn handed off to `collab`
-because a blocking gap remains.
+For every branch, resolve material gaps from approved evidence first. If a material scope,
+behavior, authorization or acceptance decision remains unresolved, ask only for that decision or
+return a conditional handoff when no decision owner is available. Stop dependent tests and
+implementation; continue independent authorized work only when its scope is clear.
+
+**Completion criterion:** The selected branch has sufficient confirmed scope and evidence to
+proceed, or the affected work is explicitly blocked/handed off. Formal documents are required
+only by the applicable branch or project policy; missing documents do not excuse material gaps.
 
 ### 1. Orient
 
@@ -86,7 +96,8 @@ because a blocking gap remains.
   SSR or server routes ([stack-defaults.md](stack-defaults.md))
 
 **Completion criterion:** Spec source and relevant glossary terms identified; the seam for this
-slice chosen; for any design, toolchain, or deploy Knowledge path that fired — article opened or
+slice chosen; any material gap discovered during Orient blocks dependent tests and implementation
+until resolved. For any design, toolchain, or deploy Knowledge path that fired — article opened or
 no-match search terms recorded, not pasted into chat; routing branch noted when applicable (only
 after Knowledge or an explicit stack-defaults fallback).
 
@@ -96,9 +107,9 @@ Name the public interface under test. Prefer an existing seam. Add a seam only w
 public interface reaches the behavior. For module vocabulary, use **`arch`** — do not stop the
 slice to invoke it.
 
-A complete packet, or an explicit `/dev`, already approved the work. When the spec and the existing
-module agree, record the seam in one line and continue to the ladder and the tests in this same
-turn. Do not ask the user to confirm it.
+When implementation is already authorized and the approved scope and existing module agree on
+the seam, record it in one line and continue to the ladder and tests in this same turn. Do not
+ask the user to confirm it again. Neither a packet nor explicit invocation grants authority.
 
 Ask once, then stop, only when two existing public interfaces both match and picking one changes
 what the tests lock. Recommend one option, with the repo fact that supports it. Do not ask about
@@ -112,8 +123,9 @@ answered the one blocking seam fork. No test is written before that. A settled s
 the turn.
 
 When implementing UI, reuse the **project's adopted design system and components**.
-Read design spec **§4 CSS** and **§8 visual acceptance** first; run
-[visual-ship.md](visual-ship.md) (CSS before wiring). Polyms `@polyms/ui-kit`
+Read applicable design spec **§4 CSS** and **§8 visual acceptance** when present; otherwise use
+confirmed behavior and the existing design system. Run [visual-ship.md](visual-ship.md) for UI
+changes (CSS before wiring). Polyms `@polyms/ui-kit`
 is an optional integration: consult its skill only when the user selects it or
 the project already uses it. Never require `/ui-kit` installation/invocation
 or replace a project's library merely to implement a screen. Use accessible
@@ -183,14 +195,16 @@ prerequisite still blocks the affected action.
 - [ ] **Scope self-check** — fill [scope-self-check.md](scope-self-check.md); shrink
       any line that fails the pass rule (incl. **Colocate** / single-call helpers/utils)
       before declaring done
-- [ ] **UI from `docs/design/`:** [visual-ship.md](visual-ship.md) passed — CSS layer + dark
-      acceptance vs visual reference; default posture is **not ship-ready** until checks
-      pass with evidence
+- [ ] **UI changes:** apply [visual-ship.md](visual-ship.md); verify applicable
+      checks with matching rendered or static evidence as appropriate. Missing required rendered
+      evidence blocks readiness. Record an authorized, policy-permitted exception separately;
+      never mark an unverified check as passed
 - [ ] **Feature map:** when the index already has an area this diff touches, update that one
       `references/features/` file in this PR. Do not start a seed. Do not run
       `/build-feature-map`
 
-**Completion criterion:** Every ship checklist item verified; Disk gate exit code recorded
+**Completion criterion:** Every required ship gate verified; a policy-permitted exception to a
+nonmandatory check is recorded separately from a pass. Disk gate exit code recorded
 (or docs-only skip); scope self-check filled; diff passes the line-by-line pass rule.
 
 ### 6. Handoff

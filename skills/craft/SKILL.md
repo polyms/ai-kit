@@ -10,7 +10,9 @@ disable-model-invocation: true
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md). Use the target project execution profile for read/write/test routes. For delegated hosts, return a proposed patch or branch/PR when authorized; do not claim unrun checks.
 
-Adapted from [Matt Pocock's `writing-great-skills`](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/skills/productivity/writing-great-skills/SKILL.md). A skill wrangles determinism out of a stochastic system. **Predictability** — same _process_ every run, not same output — is the root virtue.
+Adapted from
+[Matt Pocock's writing-great-skills](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/skills/productivity/writing-great-skills/SKILL.md)
+(MIT, copyright Matt Pocock). **Predictability** means a repeatable process, not identical output.
 
 **Bold terms** are defined in [glossary.md](glossary.md).
 
@@ -26,10 +28,10 @@ When authoring skills in this repo:
 | Folder = skill name        | `skills/reqs/SKILL.md` → `name: reqs`                                                                                           |
 | Optional agent             | `agents/<role>.md` for isolated deep work — org role (`pm`, `designer`, `developer`, `tester`, `techlead`); not 1:1 with skills |
 | Templates in sibling files | `enterprise-prd-template.md`, linked from `SKILL.md`                                                                            |
-| User-invoked by default    | `disable-model-invocation: true` unless agent must auto-reach                                                                   |
+| Invocation follows intent  | Native manual-only where explicit selection matters; MCP selection follows its own policy                                        |
 | Bilingual descriptions     | WHAT in English; triggers in EN + VI (users mix both languages)                                                                 |
 | No Cursor built-ins        | Do not copy `skills-cursor/` content                                                                                            |
-| API error UX guardrail     | User-facing API errors must be friendly; do not expose raw technical error internals                                            |
+| Host authority             | Preserve approved scope, project policy, evidence and side-effect gates                                                         |
 | Handoff `## Next Step`     | Stage end: one preferred `→ /skill` (two max with when/why) — SSOT CONTEXT.md **Handoff**                                       |
 
 Structure:
@@ -50,11 +52,11 @@ are defined in [client compatibility](../../docs/agents/client-compatibility.md)
 
 Repo rules: [docs/agents/invocation.md](../../docs/agents/invocation.md). Setup deps: [ADR-0001](../../docs/adr/0001-skill-setup-dependencies.md).
 
-See **User-invoked by default** in ai-kit Conventions above. Vocabulary: [glossary.md](glossary.md) — **Model-invoked**, **User-invoked**, **Context load**, **Router skill**.
-
-Pick model-invocation only when the agent must reach the skill on its own, or another skill must. Classify **hard vs soft** `/setup` dependency before writing prerequisites.
-
-When user-invoked skills multiply, add a **router skill** — one user-invoked skill naming others and when to reach each.
+Choose invocation from the recurring workflow and the need for explicit user control, not a default
+bias toward either mode. Distinguish native invocation from conversational MCP selection; preserve
+the actual host policy. Classify **hard vs soft** `/setup` dependencies before writing prerequisites.
+Use existing discovery, descriptions, quick routers and composition before proposing a new router.
+Catalog growth alone is not a reason to add a router. See [glossary.md](glossary.md).
 
 ## Writing the Description
 
@@ -62,9 +64,10 @@ When user-invoked skills multiply, add a **router skill** — one user-invoked s
 
 Model-invoked descriptions do two jobs — state what the skill is, list **branches** that trigger it:
 
-- **Front-load the leading word**
-- **One trigger per branch** — collapse synonym duplication
-- **Cut identity already in the body** — triggers + "when another skill needs…" reach clauses only
+- **Name the user outcome and workflow** before generic expertise labels.
+- **One trigger per branch** — collapse synonym duplication.
+- State important boundaries: when another skill owns the outcome, or a mode is read-only.
+- Keep descriptions concise, without relying on a keyword alone to determine intent.
 
 ## Information Hierarchy
 
@@ -78,12 +81,21 @@ Content ranked by how immediately the agent needs it:
 
 **Co-location** — keep a concept's definition, rules, and caveats under one heading.
 
-## When to Split
+## Workflow boundaries
 
-Split only when the cut earns its load cost:
+Start from recurring user jobs, not a taxonomy of professional expertise. Inspect existing skills,
+their routes, deliverables, context and handoffs before proposing an addition or consolidation.
 
-- **By invocation** — distinct **leading word** needs its own model-invoked skill
-- **By sequence** — later **post-completion steps** tempt **premature completion** on the current step
+- Extend a branch or reference when it shares the same outcome, evidence and completion gates.
+- Separate skills when user intent, deliverables, invocation, ownership, context or handoffs are
+  materially different and independent use justifies the added load.
+- Prevent premature completion with explicit gates and progressive disclosure before splitting.
+- Neither adding nor reducing the skill count is a quality objective.
+- Keep reusable methodology and general expertise in core; product-specific APIs, domain rules
+  and private context belong to the consumer. The host owns execution, permissions and memory.
+
+Retain established skill boundaries and compatibility unless the requested change explicitly
+requires revising them. Check both direct use and consumer inheritance.
 
 ## Pruning
 
@@ -99,17 +111,18 @@ Compact pretrained concepts the agent thinks with (_tight_, _red_, _tracer bulle
 
 | Mode                     | Cure                                                                     |
 | ------------------------ | ------------------------------------------------------------------------ |
-| **Premature completion** | Sharpen completion criterion first; split sequence only if still rushing |
+| **Premature completion** | Sharpen the gate; disclose later references only when needed |
 | **Duplication**          | Single source of truth                                                   |
 | **Sediment**             | Prune stale layers aggressively                                          |
-| **Sprawl**               | Disclose reference behind pointers; split by branch or sequence          |
+| **Sprawl**               | Disclose references; split only for a distinct workflow                  |
 | **No-op**                | Stronger leading word or delete the line                                 |
 
 ## Workflow — Edit or Create a Skill
 
-1. Read existing skill if editing; match its voice and structure
+1. Inspect the recurring user workflow, existing skill boundaries and relevant project contracts.
 
-   **Completion criterion:** Existing patterns and voice identified, or greenfield scope confirmed.
+   **Completion criterion:** Outcome, inputs, deliverables, handoffs and appropriate owner
+   established; existing scope preserved or a material boundary change justified.
 
 2. Draft `name` + `description` (third person, WHAT + WHEN)
 
@@ -117,15 +130,18 @@ Compact pretrained concepts the agent thinks with (_tight_, _red_, _tracer bulle
 
 3. Outline steps with completion criteria, or flat reference if no sequence
 
-   **Completion criterion:** Every step has a checkable completion criterion, or reference-only layout is justified.
+   **Completion criterion:** Every step has a checkable completion criterion, or reference-only
+   layout is justified. Read-only, draft, authorized write and evidence gates remain distinct.
 
 4. Push detail to sibling files — keep `SKILL.md` under 500 lines
 
    **Completion criterion:** `SKILL.md` under 500 lines; references one level deep.
 
-5. Run failure-mode checklist above before finishing
+5. Run the failure-mode checklist and verify references, invocation metadata, starter/branch paths,
+   relevant handoffs and regression scenarios. Use existing tests rather than a new framework.
 
-   **Completion criterion:** Failure-mode checklist passed with no unresolved duplication, sprawl, or no-op issues.
+   **Completion criterion:** No unresolved material duplication, scope drift or broken active
+   references; actual checks and their limits recorded.
 
 ## Evaluate changes
 

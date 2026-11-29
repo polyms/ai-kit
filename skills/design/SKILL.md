@@ -161,8 +161,9 @@ when); `/dev` has §4 CSS + §8 visual acceptance to run visual-ship in `/dev`.
 
 **Goal:** Punch list against anti-slop — no edits, no new redesign spec unless user continues.
 
-Follow [REDESIGN.md](REDESIGN.md)#audit-only — [ANTI-SLOP.md §E](ANTI-SLOP.md#e--audit-punch-list-report-format)
-format; **skip** [PREFLIGHT.md](PREFLIGHT.md). Then stop or continue into full redesign.
+Follow [REDESIGN.md](REDESIGN.md#audit-only) and the
+[ANTI-SLOP.md §E](ANTI-SLOP.md#e--audit-punch-list-report-format) format;
+**skip** [PREFLIGHT.md](PREFLIGHT.md). Then stop or continue into full redesign.
 
 **Completion criterion:** §E punch list + verdict delivered; zero file edits. If stopping:
 `## Next Step` may be omitted or state audit complete. If critical tells remain and user may

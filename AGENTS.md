@@ -83,11 +83,13 @@ Idea → `/align` → `/reqs` → `/task` → `/design` → `/dev` → `/code-re
 `/track`. A single feature prompt ("build a CRUD user page") may enter through `collab`
 instead of naming each principal: codebase-first lean PRD (`pm`), ADR only when hard to reverse
 (`techlead`), UI spec when there is a screen (`designer`). Ask only for a blocking fork the repo cannot
-settle. A complete spec packet with no blocking questions authorizes `dev` in the same turn; do not
-wait for another confirmation. When scope or behavior is still uncertain and the repo cannot settle
-it, ask before implementation. Explicit `/align`,
-`/reqs`, `/design`, or `/dev` still wins when the user names it. Specs on issue tracker; glossary in
-`CONTEXT.md`.
+settle. A complete verified spec packet with no blocking questions permits continuation to `dev`
+in the same turn only when implementation was requested and authorized. Do not ask for duplicate
+approval. Spec-only, draft-only and review-only requests retain their mode; packet readiness does
+not grant write or implementation authority. When a material scope or behavior decision cannot be
+resolved from approved evidence, ask before implementing the affected work. Explicit `/align`,
+`/reqs`, `/design`, or `/dev` selects the workflow, not additional authority. Specs on issue tracker;
+glossary in `CONTEXT.md`.
 
 For authorized implementation or review-and-fix requests with an applicable source review gate,
 follow [Review-Fix Protocol](docs/agents/review-fix-protocol.md). The host repeats review, fixes

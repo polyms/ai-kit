@@ -112,7 +112,7 @@ Verdict — ships as slop | reads as AI-generated | close, fix minors
 ```
 
 Map tell names to §A / §A2 / §B rows. **Audit-only** = punch list, no file edits — see
-[REDESIGN.md](REDESIGN.md)#audit-only. Audit-only **skips** [PREFLIGHT.md](PREFLIGHT.md).
+[REDESIGN.md](REDESIGN.md#audit-only). Audit-only **skips** [PREFLIGHT.md](PREFLIGHT.md).
 
 **Completion criterion:** Spec appendix cites applicable §A / §A2 / §B (and §D when redesign);
 audits use §E format.

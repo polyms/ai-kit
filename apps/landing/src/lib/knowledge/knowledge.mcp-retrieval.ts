@@ -18,6 +18,6 @@ Pass a non-empty axes array (stack manifest tags; no blank entries). An article 
 passed axis is on article.axisTags (subset match). Omit intents to evaluate incident, design, and
 toolchain — do not pass an empty intents array. Returns axes, resolved intents, and byIntent:
 { covered, articleIds } — no titles or summaries.
-Use before inventing seams when you only need gap/hit signals; still call search_knowledge to
-retrieve recipes. Soft-required for /setup Coverage notes and for /arch / /arch-refactor on the
-subset under work (do not trust stale stack-profile Coverage alone).`
+Use for gap/hit inventories, including optional /setup Coverage notes and broad architecture
+audits. For a specific seam, search_knowledge directly and open relevant recipes; coverage is
+not a prerequisite or recipe evidence. Refresh coverage only when the inventory matters.`

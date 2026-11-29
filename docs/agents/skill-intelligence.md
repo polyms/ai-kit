@@ -30,7 +30,8 @@ contract and raw URL shape. Both serialize compact JSON. The full catalog provid
   optional Knowledge search hints. SDK catalogs also expose composition recipes.
 
 The top-level `composition` catalog advertises a shared protocol path and optional recipe metadata
-(hostPack, path and suggested stages). Existing packs and retrieval calls stay compatible.
+(hostPack, path and suggested stages). Retrieval syntax and canonical pack names stay compatible;
+clients must refresh mutable live manifests before relying on previously advertised exact paths.
 
 When a relevant request arrives, select the smallest set of matching packs. Honor explicit user
 selection and the client's invocation policy. For trivial questions or out-of-catalog work, do not
@@ -51,8 +52,11 @@ await get_skill_pack({
 The first retrieval already returns other files' metadata; a separate manifest-only call is usually
 unnecessary. Short work packs start with workflow, shared standard, context guidance and default template;
 reqs/docs start with workflow, standard and context guidance; design starts with workflow and context
-guidance. Load additional templates/references
-before the step that needs them. Reuse files within the current session. No server-side session state.
+guidance. Research includes its short evidence guide with the output template. Legacy starters
+load the selected lean PRD, vertical slicing or triage workflow and its applicable starter template,
+not unrelated default task or tracking templates. Canonical starters retain their own branch defaults.
+Load additional references before the step that needs them. Reuse files within the current session.
+No server-side session state.
 If a single skill is known, `get_skill_pack({name, strategy: "starter"})` skips catalog discovery.
 For multi-skill composition, discover recipe metadata if it is not already available.
 For composition, use explicit starter paths minus still-applicable shared files already loaded
@@ -62,12 +66,15 @@ empty paths remain metadata-only. Never combine strategy and paths.
 
 ## Dependency closure
 
-All direct relative Markdown links in published packs should resolve inside their own manifest.
-The manifest's explicit references include design's client compatibility and visual-ship documents,
-and docs' client compatibility document. Cross-skill workflows and project-owned ADRs, requirements,
-and repo context are not copied into the pack; retrieve those only when available and appropriate.
-Avoid adding arbitrary fetch URLs. Vitest checks file existence, nonempty contents, relative Markdown
-links and starter-path allowlisting. These checks do not prove completeness of prose-only references.
+Bundle actual workflow dependencies. Shared policy navigation may point to the owning pack instead.
+Cross-skill handoffs do not require copying another entire workflow into the current manifest.
+The live architecture packs no longer carry setup's stack-profile template; arch-refactor retains
+its grill reference, while arch does not need it. Craft does not bundle Knowledge retrieval;
+e2e does not bundle dev's visual-ship or design-spec files. Retrieve those references through
+their owning packs if the task separately needs them. Project-owned context stays in the project.
+These are mutable live-manifest changes only; pinned releases are unchanged. Vitest checks file
+existence, nonempty contents, relative Markdown links, ATX heading fragments and starter allowlisting.
+It does not prove the validity of every prose-only or external reference.
 
 ## Composition and evaluation
 

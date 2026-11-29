@@ -130,7 +130,7 @@ cut. Say so above the list.
   **P2** (nice-to-have). One line of _why this priority_ for each P0.
 - **Independent:** each story must be independently testable — implementing only the P0 stories should still
   yield a viable, deployable slice. If a story only makes sense together with another, merge them.
-  (`/to-issues` slices along these lines.)
+  (`/task` vertical slicing follows these lines.)
 - Cover error, empty, and permission states — not just the happy path.
 - Prefer human personas stakeholders recognize; if the consumer is an agent skill, say so in plain language.
 

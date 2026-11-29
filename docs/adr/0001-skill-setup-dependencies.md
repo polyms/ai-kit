@@ -8,7 +8,9 @@ Accepted
 
 Engineering skills depend on per-repo config (issue tracker, triage label vocabulary, domain doc layout) seeded by `/setup`. Some skills cannot function without that config — they publish to a specific tracker or apply specific label strings. Others only use domain docs to sharpen output and degrade gracefully without them.
 
-Adapted from [Matt Pocock ADR-0001](https://github.com/mattpocock/skills/blob/main/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md).
+Adapted from
+[Matt Pocock ADR-0001](https://github.com/mattpocock/skills/blob/6e178c6826d7a06fa21c1ae1c85a3c3c32b1f63b/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md)
+(MIT, copyright Matt Pocock; verified historical reference, original checkout not recorded).
 
 ## Decision
 
@@ -40,7 +42,7 @@ Reference "the project's domain glossary" and "ADRs in the area you're touching"
 | `collab`            | `CONTEXT.md` + `docs/adr/` + `docs/agents/language.md` when present; codebase is enough to draft; no `/setup` gate. Reads `docs/agents/feature-map.md` when the index has area links                                                    |
 | `domain-modeling`   | Creates `CONTEXT.md` lazily when terms resolve; writes in `docs/agents/language.md` if present                                                                                                                                          |
 | `reqs`    | Glossary when `CONTEXT.md` exists; `docs/agents/language.md` if present; PRD shape from `docs/agents/requirements.md` when present (drafts do not publish; lean publication requires explicit authority)                                                           |
-| `design`            | `CONTEXT.md`; `docs/design/` output; user invokes `/ui-kit` before component map; writes in `docs/agents/language.md` if present                                                                                                        |
+| `design`            | `CONTEXT.md`; `docs/design/` output; preserve adopted design system; optional `/ui-kit` references only when chosen; writes in `docs/agents/language.md` if present                                                                                                        |
 | `devops`            | [knowledge.md](../agents/knowledge.md) (`intent: incident`) + MCP; `stack-profile.md` when present (from `/setup`)                                                                                                                      |
 | `docs`              | `docs/agents/language.md` when present; `CONTEXT.md` vocabulary only (no glossary expansion). Does not edit the repo feature-map package                                                                                                |
 | `e2e`               | Repo Playwright/Cypress + CI workflows as source of truth; no docs/agents gate. Reads `docs/agents/feature-map.md` when the index has area links                                                                                        |

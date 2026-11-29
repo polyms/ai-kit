@@ -232,6 +232,34 @@ describe('skill pack MCP tools', () => {
     }
   })
 
+  it('loads research evidence guidance and only the applicable legacy branch starters', async () => {
+    const research = starterPaths('research')
+    expect(research).toContain('skills/research/research-template.md')
+    expect(research).toContain('skills/research/evidence-guide.md')
+    const slice = legacyWorkflow('to-issues')!.starterPaths
+    expect(slice).toContain('skills/task/vertical-slicing.md')
+    expect(slice).toContain('skills/task/vertical-slice-template.md')
+    expect(slice).not.toContain('skills/task/task-template.md')
+    expect(getSkillPack('to-issues')).toEqual(getSkillPack('task'))
+    expect(getSkillPack('task')!.files.map(file => file.path)).toContain('skills/task/task-template.md')
+    const lean = legacyWorkflow('to-prd')!.starterPaths
+    expect(lean).toContain('skills/reqs/lean-prd-workflow.md')
+    expect(lean).toContain('skills/reqs/lean-prd-template.md')
+    expect(lean).not.toContain('skills/reqs/enterprise-prd-template.md')
+    const triage = legacyWorkflow('triage')!.starterPaths
+    expect(triage).toContain('skills/track/triage-workflow.md')
+    expect(triage).not.toContain('skills/track/tracking-templates.md')
+    expect(getSkillPack('track')!.files.map(file => file.path)).toContain('skills/track/tracking-templates.md')
+    for (const [name, paths] of [
+      ['research', research], ['to-issues', slice], ['to-prd', lean], ['triage', triage],
+    ] as const) {
+      const fetchFile = vi.fn<typeof fetch>(async () => new Response('# Starter'))
+      const result = await executeGetSkillPack(name, fetchFile, undefined, 'starter')
+      expect(result.isError).toBeUndefined()
+      expect(fetchFile.mock.calls.map(call => call[0]).sort()).toEqual(paths.map(skillPackRawUrl).sort())
+    }
+  })
+
   it('preserves manifest and full strategies and rejects ambiguous selection before fetching', async () => {
     const fetchFile = vi.fn<typeof fetch>(async () => new Response('# Content'))
     const manifest = await executeGetSkillPack('qa', fetchFile, undefined, 'manifest')
@@ -564,6 +592,82 @@ describe('skill intelligence', () => {
         }
       }
     }
+  })
+
+  it('resolves active Markdown heading anchors without treating fenced examples as headings', () => {
+    // The repository uses ATX headings and inline links; this is not a general Markdown parser.
+    const prose = (body: string) => {
+      let fence: string | undefined
+      return body.split('\n').filter(line => {
+        const marker = line.match(/^ {0,3}(`{3,}|~{3,})/)?.[1]
+        if (marker && (!fence || (marker[0] === fence[0] && marker.length >= fence.length))) {
+          fence = fence ? undefined : marker
+          return false
+        }
+        return !fence
+      }).join('\n')
+    }
+    const headings = (body: string) => {
+      const anchors = new Set<string>()
+      for (const [, heading] of prose(body).matchAll(/^ {0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$/gm)) {
+        const slug = heading.trim().toLowerCase()
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/[^\p{L}\p{N}\p{M} _-]/gu, '').replace(/ /g, '-')
+        let anchor = slug
+        let duplicate = 0
+        while (anchors.has(anchor)) anchor = `${slug}-${++duplicate}`
+        anchors.add(anchor)
+      }
+      return anchors
+    }
+    const sources = new Set([
+      'AGENTS.md', 'CONTEXT.md', 'README.md',
+      ...markdownPaths('agents'), ...markdownPaths('docs/agents'),
+      ...markdownPaths('docs/adr'), ...markdownPaths('examples'),
+      ...listSkillPacks().flatMap(({ name }) => {
+        const pack = getSkillPack(name)!
+        return [...pack.files, ...('uiKit' in pack ? pack.uiKit : [])].map(file => file.path)
+      }).filter(path => path.endsWith('.md')),
+    ])
+    for (const path of sources) {
+      const body = prose(readFileSync(join(repoRoot, path), 'utf8'))
+      expect(body, path).not.toMatch(/\]\([^)\s#]+\.md\)#[\w-]+/)
+      for (const [, target, fragment] of body.matchAll(/\]\(([^)\s#]*?)#([^)\s]+)\)/g)) {
+        if (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(target)) continue
+        if (target && !target.endsWith('.md')) continue
+        const resolved = target ? posix.normalize(posix.join(posix.dirname(path), target)) : path
+        const label = `${path} -> ${resolved}#${fragment}`
+        expect(existsSync(join(repoRoot, resolved)), label).toBe(true)
+        expect(headings(readFileSync(join(repoRoot, resolved), 'utf8')).has(fragment), label).toBe(true)
+      }
+    }
+  })
+
+  it('keeps retired commands out of active template handoffs', () => {
+    for (const { name } of listSkillPacks()) {
+      for (const path of markdownPaths(`skills/${name}`)) {
+        const body = readFileSync(join(repoRoot, path), 'utf8')
+        // Explicit legacy migration wording in the canonical entry remains supported.
+        const active = path.endsWith('/SKILL.md') ? body.split('\n').filter(line => !line.includes('Legacy `/')).join('\n') : body
+        expect(active, path).not.toMatch(/`\/(?:to-prd|to-issues|triage)`/)
+      }
+    }
+  })
+
+  it('keeps unrelated workflow references in their owning live packs', () => {
+    const paths = (name: SkillPackName) => getSkillPack(name)!.files.map(file => file.path)
+    expect(paths('arch')).not.toContain('skills/align-loop/GRILL-FORMAT.md')
+    for (const name of ['arch', 'arch-refactor'] as const) {
+      expect(paths(name)).not.toContain('skills/setup/stack-profile.md')
+      expect(paths(name)).toContain('docs/agents/knowledge.md')
+    }
+    expect(paths('craft')).not.toContain('docs/agents/knowledge.md')
+    expect(paths('e2e').some(path => path.startsWith('skills/design/'))).toBe(false)
+    expect(paths('e2e')).not.toContain('skills/dev/visual-ship.md')
+    expect(paths('setup')).toContain('skills/setup/stack-profile.md')
+    expect(paths('arch-refactor')).toContain('skills/align-loop/GRILL-FORMAT.md')
+    expect(paths('dev')).toContain('skills/dev/visual-ship.md')
+    expect(paths('devops')).toContain('docs/agents/knowledge.md')
   })
 
   it('keeps polish scoped and independently retrievable', async () => {

@@ -81,7 +81,9 @@ For aligned synthesis/publication, follow [lean PRD workflow](lean-prd-workflow.
 
 **Goal:** Problem statement + scope boundary before any spec.
 
-When either is missing, run questions 1–9 and the confirmation in [prd-interview.md](prd-interview.md).
+When either is missing, use the relevant questions in [prd-interview.md](prd-interview.md) to
+resolve material gaps. Reuse approved context and confirm only new or changed scope decisions;
+do not require the entire interview when existing evidence already settles most of it.
 
 **Completion criterion:** User confirms problem statement and scope boundary (in scope and out of scope,
 including who is not a user).

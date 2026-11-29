@@ -71,7 +71,7 @@ Score the draft spec 1–5 on each axis. Any axis below 3 → revise before hand
 ## Handoff
 
 - [ ] Spec saved at `docs/design/<feature-slug>.md`
-- [ ] `## Next Step` names one preferred skill (`/dev` default; `/to-issues` only when P0
+- [ ] `## Next Step` names one preferred skill (`/dev` default; `/task` (vertical slicing) only when P0
       visual slices ship first — optional second with when)
 
 Design pre-flight ends here. **`/dev`** runs [visual-ship.md](../dev/visual-ship.md) before

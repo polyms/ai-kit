@@ -264,7 +264,7 @@ test('restored engineering skill responsibilities retain their semantic handoffs
     ['skills/qa/SKILL.md', /Use `e2e` for browser automation/, /\(e2e-workflow\.md\)/],
     ['skills/arch/SKILL.md', /Use `arch-refactor` for an evidence-led codebase scan/, /\(refactor-workflow\.md\)/],
     ['skills/review/SKILL.md', /Use `code-review` for source-code changes/, /\(code-review-workflow\.md\)/],
-    ['docs/agents/knowledge.md', /`\/arch`, and `\/arch-refactor`/, /`\/arch`, and `\/arch`/],
+    ['docs/agents/knowledge.md', /seams in `\/arch` or `\/arch-refactor`, search directly/, /`\/arch`, and `\/arch`/],
     ['apps/landing/src/content/overlay.ts', /For a maintenance scan of deepening debt, use `\/arch-refactor` instead/, /For a maintenance scan of deepening debt, use `\/arch` instead/],
     ['apps/landing/src/content/overlay.ts', /optional `\/e2e` how-to/, /optional `\/qa` how-to/],
   ]
@@ -358,4 +358,56 @@ test('portable setup, feature-map, E2E and implementation distinguish drafts fro
     assert.match(read(`agents/${principal}.md`), /authorized matching CI evidence/)
   }
   assert.match(read('skills/code-review/SKILL.md'), /A clean review is a finding, not a merge instruction/)
+})
+
+
+test('portable implementation authority and visual evidence gates stay distinct', () => {
+  const read = path => readFileSync(join(repo, path), 'utf8')
+  const agents = read('AGENTS.md')
+  assert.match(agents, /only when implementation was requested and authorized/)
+  assert.doesNotMatch(agents, /spec packet with no blocking questions authorizes/)
+  const dev = read('skills/dev/SKILL.md')
+  assert.match(dev, /selects this workflow, not additional authority/)
+  assert.doesNotMatch(dev, /explicit `\/dev`, already approved the work/)
+  assert.match(read('agents/developer.md'), /missing material decisions block dependent work/)
+  assert.match(dev, /Stop dependent tests and\s+implementation/)
+  assert.match(dev, /Missing required rendered\s+evidence blocks readiness/)
+  assert.match(dev, /\*\*UI changes:\*\* apply/)
+  const alternatives = read('skills/arch/DESIGN-IT-TWICE.md')
+  assert.match(alternatives, /Otherwise use separate\s+inline design passes/)
+  assert.match(alternatives, /never claim independent agents that did not run/)
+  assert.doesNotMatch(alternatives, /Spawn 3\+ sub-agents/)
+  const visual = read('skills/dev/visual-ship.md')
+  assert.match(visual, /A design-spec\s+visual reference describes the target; it is not evidence/)
+  assert.match(visual, /never relabel it as verification or waive a mandatory gate/)
+  assert.match(visual, /Source review may proceed with visual gaps recorded/)
+  assert.doesNotMatch(visual, /self-attested pass/)
+})
+
+
+test('daily workflows reuse approved context and preserve policy and evidence gates', () => {
+  const read = path => readFileSync(join(repo, path), 'utf8')
+  const craft = read('skills/craft/SKILL.md')
+  assert.match(craft, /Catalog growth alone is not a reason to add a router/)
+  assert.match(craft, /Neither adding nor reducing the skill count is a quality objective/)
+  const reqs = read('skills/reqs/lean-prd-workflow.md')
+  assert.match(reqs, /Reuse a verified earlier \*\*B\*\* decision/)
+  assert.match(reqs, /approved baseline and affected scope are unchanged/)
+  assert.match(reqs, /Deferral does not resolve a question/)
+  const setup = read('skills/setup/SKILL.md')
+  assert.match(setup, /For a\s+targeted update, select only requested sections/)
+  assert.match(setup, /apply only\s+the confirmed delta/)
+  assert.match(read('skills/build-feature-map/SKILL.md'), /Reuse a confirmed harness/)
+  const arch = read('skills/arch/SKILL.md')
+  assert.match(arch, /\*\*`search_knowledge`\*\* directly/)
+  assert.match(arch, /not a prerequisite to a targeted search/)
+  const incident = read('skills/devops/incident-templates.md')
+  assert.match(incident, /approved incident policy/)
+  assert.match(incident, /contribution voluntary/)
+  assert.match(incident, /Incident state closed only with specific authority/)
+  const review = read('skills/review/SKILL.md')
+  assert.match(review, /Review-only stops at findings/)
+  assert.match(review, /at most three revision batches/)
+  assert.match(review, /two consecutive batches without\s+material progress/)
+  assert.match(read('docs/agents/skill-composition.md'), /iterative non-code review-and-revision workflow/)
 })

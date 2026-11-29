@@ -52,7 +52,8 @@ tokens stay English — no mid-sentence EN/VI mix; VI SSOT `skills/setup/languag
 When that file's default is **AI-optimized**, carry each phase's testable output and the prohibitions into
 **Implementation Decisions** and **Testing Decisions**. Missing file: lean body only.
 
-Apply the shared work artifact standard. For a draft-only request, stop before step 5.
+Apply the shared work artifact standard. For draft-only, skip step 5 (publication) and use the
+draft handoff in step 6.
 
 ## Process
 
@@ -86,13 +87,16 @@ may explicitly defer confirmation.
 Scan conversation, align handoff, and codebase for details an implementer still needs — same bar as
 `[NEEDS CLARIFICATION]` in [lean-prd-template.md](lean-prd-template.md).
 
-If any would appear in **Open Questions**: list them, **do not finalize or publish yet**; a bounded draft with unconfirmed markers is allowed only as a clearly labeled draft, and ask the
-**open-questions confirmation** turn ([GRILL-FORMAT.md](../align-loop/GRILL-FORMAT.md)) — **A** here means
-run `/align` on the listed items; **B** proceeds to step 4 with confirmed markers. If `/align` already
-deferred the same items with **B**, restate the list and proceed only after explicit yes.
+If any would appear in **Open Questions**, list them. Reuse a verified earlier **B** decision
+when the deferred items, approved baseline and affected scope are unchanged. Carry the exact list
+forward. For new or materially changed items, or unavailable approval, **do not finalize or publish
+yet**; ask the **open-questions confirmation** turn ([GRILL-FORMAT.md](../align-loop/GRILL-FORMAT.md)).
+**A** means run `/align` on those items; **B** proceeds to step 4 with confirmed markers. A clearly
+labeled conditional draft may retain unconfirmed markers. Deferral does not resolve a question or
+authorize dependent implementation or publication.
 
-**Completion criterion:** Zero unsettled markers, or user explicitly chose **B** and confirmed the deferred
-list.
+**Completion criterion:** Zero unsettled markers, or every deferred item has a still-applicable
+explicit **B** decision (reused or newly confirmed).
 
 ### 4. Write the PRD
 
@@ -107,7 +111,8 @@ testable, with Given/When/Then acceptance scenarios. Title each story with the h
 
 **Synthesize, don't invent:** this skill has no interview step — when the conversation didn't settle a detail,
 mark it `[NEEDS CLARIFICATION: …]` inline and collect markers under **Open Questions**. Inventing an answer
-here ships it straight to `/dev` unreviewed. Markers may appear only after step 3 **B** confirmation.
+here ships it straight to `/dev` unreviewed. In a finalized synthesis, markers must match step 3's
+confirmed deferral list; an explicitly labeled conditional draft may retain unconfirmed markers.
 
 **Human-readable check (before publish):** re-read the draft as an outsider / non-builder (any role, no repo
 knowledge). When prose is Vietnamese, also run the English-thrift read-aloud test in
@@ -157,12 +162,11 @@ required mirror verified or explicitly pending; never claim full completion for 
 
 ### 6. Handoff
 
-Summarize what was published (issue number + title). End with `## Next Step` — prefer **exactly one** next
-skill (typically `/task` (vertical slicing) on the published PRD). Second option only when UI-heavy and design should land
-before slicing (`→ /design` with when). Never a 3+ menu.
+Summarize the actual outcome: draft, conditional draft, published issue and verified mirror, or
+blocked publication. End with `## Next Step` — prefer **exactly one** next skill. For an approved
+PRD, typically `/task` (vertical slicing); if UI-heavy and design should land before slicing,
+`/design` may be the alternative. Keep deferred material questions and publication authority visible.
 
 **Completion criterion:** Summary delivered; `## Next Step` names one preferred skill (two max with
 when/why).
 
-_Future:_ a dedicated `prd-view` skill for reading and presenting PRDs from issues is planned — for now, fetch
-via `issue-tracker.md` read commands.

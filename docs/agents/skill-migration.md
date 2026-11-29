@@ -1,7 +1,7 @@
 # Canonical skill migration and responsibility boundaries
 
-The live MCP and native catalogs have 26 canonical skills, derived from 29 original entries.
-Only three entry points are consolidated. They remain MCP migration aliases, not independent skills.
+The consolidation retired three entry points from the original catalog. They remain MCP migration
+aliases, not independent skills. The live catalog also evolves independently of this migration.
 
 | Retired entry | Canonical skill | Preserved workflow |
 | --- | --- | --- |

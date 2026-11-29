@@ -16,7 +16,7 @@ Before drafting layout, fill this table honestly. **Do not skip** — generic ou
 
 Optional: if the user attached a craft URL/screenshot, add one line of **DNA** (layout family /
 type roles / colour anchor) under Reference tier — structure only; see
-[QUALITY-BAR.md](QUALITY-BAR.md)#visual-reference--dna-optional.
+[QUALITY-BAR.md](QUALITY-BAR.md#visual-reference--dna-optional).
 
 ## Output of this step
 

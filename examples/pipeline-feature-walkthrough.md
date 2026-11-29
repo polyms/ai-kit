@@ -10,8 +10,9 @@ Use when onboarding contributors or checking that handoffs stay in lane.
 `collab` reads the existing user entity and the nearest admin list, copies who-may-mutate from that
 screen, and asks only if a destructive fork is still open (delete vs archive). Then it spawns `pm`
 (lean PRD, no interview), `techlead` only if the three-part ADR test passes, and `designer` for
-`docs/design/<slug>.md`. Packet checked on disk. No blocking marker → follow `/dev` in that
-turn. A still-open fork → ask once and do not implement yet.
+`docs/design/<slug>.md` through available authorized tools. A verified packet with no blocking
+marker permits same-turn `/dev` only for the requested and authorized implementation. A
+spec-only request stops at the packet; a still-open material fork blocks dependent work.
 
 Naming `/reqs` or `/design` yourself skips `collab` and keeps that skill's own interview or confirm.
 
@@ -86,8 +87,9 @@ Browser journey flake in CI → `/e2e` (`tester`), not seam TDD.
 
 ## Code review
 
-Pin `main` (or merge-base). Spec = issue / PRD. Aggregate with 🔴 / 🟡 / 💭. No open 🔴
-→ ship.
+Pin `main` (or merge-base). Spec = issue / PRD. Aggregate with 🔴 / 🟡 / 💭. When authorized,
+apply the review-fix protocol and verify every required gate on the current snapshot before
+declaring ready. Merge and deploy require separate authority.
 
 ## DevOps (optional fork)
 

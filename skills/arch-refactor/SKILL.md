@@ -43,10 +43,11 @@ MCP — [knowledge.md](../../docs/agents/knowledge.md):
 
 1. Read **`docs/agents/stack-profile.md`** when present. Coverage notes are bootstrap only — not
    live SSOT.
-2. Re-call **`get_knowledge_coverage`** for the design-intent axis **subset under work** (heuristic
-   subset from [setup stack-profile](../setup/stack-profile.md), or a tighter subset for this review).
-3. Follow with **`search_knowledge`** (`intent: "design"`) before inventing module conventions when
-   coverage reports a hit.
+2. When the review needs a broad gap/hit inventory, use **`get_knowledge_coverage`** for the
+   design-intent axis subset under work. Skip the inventory for a specific seam topic.
+3. For a concrete stack seam, **`search_knowledge`** (`intent: "design"`) and open relevant
+   recipes before inventing conventions, regardless of coverage. Record no-match or unavailable
+   retrieval honestly; reuse applicable evidence rather than reloading it.
 
 Then explore the relevant codebase through the actual authorized host tools; delegate exploration when supported, otherwise inspect directly and disclose reduced isolation. Don't follow rigid
 heuristics — explore organically and note where you experience friction:

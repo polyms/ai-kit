@@ -106,7 +106,6 @@ export const ENGINEERING_SKILL_PATHS = {
     'skills/arch-refactor/SKILL.md',
     'skills/arch-refactor/HTML-REPORT.md',
     'skills/align-loop/GRILL-FORMAT.md',
-    'skills/setup/stack-profile.md',
     'docs/agents/knowledge.md',
   ],
   'collab': [
@@ -119,16 +118,6 @@ export const ENGINEERING_SKILL_PATHS = {
   'e2e': [
     'skills/e2e/SKILL.md',
     'docs/agents/invocation.md',
-    'skills/dev/visual-ship.md',
-    'skills/design/SKILL.md',
-    'skills/design/BRIEF-INFERENCE.md',
-    'skills/design/ANTI-SLOP.md',
-    'skills/design/QUALITY-BAR.md',
-    'skills/design/CSS-INTENT.md',
-    'skills/design/VISUAL-ACCEPTANCE.md',
-    'skills/design/design-spec-template.md',
-    'skills/design/PREFLIGHT.md',
-    'skills/design/REDESIGN.md',
   ],
   'code-review': [
     'skills/code-review/SKILL.md',
@@ -175,9 +164,7 @@ export const ENGINEERING_SKILL_PATHS = {
     'skills/arch/SKILL.md',
     'skills/arch/DEEPENING.md',
     'skills/arch/DESIGN-IT-TWICE.md',
-    'skills/setup/stack-profile.md',
     'skills/dev/stack-defaults.md',
-    'skills/align-loop/GRILL-FORMAT.md',
     'docs/agents/knowledge.md',
   ],
   'dev': [
@@ -208,7 +195,6 @@ export const ENGINEERING_SKILL_PATHS = {
     'skills/craft/glossary.md',
     'docs/agents/invocation.md',
     'docs/adr/0001-skill-setup-dependencies.md',
-    'docs/agents/knowledge.md',
   ],
   'build-feature-map': [
     'skills/build-feature-map/SKILL.md',
@@ -375,11 +361,17 @@ export function legacyWorkflow(name: string) {
   const alias = name as keyof typeof LEGACY_SKILL_ALIASES
   const canonical = LEGACY_SKILL_ALIASES[alias]
   const workflowPath = LEGACY_WORKFLOW_PATHS[alias]
+  // A known branch does not need the default task/track output template.
+  const paths = starterPaths(canonical).filter(path =>
+    path !== 'skills/task/task-template.md' && path !== 'skills/track/tracking-templates.md')
+  paths.push(workflowPath)
+  if (alias === 'to-prd') paths.push('skills/reqs/lean-prd-template.md')
+  if (alias === 'to-issues') paths.push('skills/task/vertical-slice-template.md')
   return {
     requestedName: alias,
     canonical,
     workflowPath,
-    starterPaths: [...new Set([...starterPaths(canonical), workflowPath])],
+    starterPaths: paths,
   }
 }
 
@@ -461,5 +453,7 @@ export function starterPaths(name: SkillPackName): string[] {
     const primary = WORK_SKILL_PATHS[name][1]
     if (primary) paths.push(primary)
   }
+  // Research commonly needs both the short output shape and source verification guidance.
+  if (name === 'research') paths.push('skills/research/evidence-guide.md')
   return paths
 }

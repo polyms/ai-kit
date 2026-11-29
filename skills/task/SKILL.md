@@ -14,15 +14,15 @@ Choose standard task creation or [vertical slicing](vertical-slicing.md) for an 
 slices, prefactoring and dependency-ordered publication. Legacy `/to-issues` selects vertical slicing.
 Do not publish without explicit action authorization and approved breakdown.
 
-Use [task-template.md](task-template.md) and the shared work artifact standard
-(`docs/agents/work-artifact-standard.md`). These references may be bundled by a skill provider.
+Apply the shared work artifact standard (`docs/agents/work-artifact-standard.md`) to either
+branch. If vertical slicing is selected, follow its workflow and template instead of the
+standard task steps below. Otherwise use [task-template.md](task-template.md).
 
 1. Read the user's request and available parent requirement, decision or related tickets.
 2. Identify one accountable outcome; split independent outcomes into separate tasks only when helpful.
 3. Establish context, scope, deliverables, dependencies and verifiable acceptance criteria.
 4. Distinguish agreed scope from assumptions; mark unknowns rather than inventing implementation details.
-5. Use the template. For vertical-slice engineering issues from a PRD, use [vertical slicing](vertical-slicing.md)
-   and its [slice template](vertical-slice-template.md) instead of drafting duplicate tasks.
+5. Use the standard task template; do not duplicate vertical-slice engineering issues.
 6. Apply the shared quality check. Draft or publish according to the user's requested action.
    For publishing, use the connected tracker, search for duplicates, and return the actual ticket link.
 

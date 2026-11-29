@@ -136,4 +136,4 @@ rules this feature must satisfy. Do not paste the full ban tables.
 → `/dev`
 
 [One line: which skill and why. Prefer `/dev`. Second option only when P0 visual slices need
-`/to-issues` first — then list that as an alternative with when, not a `|`-joined menu.]
+`/task` (vertical slicing) first — then list that as an alternative with when, not a `|`-joined menu.]
