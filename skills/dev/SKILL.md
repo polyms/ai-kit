@@ -3,7 +3,8 @@ name: dev
 description: Fullstack implementation with TDD and disciplined debugging. Use when user mentions /dev,
   implement from spec, fix bug, sửa lỗi, red-green-refactor, test-first, triển khai, or ship from
   spec. For a new page or CRUD without a spec packet, use `collab` unless explicitly selecting
-  `/dev` or the developer workflow with clear scope. Unaccented Vietnamese examples include sua loi, trien khai theo spec.
+  `/dev` or the developer workflow with clear scope. Unaccented Vietnamese examples include
+  sua loi, trien khai theo spec.
 ---
 
 # Dev — Fullstack Implementation
@@ -42,9 +43,9 @@ Read available specifications and approved decisions; record nonblocking assumpt
 Orient without duplicate confirmation when authorized. Do not invent material business behavior,
 permission rules or acceptance criteria to compensate for a missing document.
 
-Without explicit selection of the developer workflow, route a new screen or CRUD with a missing
-required spec to `collab`; reuse whichever artifacts exist. Do not start dependent tests or
-production code until the authorized implementation gate is met.
+Without explicit selection of the developer workflow, route a new screen or CRUD missing its
+applicable spec-packet artifacts to `collab`; reuse whichever artifacts exist. Do not start
+dependent tests or production code until the authorized implementation gate is met.
 
 A verified written `collab` packet with no `[NEEDS CLARIFICATION]` and no blocking fork enters here in the same turn only when implementation was requested and authorized. Do not wait for a second confirm of the same authorized action. A draft packet alone never starts implementation. A packet that still has a blocking marker stays in
 `collab` until that question is answered.

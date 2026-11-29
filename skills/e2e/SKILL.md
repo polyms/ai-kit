@@ -18,8 +18,8 @@ Own the **E2E / browser suite and its CI health** — deterministic journeys, fl
 sharding, traces. Not feature TDD at code seams.
 
 **Boundary vs `/dev`:** `/dev` owns red-green at confirmed **seams** (unit/integration) and
-one-slice visual evidence (use `dev`'s visual-ship reference when that separate workflow is
-requested). **`/e2e`** owns the harness, long journeys, and CI test jobs — do not replace seam
+one-slice visual evidence (retrieve `skills/dev/visual-ship.md` from the `dev` pack only when
+that separate workflow is requested). **`/e2e`** owns the harness, long journeys, and CI test jobs — do not replace seam
 TDD with E2E for every AC. Do not load design-spec references for ordinary harness work.
 
 **Boundary vs `/devops`:** `/devops` owns deploy/build/install Knowledge fixes (symptom →

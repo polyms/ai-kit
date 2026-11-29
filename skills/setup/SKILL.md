@@ -164,8 +164,7 @@ the published [Knowledge guide](../../docs/agents/knowledge.md). Filters `search
 3. Greenfield / unclear stack: ask once, or use `polyms-default` only when the user confirms org
    defaults.
 4. After axes are confirmed, if a Coverage inventory is useful and MCP is available, build a
-   heuristic **subset** per intent
-   (intersection with the intent pool, core priority, max ~3–4 — see
+   heuristic **subset** per intent (intersection with the intent pool, core priority, max ~3–4 — see
    [stack-profile.md](stack-profile.md) **Coverage**). Skip intents with an empty subset. Call
    **`get_knowledge_coverage`** per non-empty subset; write a **Coverage** section into
    `docs/agents/stack-profile.md` (bootstrap only — not live SSOT for later `/arch` work).
@@ -451,7 +450,8 @@ delivered.
 ## Handoff
 
 When/why cues (CONTEXT.md **Handoff**) — not a pasteable menu. For a targeted update, name only the
-next useful action (or done). After initial/full setup's orientation tour, end with `## Next Step` — preferred `→ /align` (default after setup). Optional second only when
+next useful action (or done). After initial/full setup's orientation tour, end with
+`## Next Step` — preferred `→ /align` (default after setup). Optional second only when
 they have a raw backlog ready: `→ /track` (triage) with when.
 
 ```

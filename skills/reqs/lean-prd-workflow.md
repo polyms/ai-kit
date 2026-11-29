@@ -52,7 +52,8 @@ tokens stay English — no mid-sentence EN/VI mix; VI SSOT `skills/setup/languag
 When that file's default is **AI-optimized**, carry each phase's testable output and the prohibitions into
 **Implementation Decisions** and **Testing Decisions**. Missing file: lean body only.
 
-Apply the shared work artifact standard. For a draft-only request, stop before step 5.
+Apply the shared work artifact standard. For draft-only, skip step 5 (publication) and use the
+draft handoff in step 6.
 
 ## Process
 

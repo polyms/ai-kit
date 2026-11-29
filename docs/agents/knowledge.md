@@ -22,7 +22,7 @@ Legacy public paths `/runbooks/*` and `/guides/*` redirect to `/knowledge/*`.
 | Intent      | Agent role                     | Use when                                     |
 | ----------- | ------------------------------ | -------------------------------------------- |
 | `incident`  | `/devops`, deploy-aware `/dev` | Deploy/CI symptom → cause → fix → verify     |
-| `design`    | `/arch`, design-slice `/dev`   | Stack-combo seams (routing, state, modules)  |
+| `design`    | `/arch`, `/arch-refactor`, design-slice `/dev` | Stack-combo seams (routing, state, modules) |
 | `toolchain` | `/dev`                         | Org-wide setup recipes (formatters, tooling) |
 
 ## Context-aware retrieval
@@ -31,7 +31,7 @@ Use [context contract](context-contract.md) for gap-driven search and source bou
 skill hints do not change the existing engineering retrieval rules below. Do not search the
 technical catalog for private business facts or send sensitive project content.
 
-## Retrieval (`/dev`, `developer`, `/devops`, `/arch`, `techlead`)
+## Retrieval (`/dev`, `developer`, `/devops`, `/arch`, `/arch-refactor`, `techlead`)
 
 Always **search → open match → use chunks**. Same process for every intent.
 
@@ -64,7 +64,7 @@ SEV / status / post-mortem templates (not CMS body):
 
 Per-app context: `apps/*/DEPLOY.md`.
 
-### Design (`intent: design`) — `/arch`, design-slice `/dev`
+### Design (`intent: design`) — `/arch`, `/arch-refactor`, design-slice `/dev`
 
 1. Search with `q` (seam keyword: routing, state, modules, …).
 2. Open seam chunks in `sortOrder`.

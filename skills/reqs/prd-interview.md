@@ -53,7 +53,8 @@ language / English thrift / no internal repo links on
 Restate, in one short block of **plain language a non-builder can follow**: product sentence, problem and who
 suffers, primary user, who is not a user, in scope (from the key actions), out of scope. Use the confirmed
 prose language from `docs/agents/language.md` — when that is Vietnamese, restate in Vietnamese (English
-thrift: no ordinary English sprinkled in). Ask the user to confirm new or materially changed decisions; reuse confirmed unchanged scope.
+thrift: no ordinary English sprinkled in). Ask the user to confirm new or materially changed
+decisions; reuse confirmed unchanged scope.
 
 If the PRD requires an author and one is unknown, ask only if necessary; otherwise mark it pending.
 
@@ -62,8 +63,8 @@ Confirmation completes the Discovery Workflow in [SKILL.md](SKILL.md). Do not dr
 ## Behavior pass
 
 Run from the PRD workflow after applicable confirmation. Gate: material business rules, error
-behavior, stored data, integrations, or model-output behavior are still unknown. Same asking rules as above. "None" is a valid
-answer — delete the matching template subsection and note that deletion in the Appendix.
+behavior, stored data, integrations, or model-output behavior are still unknown. Apply the same
+asking rules as above. "None" is a valid answer — delete the matching template subsection and note that deletion in the Appendix.
 
 1. What business rules apply? Push until the rule names a threshold, a role, or a time window. "Refunds need
    approval" is not done. "Refunds above $200 require a user with the manager role" is.

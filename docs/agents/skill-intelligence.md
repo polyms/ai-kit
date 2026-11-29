@@ -30,7 +30,8 @@ contract and raw URL shape. Both serialize compact JSON. The full catalog provid
   optional Knowledge search hints. SDK catalogs also expose composition recipes.
 
 The top-level `composition` catalog advertises a shared protocol path and optional recipe metadata
-(hostPack, path and suggested stages). Existing packs and retrieval calls stay compatible.
+(hostPack, path and suggested stages). Retrieval syntax and canonical pack names stay compatible;
+clients must refresh mutable live manifests before relying on previously advertised exact paths.
 
 When a relevant request arrives, select the smallest set of matching packs. Honor explicit user
 selection and the client's invocation policy. For trivial questions or out-of-catalog work, do not
