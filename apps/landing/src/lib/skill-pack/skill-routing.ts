@@ -107,7 +107,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
   },
   polish: {
     useWhen: [
-      'Refine existing UI or propose a concrete visual solution for its color, composition or craft without a new feature spec',
+      'Implement scoped visual refinement of existing UI, or audit/propose only when requested, without a new feature spec',
       'Chỉnh giao diện hiện có cho đẹp hơn, bớt AI, tinh chỉnh UI, unslop',
       'Giao diện nhìn chưa đẹp, chỉnh spacing/layout/hierarchy, lam dep UI, chinh giao dien',
     ],

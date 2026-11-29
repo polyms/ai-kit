@@ -13,13 +13,21 @@ description: >-
 # Polish
 
 A focused daily workflow for existing interfaces: inspect the full visual scope, establish a
-product-specific direction, propose concrete solutions, apply authorized changes, compare and stop.
+product-specific direction, choose a concrete solution, implement within authority, compare and stop.
 Minimize unnecessary changes, not design ambition. A good screen can be a successful no-op after
 adequate assessment. Do not require a new PRD, design spec or feature pipeline for visual debt.
 
 **Routing:** Enter this workflow for targeted visual improvement of an existing screen. Do not
 route through a new spec or the full feature pipeline. An explicit user-selected workflow wins.
 Audit-only requests stay read-only. Selection alone never authorizes edits.
+
+**Default execution mode:** In a writable development workspace, an imperative request such as
+"Polish knowledge page", "$polish dashboard", or "chỉnh giao diện này cho đẹp hơn" asks for
+implementation of the scoped visual changes, not an audit-only report. The request supplies
+intent; verify the actual target, write permission and project policy before editing. Do not
+require "implement", "apply" or a second confirmation when the requested change is already
+authorized. Explicit audit-only, proposal-only, draft-only and no-edit instructions win.
+A skill mention without a requested action is not write authority.
 
 **Native:** resolve the installed SKILL.md to its real checkout path before resolving relative kit
 references. **All hosts:** apply [portable skill standard](../../docs/agents/portable-skills.md) and
@@ -36,13 +44,17 @@ desktop composition and relevant mobile view, supported themes and representativ
 Use existing browser/preview tools; inspect computed styles or resolved tokens when they clarify
 a visual issue. Do not reduce a whole-page audit to a mobile check or a code-style scan.
 For an explicitly local issue, assess its surrounding context and affected views only.
-If rendering is unavailable, use provided visuals or source to make a bounded proposal; identify
-unverified dimensions and do not claim visual acceptance. A screenshot or live URL without source
-supports an audit/proposal, not a claim of modifying the real app. Do not fetch unrelated routes
-or install a new harness by default.
+If rendering fails, identify which evidence and checks are blocked. Use the existing running
+preview, supplied captures, source, tokens and component definitions as available, without
+changing infrastructure or data outside the request. A broken render is a verification
+blocker, not automatic conversion to audit-only. In authorized implementation mode, continue
+safe, evidence-supported source changes and independent checks; defer changes whose correctness
+requires missing visual evidence. If source or write access is unavailable, return a concrete
+proposal or patch with that limitation. Never claim rendered acceptance without evidence.
+Do not fetch unrelated routes or install a new harness by default.
 
 - Audit/draft: return findings and proposed fixes; no repository writes.
-- Direct refinement: edit only the authorized visual scope; do not infer commit, merge or deploy.
+- Direct refinement: implement the authorized visual solution; do not infer commit, merge or deploy.
 - New design spec or material brand/IA redesign: propose the appropriate design workflow;
   do not expand scope without approval.
 
@@ -50,7 +62,9 @@ Preserve routes, data, API contracts, permissions, analytics, meaningful copy, l
 accessibility and interaction states. Reuse approved decisions. Ask only for a material unresolved
 fork, not confirmation of every small adjustment.
 
-**Done when:** target, mode, baseline evidence and preservation constraints are explicit.
+**Done when:** target, mode, baseline evidence and preservation constraints are explicit. Keep the
+selected mode through implementation and verification; report any real blocker instead of silently
+switching to audit-only.
 
 ## 2. Diagnose and choose depth
 
@@ -113,7 +127,9 @@ Convert the direction into an actionable visual solution before editing or retur
   semantic/data roles where meaning requires them. Respect intentional brand expression; do not
   force monochrome or a single accent when the content needs more. Do not fabricate inspection.
 - Name affected elements and propose exact token/component/size/layout changes where known;
-  explain the intended visual result. If values cannot be determined, state what needs inspection.
+  explain the intended visual result. For broad changes, describe a coherent page-level visual
+  composition and show how the proposed palette, type and spacing reinforce it. If values cannot
+  be determined, state what needs inspection.
 - Preserve approved brand and design-system foundations. Reorganizing local layout, token usage
   and visual emphasis is allowed within the requested visual scope; a global brand/theme change
   is a separate decision. Never create an arbitrary parallel design system.
@@ -147,7 +163,11 @@ No arbitrary universal font, radius, color or layout rules. Do not rewrite a wor
 If a visual fix exposes a functional defect, record it separately and resolve only within authority.
 Use existing project-specific guides to implement; no forced invocation of another skill.
 
-**Done when:** targeted changes are traceable to findings, or a bounded proposal/no-op is returned.
+**Done when:** in implementation mode, apply the evidence-supported solution to the authorized
+target and inspect the diff; never substitute an audit or an existing worktree change for work
+performed in this run. If blocked, report what was actually changed and what remains blocked.
+Audit/proposal mode returns the solution without edits. A justified no-op requires adequate
+assessment and must distinguish existing satisfactory work from changes made in this run.
 
 ## 5. Compare and finish
 
@@ -167,11 +187,13 @@ findings while authorized fixes remain feasible. Count visual fixes within that 
 not start a nested loop. Without a required or requested source review gate, use a lightweight
 visual fix-and-compare loop with at most three fix batches and a final visual check, unless the
 user or project specifies a different finite budget. Stop earlier on no material progress,
-missing required evidence, exhausted tools or a new decision outside scope. Report unresolved
-findings as incomplete, not ready. Do not invent a runtime or force an unrelated workflow.
+exhausted tools or a new decision outside scope. Missing required evidence blocks the affected
+iteration and readiness, not independent safe fixes and checks. Report unresolved findings as
+incomplete, not ready. Do not invent a runtime or force an unrelated workflow.
 
-Report the target, depth, direction, concrete solution, resolved/remaining findings, actual changes,
-before/after evidence, functional regression checks and limitations. Distinguish visual observations
+Report the target, execution mode, depth, direction, concrete solution, resolved/remaining
+findings, files actually changed in this run (or explicit no edits), before/after evidence,
+functional regression checks and limitations. Distinguish visual observations
 from source-only inference. Missing capture or tests means the affected acceptance is unverified;
 never claim rendered success or a test pass without evidence. Stop when scoped acceptance is
 met; do not continue restyling good UI.

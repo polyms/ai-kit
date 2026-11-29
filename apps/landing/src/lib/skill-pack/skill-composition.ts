@@ -252,12 +252,12 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
   polish: {
     context: [
       { key: 'target', importance: 'required', description: 'Existing screen, source, screenshot or reachable preview.' },
-      { key: 'intent', importance: 'required', description: 'Requested visual refinement and permitted scope.' },
+      { key: 'intent', importance: 'required', description: 'Requested visual refinement, execution mode and permitted scope; imperative polish requests implementation when authorized.' },
       { key: 'brand-system', importance: 'recommended', description: 'Existing identity, visual system, behavior and constraints.' },
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'Applicable visual dimensions are assessed and a concrete solution or evidenced no-op is delivered. Edits are ready only after applicable visual and behavioral gates pass; missing evidence or unresolved required findings block readiness.',
+    readyWhen: 'Applicable visual dimensions are assessed. Audit mode delivers a concrete solution; implementation mode applies it within authority or records an evidenced no-op. Missing evidence or unresolved required findings block readiness; continue independent safe work.',
   },
   docs: {
     context: [

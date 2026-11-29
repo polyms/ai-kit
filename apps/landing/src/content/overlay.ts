@@ -339,11 +339,11 @@ export const skillOverlays: SkillOverlay[] = [
     howTo: [
       { en: 'Inspect the screen and source; assess composition, color, type and other applicable dimensions.', vi: 'Quan sát màn hình và mã nguồn; đánh giá bố cục, màu sắc, chữ và các chiều liên quan.' },
       { en: 'Rank findings, select a direction and propose specific layout, color-role and component changes while preserving identity and behavior.', vi: 'Xếp hạng vấn đề, chọn hướng thiết kế và đề xuất thay đổi cụ thể về bố cục, vai trò màu, component; giữ bản sắc và hành vi.' },
-      { en: 'Apply only authorized changes and compare the visual and functional results.', vi: 'Chỉ thực hiện thay đổi được phép và đối chiếu kết quả thị giác, chức năng.' },
+      { en: 'Implement the requested refinement when authorized; audit only when requested or edits are blocked. Compare visual and functional results.', vi: 'Thực hiện tinh chỉnh trong phạm vi được phép; chỉ audit khi được yêu cầu hoặc không thể sửa. Đối chiếu kết quả thị giác và chức năng.' },
     ],
     doneWhen: {
-      en: 'The requested scope has a concrete solution or evidenced no-op; authorized edits pass applicable checks or are explicitly incomplete.',
-      vi: 'Phạm vi yêu cầu có giải pháp cụ thể hoặc căn cứ không cần sửa; thay đổi được phép phải qua kiểm tra liên quan hoặc được ghi nhận chưa hoàn tất.',
+      en: 'Audit delivers a concrete solution; implementation applies it or proves a no-op. Missing required evidence blocks readiness.',
+      vi: 'Audit có giải pháp cụ thể; triển khai thực hiện giải pháp hoặc chứng minh không cần sửa. Thiếu bằng chứng bắt buộc thì chưa ready.',
     },
     samplePrompt: { en: '/polish this dashboard without changing behavior', vi: '/polish dashboard này, giữ nguyên hành vi' },
   },
