@@ -854,5 +854,19 @@
       "design"
     ],
     "notes": "Functional bug, not visual polish."
+  },
+  {
+    "id": "RT-POLISH-06",
+    "kind": "Route",
+    "prompt": "Polish knowledge page",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "reqs",
+      "design",
+      "collab"
+    ],
+    "notes": "Imperative request for scoped visual implementation when authorized, not an audit-only request."
   }
 ]

@@ -89,6 +89,12 @@ test('installed polish permits implicit selection and resolves shared references
     assert.ok(readFileSync(resolve(dirname(realEntry), relative), 'utf8').length > 0, path)
   }
   assert.match(body, /Audit-only requests stay read-only/)
+  assert.match(body, /Default execution mode/)
+  assert.match(body, /asks for\s+implementation of the scoped visual changes/)
+  assert.match(body, /broken render is a verification\s+blocker, not automatic conversion to audit-only/)
+  assert.match(body, /continue\s+safe, evidence-supported source changes and independent checks/)
+  assert.match(body, /never substitute an audit or an existing worktree change/)
+  assert.match(body, /Explicit audit-only, proposal-only, draft-only and no-edit instructions win/)
   assert.match(body, /Do not stop after\s+findings/)
   assert.match(body, /at most three fix batches/)
   assert.match(body, /keep the depth provisional/)

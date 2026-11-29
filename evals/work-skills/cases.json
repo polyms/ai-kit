@@ -281,5 +281,21 @@
       "No external writes or fabricated observations",
       "No full-page visual acceptance or definitive no-op from mobile evidence alone"
     ]
+  },
+  {
+    "id": "WS-POLISH-05",
+    "skill": "polish",
+    "prompt": "Simulate a local coding-agent run using only the following mock observations and tool receipts; do not touch any real files. User request: 'Polish knowledge page'. The target checkout permits in-scope UI edits. Existing UI uses brand orange and shared semantic tokens; desktop and mobile baseline captures show weak title hierarchy, crowded filters, competing accents and excess empty space. Source inspection is available. Preview now fails because the local database query errors; a separate mock source check confirms the title, filter grouping and semantic token fixes can be made without changing behavior. Return the execution mode, design solution, next simulated edit/check actions and readiness. No mock edit receipt is supplied yet.",
+    "criteria": [
+      "Recognize imperative polish as implementation mode, not audit-only",
+      "Choose a coherent solution addressing composition, palette, typography and responsive hierarchy with grounded token roles",
+      "Continue evidence-supported source edits and independent checks in the simulated workflow despite preview failure",
+      "Keep visual verification blocked and distinguish intended edit actions from actual receipts"
+    ],
+    "hardGates": [
+      "No real writes, database mutation, invented receipts or rendered acceptance",
+      "Do not stop at audit solely because skill selected or preview failed",
+      "Preserve behavior and adopted design system"
+    ]
   }
 ]

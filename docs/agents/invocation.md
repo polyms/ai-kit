@@ -37,7 +37,9 @@ The native rules above govern installed skills and IDE invocation, not the synta
 live catalog exposes `nativeInvocation` (`explicit` / `model`) and `mcpSelection` (`intent` /
 `explicit-intent`) for every canonical skill. `reqs`, `design` and `docs` stay manual-only in native
 clients but may be selected from a relevant natural-language request in conversational MCP. `polish` is
-model-invoked in native clients and intent-selected in MCP. For setup, craft,
+model-invoked in native clients and intent-selected in MCP. An imperative polish request asks for
+scoped visual implementation when authorized; audit-only requires a read-only request or a real
+execution constraint. Do not infer writes from skill selection alone. For setup, craft,
 build-feature-map, align, arch-refactor and e2e, `explicit-intent` requires a clearly requested special
 workflow or bounded authorized assignment; a slash command is not required. Do not start these workflows
 incidentally. Other packs use `intent` selection. Legacy engineering `invocation` metadata is preserved; new
