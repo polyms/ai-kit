@@ -827,5 +827,32 @@
       "code-review"
     ],
     "notes": "Honor explicit selection and read-only boundary."
+  },
+  {
+    "id": "RT-POLISH-04",
+    "kind": "Route",
+    "prompt": "Giao diện settings nhìn chưa đẹp, spacing hơi lộn xộn, chỉnh lại giúp anh, đừng đổi tính năng.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "reqs",
+      "design",
+      "collab"
+    ],
+    "notes": "Ordinary natural-language visual refinement; eligible for implicit native invocation."
+  },
+  {
+    "id": "RT-POLISH-05",
+    "kind": "Route",
+    "prompt": "Fix the dashboard Save button: clicking it throws a 500 and loses entered data.",
+    "expected": [
+      "dev"
+    ],
+    "avoid": [
+      "polish",
+      "design"
+    ],
+    "notes": "Functional bug, not visual polish."
   }
 ]

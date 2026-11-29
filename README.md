@@ -131,7 +131,7 @@ workflow within each skill; actual execution depends on the host.
 | [`/business`](skills/business/) | Commercial and strategic decision analysis |
 | [`/comms`](skills/comms/) | Stakeholder messages and ticket replies |
 | [`/craft`](skills/craft/) | Skill methodology authoring and evaluation |
-| [`/polish`](skills/polish/) | Targeted visual refinement of existing UI |
+| [`/polish`](skills/polish/) | Targeted visual refinement of existing UI (model-invoked) |
 | [`/design`](skills/design/) | UI flows, component mapping and specifications |
 | [`/dev`](skills/dev/) | Implementation, TDD and debugging |
 | [`/collab`](skills/collab/) | Coordinate feature PRD, ADR and UI spec packet |
@@ -225,7 +225,9 @@ See [Ops CMS MCP](docs/agents/ops-cms-mcp.md) for endpoint and authentication de
 VS Code uses `.vscode/mcp.json` for this same server. Start `aikit` through
 **MCP: List Servers** and complete OAuth if prompted; credentials are client-specific.
 
-Restart your editor or start a new chat session after bootstrap.
+Restart your editor or start a new chat session after bootstrap. For `polish`, verify discovery in
+`/skills` and try an ordinary existing-UI refinement request without a skill name. Explicit
+`$polish` is a separate activation check; neither installation nor a green CI proves host routing.
 
 ### Manual setup
 

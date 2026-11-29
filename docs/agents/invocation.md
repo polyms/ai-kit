@@ -35,8 +35,9 @@ as a reference without starting an unauthorized workflow.
 
 The native rules above govern installed skills and IDE invocation, not the syntax of an MCP conversation. The
 live catalog exposes `nativeInvocation` (`explicit` / `model`) and `mcpSelection` (`intent` /
-`explicit-intent`) for every canonical skill. `reqs`, `design`, `polish` and `docs` stay manual-only in native
-clients but may be selected from a relevant natural-language request in conversational MCP. For setup, craft,
+`explicit-intent`) for every canonical skill. `reqs`, `design` and `docs` stay manual-only in native
+clients but may be selected from a relevant natural-language request in conversational MCP. `polish` is
+model-invoked in native clients and intent-selected in MCP. For setup, craft,
 build-feature-map, align, arch-refactor and e2e, `explicit-intent` requires a clearly requested special
 workflow or bounded authorized assignment; a slash command is not required. Do not start these workflows
 incidentally. Other packs use `intent` selection. Legacy engineering `invocation` metadata is preserved; new
@@ -56,7 +57,7 @@ language and the confirmed destination language for artifacts; preserve technica
 
 | User-invoked                                                                                                                                  | Model-invoked                                                                                                                                                                 |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/setup`, `/craft`, `/reqs`, `/design`, `/polish`, `/docs`, `/build-feature-map`, `/align`, `/arch-refactor`, `/e2e` | `align-loop`, `domain-modeling`, `collab`, `arch`, `dev`, `devops`, `research`, `business`, `task`, `bug`, `track`, `plan`, `qa`, `comms`, `review`, `code-review`, `release` |
+| `/setup`, `/craft`, `/reqs`, `/design`, `/docs`, `/build-feature-map`, `/align`, `/arch-refactor`, `/e2e` | `align-loop`, `domain-modeling`, `collab`, `arch`, `dev`, `polish`, `devops`, `research`, `business`, `task`, `bug`, `track`, `plan`, `qa`, `comms`, `review`, `code-review`, `release` |
 
 Only reqs, task and track absorb the retired lean PRD, vertical slicing and triage entry points.
 Other skills remain distinct: align composes align-loop and domain-modeling; arch designs seams;

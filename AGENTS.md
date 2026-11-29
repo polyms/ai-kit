@@ -91,6 +91,11 @@ resolved from approved evidence, ask before implementing the affected work. Expl
 `/reqs`, `/design`, or `/dev` selects the workflow, not additional authority. Specs on issue tracker;
 glossary in `CONTEXT.md`.
 
+For targeted visual refinement of an existing UI, select `polish` by intent (or explicit invocation)
+without requiring a new spec or feature pipeline. Preserve the adopted design system and behavior;
+use `design` for new specifications or a general UI audit, and `dev` for functional fixes. Read-only
+polish requests remain read-only. An explicitly selected workflow wins.
+
 For authorized implementation or review-and-fix requests with an applicable source review gate,
 follow [Review-Fix Protocol](docs/agents/review-fix-protocol.md). The host repeats review, fixes
 and verification within the authorized scope until ready or a bounded stop condition is reached.

@@ -1,10 +1,12 @@
 ---
 name: polish
 description: >-
-  Refine existing UI directly, preserving product behavior and identity.
-  Invoke with /polish, visual polish, unslop, fix AI-looking UI, tinh chỉnh giao diện,
-  chỉnh UI cho đẹp hơn, bớt giống AI, or làm đẹp màn hình đang chạy.
-disable-model-invocation: true
+  Improve the visual quality of an existing UI without changing functionality or brand.
+  Use for polish, unslop, AI-looking or generic UI, visual hierarchy, spacing, density,
+  layout or typography refinement, làm đẹp giao diện, chỉnh UI, bớt giống AI, giao diện
+  nhìn chưa đẹp, chinh giao dien, lam dep UI. Select for relevant natural-language intent
+  or explicit /polish. Do not use for new screen specifications, feature implementation,
+  functional bugs, or a general design score without a refinement goal.
 ---
 
 # Polish
@@ -13,8 +15,14 @@ A focused daily workflow for existing interfaces: inspect, choose the smallest j
 apply if authorized, compare, and stop. A good screen can be a successful no-op. Do not require a
 new PRD, design spec, brand strategy or pipeline for targeted visual debt.
 
-**All hosts:** Apply [portable skill standard](../../docs/agents/portable-skills.md) and the target
-execution profile. Codex/Copilot: apply [client compatibility](../../docs/agents/client-compatibility.md).
+**Routing:** Enter this workflow for targeted visual improvement of an existing screen. Do not
+route through a new spec or the full feature pipeline. An explicit user-selected workflow wins.
+Audit-only requests stay read-only. Selection alone never authorizes edits.
+
+**Native:** resolve the installed SKILL.md to its real checkout path before resolving relative kit
+references. **All hosts:** apply [portable skill standard](../../docs/agents/portable-skills.md) and
+the target execution profile. Codex/Copilot: apply
+[client compatibility](../../docs/agents/client-compatibility.md).
 The host owns execution. Preserve the existing design system; product-specific implementation
 guidance is optional and comes from the adopted library/project, never a mandatory dependency.
 
@@ -86,8 +94,14 @@ Use existing project-specific guides to implement; no forced invocation of anoth
 Compare before/after with matching viewport, theme, content and state whenever possible.
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Use the project's existing tests/browser tools where authorized. Review the diff
-for scope and unintended changes. For authorized source changes, use the project's applicable
-review-fix policy; do not invent a separate runtime or force an unrelated workflow.
+for scope and unintended changes. For authorized source changes with a required or requested
+review gate, read and follow the
+[Review-Fix Protocol](../../docs/agents/review-fix-protocol.md). MCP: request that exact path from
+this pack. Native: resolve it from the real skill directory. Use `code-review` for the review axes
+and `dev` for bounded fixes only when needed; keep the approved polish scope and return to the
+parent loop after each fix batch. Do not stop after findings while authorized fixes remain feasible.
+Without a required or requested review gate, verify the scoped changes and stop. Do not invent a
+separate runtime or force an unrelated workflow.
 
 Report the target, depth, direction, resolved/remaining findings, actual changes, before/after
 evidence, functional regression checks and limitations. Distinguish visual observations from

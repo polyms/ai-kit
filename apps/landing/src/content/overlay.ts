@@ -317,7 +317,7 @@ export const skillOverlays: SkillOverlay[] = [
     invoke: '/polish',
     slug: 'polish',
     domain: 'design',
-    invocation: 'user',
+    invocation: 'model',
     githubPath: 'skills/polish/',
     description: {
       en: 'Refine existing UI without changing product behavior or requiring a new design spec.',

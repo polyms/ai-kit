@@ -8,6 +8,7 @@ import {
   readFileSync,
   readdirSync,
   readlinkSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -66,6 +67,31 @@ test('Codex target installs every skill and role, honors CODEX_HOME, and is idem
   assert.equal(result.status, 0, result.stderr)
   assert.equal(result.stdout.includes('Backup:'), false)
   assert.equal(result.stdout.includes('Installed:'), false)
+})
+
+test('installed polish permits implicit selection and resolves shared references outside the target project', t => {
+  const { home, run } = fixture(t)
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  const entry = join(home, '.agents/skills/polish/SKILL.md')
+  const realEntry = realpathSync(entry)
+  assert.equal(realEntry, realpathSync(join(repo, 'skills/polish/SKILL.md')))
+  const body = readFileSync(entry, 'utf8')
+  const header = parse(body.match(/^---\n([\s\S]*?)\n---/)[1])
+  assert.notEqual(header['disable-model-invocation'], true)
+  assert.equal(
+    parse(readFileSync(join(dirname(realEntry), 'agents/openai.yaml'), 'utf8')).policy.allow_implicit_invocation,
+    true
+  )
+  for (const path of ['portable-skills.md', 'client-compatibility.md', 'review-fix-protocol.md']) {
+    const relative = '../../docs/agents/' + path
+    assert.ok(body.includes(relative), path)
+    assert.ok(readFileSync(resolve(dirname(realEntry), relative), 'utf8').length > 0, path)
+  }
+  assert.match(body, /Audit-only requests stay read-only/)
+  assert.match(body, /Do not stop after findings/)
+  assert.match(readFileSync(join(repo, 'skills/dev/SKILL.md'), 'utf8'), /visual-only refinement.*\x60polish\x60/)
+  assert.match(readFileSync(join(repo, 'agents/designer.md'), 'utf8'), /belongs to \x60polish\x60/)
 })
 
 test('installation preserves existing skill folders, role files, broken links, and previous backups', t => {

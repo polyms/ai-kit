@@ -109,6 +109,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
     useWhen: [
       'Refine an existing UI directly, fix AI-looking visual debt, polish without a new feature spec',
       'Chỉnh giao diện hiện có cho đẹp hơn, bớt AI, tinh chỉnh UI, unslop',
+      'Giao diện nhìn chưa đẹp, chỉnh spacing/layout/hierarchy, lam dep UI, chinh giao dien',
     ],
     avoidWhen: 'Use design for new screen specs, formal redesign specs or a general UI score; dev for functional bugs; review for non-UI artifacts.',
     relatedSkills: ['design', 'dev', 'code-review', 'qa'],

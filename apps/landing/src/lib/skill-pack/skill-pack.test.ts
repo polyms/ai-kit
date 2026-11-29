@@ -466,7 +466,7 @@ describe('consolidated engineering packs', () => {
 describe('portable engineering packs', () => {
   it('separates native invocation from conversational selection for every canonical pack', async () => {
     const manualEngineering = ['setup', 'craft', 'build-feature-map', 'align', 'arch-refactor', 'e2e']
-    const nativeManual = [...manualEngineering, 'reqs', 'design', 'polish', 'docs']
+    const nativeManual = [...manualEngineering, 'reqs', 'design', 'docs']
     for (const pack of listSkillPacks()) {
       const source = readFileSync(join(repoRoot, 'skills', pack.name, 'SKILL.md'), 'utf8')
       const frontmatter = source.split('---')[1] ?? ''
@@ -478,17 +478,18 @@ describe('portable engineering packs', () => {
       const result = await executeGetSkillPack(pack.name, vi.fn<typeof fetch>(), [])
       expect(JSON.parse(result.content[0]!.text), pack.name).toMatchObject(skillInvocationPolicy(pack.name))
     }
-    for (const name of ['reqs', 'design', 'polish', 'docs'] as const) {
+    for (const name of ['reqs', 'design', 'docs'] as const) {
       expect(skillInvocationPolicy(name)).toEqual({ nativeInvocation: 'explicit', mcpSelection: 'intent' })
     }
+    expect(skillInvocationPolicy('polish')).toEqual({ nativeInvocation: 'model', mcpSelection: 'intent' })
     const alias = await executeGetSkillPack('to-prd', vi.fn<typeof fetch>(), [])
     expect(JSON.parse(alias.content[0]!.text)).toMatchObject({ name: 'reqs', nativeInvocation: 'explicit', mcpSelection: 'intent' })
   })
 
-  it('delivers the shared review-fix protocol on demand from both owning packs', async () => {
+  it('delivers the shared review-fix protocol on demand from applicable packs', async () => {
     const path = 'docs/agents/review-fix-protocol.md'
     const source = readFileSync(join(repoRoot, path), 'utf8')
-    for (const name of ['dev', 'code-review'] as const) {
+    for (const name of ['dev', 'code-review', 'polish'] as const) {
       expect(getSkillPack(name)?.files.map(file => file.path)).toContain(path)
       expect(starterPaths(name)).not.toContain(path)
       const fetchFile = vi.fn<typeof fetch>(async () => new Response(source))
