@@ -8,6 +8,12 @@ skill, functional QA, E2E, or release gates.
 
 ## Activation and authority
 
+For native delivery, resolve kit references against the real installed skill/source path. For MCP,
+load the protocol through the selected owning pack. The consumer project's `AGENTS.md` need not
+contain AI Kit's internal repository instructions for a selected review-and-fix workflow to run.
+
+- For an explicit review-and-fix request, select the loop before reviewing; even an initially
+  clean review needs matching required verification before readiness.
 - Enter once authorized source changes are reviewable and pre-merge review is required by the
   project or requested by the user, or when the user requests code review AND fixes.
 - Review-only, draft-only and diagnosis-only requests retain their original mode. Review-only

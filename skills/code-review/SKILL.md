@@ -1,20 +1,36 @@
 ---
 name: code-review
 description: Review code changes since a pinned git fixed point — Standards, Spec, and
-  Simplify axes. Use when user mentions review code, review PR, review diff, rà soát code,
-  xem diff, over-engineered, simplify review, or cắt bớt. Unaccented Vietnamese examples include ra soat code, xem diff.
+  Simplify axes. Use for review code, review PR, review diff, review fix loop, review and fix
+  until ready, rà soát code, review rồi sửa đến khi ready, xem diff, over-engineered or cắt bớt.
+  Unaccented Vietnamese examples include ra soat code, review roi sua, xem diff.
 ---
 
 # Code Review
 
 Review source changes only. For product requirements, proposals, delivery plans or other non-code artifacts use `review`. Do not invoke both unless the user requests both distinct reviews.
 
-**Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references. Codex / GitHub Copilot: apply [client compatibility](../../docs/agents/client-compatibility.md).
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md). Resolve target
 project context and execution routes from `docs/agents/execution-profile.md` when available. CLI
 commands are operation examples, not mandatory tools. Retain evidence and approval gates; use a
 bounded draft or blocked handoff for unavailable actions.
+
+## Select execution mode before review
+
+- Review-only: inspect and return findings; do not fix, commit, comment or approve.
+- Review and fix / review-fix until ready: the parent host loads the
+  [Review-Fix Protocol](../../docs/agents/review-fix-protocol.md) **before step 1**, then coordinates
+  the bounded loop in the same run. The requested fixes are scoped to the authorized target;
+  actual write and execution permissions still apply. This does not authorize merge or deploy.
+- Delegated reviewer inside a loop: return findings only to the coordinator. Do not start a loop.
+
+For native clients use the installed skill source directory for the protocol link. For MCP,
+request its exact path from the code-review pack. If required methodology is inaccessible,
+report the missing reference and incomplete gate; never substitute a one-pass review for the
+requested loop and mark it ready. No extra skill or project setup is needed to enter this mode.
 
 Three-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
@@ -51,10 +67,9 @@ diff is non-empty. A bad ref or empty diff fails here — not inside parallel su
 loop, an empty diff is a no-change outcome to reconcile against the original ask, not a clean review.
 
 Check the size of the actual reviewed snapshot (sum of `+N/-M`, including authorized new files).
-Under 10 changed lines → skip sub-agent spawn; read the diff yourself and apply all three checklists
-(Standards/Spec/Simplify) inline in one pass, then go straight to **5. Aggregate** and
-**6. Handoff** using the same headings and severity tags as a spawned run. 10 lines or
-more → continue to steps 3–4 as normal.
+Under 10 changed lines: use inline review. Otherwise prefer independent reviewers when available.
+Both branches continue to steps 2–3 to identify the spec and standards sources before review.
+A small diff does not bypass acceptance criteria, baseline checklists or verification.
 
 **Completion criterion:** Valid ref, non-empty comparison against the merge base, exact snapshot
 and commit list captured; diff-size branch decided (inline vs spawn).
@@ -95,14 +110,13 @@ sub-agent prompt; the sub-agent has no other access to it.
 **Completion criterion:** Standards-source file list assembled; smell baseline ready to
 paste.
 
-### 4. Spawn three sub-agents in parallel
+### 4. Review the three axes
 
-Skip this step when step 1 decided **inline** (diff under 10 changed lines) — go straight
-to **5. Aggregate** and **6. Handoff** with your own inline findings instead.
-
-Use available delegation for independent parallel briefs. If delegation or slots are unavailable,
-perform separate inline passes or queue within available slots. Supply actual retrieved diff/spec
-content or accessible references to each reviewer; a local command alone is insufficient remotely.
+When step 1 selected inline review, apply the same briefs and baseline references below in
+separate passes after steps 2–3. Otherwise use available delegation for independent parallel
+briefs. If delegation or slots are unavailable, perform separate inline passes or queue within
+available slots. Supply actual retrieved diff/spec content or accessible references to each
+reviewer; a local command alone is insufficient remotely.
 
 Always include Standards and Simplify. Include Spec when a spec source exists.
 
@@ -184,8 +198,8 @@ severity and worst issue stated in prose. Step 6 has run.
 
 Severity cues are when/why (not a pasteable menu). Review-only does not authorize fixes, PR
 comments, approvals or merge. A clean review is a finding, not a merge instruction; if the user
-requests fixes, preserve the verified diff/ref and run the
-[Review-Fix Protocol](../../docs/agents/review-fix-protocol.md) with `dev`. Return findings to an
+requests fixes, preserve the verified diff/ref and continue the Review-Fix Protocol selected
+before step 1 with `dev`, including verification even if the first review is clean. Return findings to an
 existing parent loop instead of starting a nested loop. Intermediate handoffs are internal;
 do not return control to the user between authorized iterations. The final report ends with
 `## Next Step` (CONTEXT.md **Handoff**) — prefer **exactly one** `→ /skill`. A summary

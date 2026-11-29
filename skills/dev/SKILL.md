@@ -9,6 +9,9 @@ description: Fullstack implementation with TDD and disciplined debugging. Use wh
 
 # Dev — Fullstack Implementation
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md) and the target execution profile. Use actual authorized tools and verified target revision. If a gate cannot be performed, report it as blocked; do not invent execution, approval or delegation.
 
 Default to `collab` for a new feature without a spec packet; explicit implementation follows the
