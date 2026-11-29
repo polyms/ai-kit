@@ -52,6 +52,47 @@ in terms of actual regions, palette, hierarchy and density. A brief sketch or re
 can communicate the difference; use available preview tools when feasible. Do not generate
 an unrelated prototype or insist on a presentation artifact for a coding request.
 
+## Recompose by primary task
+
+For systemic debt, set aside the current region arrangement as a constraint. Start from what the
+user needs to see or do first. Arrange the existing content and controls into primary, supporting
+and peripheral regions, then choose the proportions, surface treatment and type hierarchy for
+each. Compare this concept with a second materially different composition before implementation.
+Keep the app's approved shell and visual language; a task-specific layout is not a new brand.
+The following archetypes are design reasoning aids, not mandated templates.
+
+| Surface | Visual target | Redesign levers |
+| --- | --- | --- |
+| Article / documentation | Reading content dominates; navigation and section outline support reading | Establish readable article measure and editorial rhythm; simplify nested navigation presentation; make the outline subordinate without reducing accessibility |
+| Catalog / search | Discovery and results lead | Bring query and filters into a coherent working area; balance result density and metadata; avoid oversized navigation chrome |
+| Dashboard / operations | Most important state, decision or action leads | Allocate space by importance; group related metrics or controls; avoid equal-weight panels with no clear purpose |
+| Form / settings | The current task and relevant fields lead | Group by meaning, emphasize progress or primary action where applicable, reduce peripheral chrome |
+| Marketing / landing | Product value or proof leads | Create a coherent narrative and focal beat; give meaningful visuals room without inventing proof |
+
+A hybrid surface may need distinct compositions for existing states. For a knowledge explorer,
+the unselected/search state can prioritize discovery; the selected-article state can prioritize
+reading. Preserve navigation and direct access to every existing destination. Do not remove links,
+change information meaning or invent new interactions just to reduce visual noise.
+
+**Worked example: reading surface.** A three-region article view may have a dominant, dense
+catalog rail with expanded child links, an article column with an isolated checklist panel, and
+a persistent numbered outline. Reducing mobile overflow, changing selected color and shrinking
+gaps can improve usability while leaving the reading hierarchy unresolved. Instead, compare
+(a) a reading-centered composition with a compact catalog rail and quiet aligned outline,
+and (b) a workbench composition with a wider browsing rail and a more concentrated reading area
+using existing navigation affordances. Choose by the current task and approved app conventions.
+For a reading-first state, consider reducing catalog prominence, using the existing article
+type scale with clear section rhythm, aligning metadata and title, and visually subordinating
+the outline. Keep links accessible, semantic text contrast, focus states and existing behavior.
+If content already appears in two places, verify whether both serve distinct functions before
+altering presentation. Do not delete content or controls based on appearance alone.
+
+At review, compare the entire rendered article with the baseline at the same viewport, theme,
+language, data and state. Does the article now lead, do its headings and content read naturally,
+and do the catalog and outline support rather than compete? If not, return to composition,
+rather than repeating small spacing or metadata fixes. A visibly different layout is not itself
+proof of quality; the result must serve the task and fit the repo design language.
+
 ## Composition: organize the whole canvas
 
 - Identify the anchor of each major view and supporting regions. Trace the reading path from

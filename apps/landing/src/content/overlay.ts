@@ -320,8 +320,8 @@ export const skillOverlays: SkillOverlay[] = [
     invocation: 'model',
     githubPath: 'skills/polish/',
     description: {
-      en: 'Refine existing UI without changing product behavior or requiring a new design spec.',
-      vi: 'Tinh chỉnh giao diện hiện có, giữ nguyên hành vi sản phẩm và không cần đặc tả mới.',
+      en: 'Refine or visually redesign existing UI without changing product behavior or requiring a new design spec.',
+      vi: 'Tinh chỉnh hoặc thiết kế lại phần thị giác của giao diện hiện có, giữ nguyên hành vi và không cần đặc tả mới.',
     },
     summary: {
       en: 'Assess the requested visual scope, propose a concrete design direction, refine, and compare the result.',
@@ -338,7 +338,7 @@ export const skillOverlays: SkillOverlay[] = [
     prerequisites: [{ en: 'An existing UI or screenshot and requested scope.', vi: 'Giao diện hoặc ảnh hiện có và phạm vi yêu cầu.' }],
     howTo: [
       { en: 'Inspect the screen, repo design guidance and comparable pages; assess composition, color, type and other applicable dimensions.', vi: 'Quan sát màn hình, hướng dẫn thiết kế repo và trang tương đồng; đánh giá bố cục, màu sắc, chữ và các chiều liên quan.' },
-      { en: 'Rank findings, select a direction and propose specific layout, color-role and component changes while preserving identity and behavior.', vi: 'Xếp hạng vấn đề, chọn hướng thiết kế và đề xuất thay đổi cụ thể về bố cục, vai trò màu, component; giữ bản sắc và hành vi.' },
+      { en: 'Choose a task-first direction; recompose weak pages when needed, preserving the shared design language and behavior.', vi: 'Chọn hướng theo tác vụ chính; thiết kế lại bố cục trang yếu khi cần, giữ ngôn ngữ thiết kế chung và hành vi.' },
       { en: 'Implement the requested refinement when authorized; audit only when requested or edits are blocked. Compare visual and functional results.', vi: 'Thực hiện tinh chỉnh trong phạm vi được phép; chỉ audit khi được yêu cầu hoặc không thể sửa. Đối chiếu kết quả thị giác và chức năng.' },
     ],
     doneWhen: {

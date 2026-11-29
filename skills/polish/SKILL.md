@@ -17,7 +17,8 @@ product-specific direction, choose a concrete solution, implement within authori
 Minimize unnecessary changes, not design ambition. A good screen can be a successful no-op after
 adequate assessment. Do not require a new PRD, design spec or feature pipeline for visual debt.
 
-**Routing:** Enter this workflow for targeted visual improvement of an existing screen. Do not
+**Routing:** Enter this workflow for visual improvement of an existing screen, from local craft
+fixes to page-level visual redesign. Do not
 route through a new spec or the full feature pipeline. An explicit user-selected workflow wins.
 Audit-only requests stay read-only. Selection alone never authorizes edits.
 
@@ -104,17 +105,21 @@ visual evidence is adequate, an audit may conclude no change is needed within th
 
 - **Sound:** no justified changes; report why and stop.
 - **Localized drift:** correct affected elements once the broader context supports this diagnosis.
-- **Systemic visual debt:** improve the composition, palette roles, type hierarchy and surfaces as a
-  coherent whole where supported by findings. A whole-page visual refresh can substantially change
-  visual arrangement without changing brand, business behavior or navigation meaning. Escalate
-  new brand, IA, feature or library decisions; do not assume approval.
+- **Systemic visual debt: page-level visual redesign.** When the composition fails the primary
+  task, several regions compete for attention, or visual hierarchy remains poor after local fixes,
+  recompose the page as a whole. Preserving the design system does not mean preserving the
+  existing page composition. Change relative column widths, visual grouping, alignment, surface
+  strategy, hierarchy and density as needed within the requested page. Preserve behavior,
+  information meaning, access to controls and the repo design language. Reuse approved primitives;
+  a new brand, navigation semantics, feature or library decision still needs authority.
 
 **Done when:** all applicable dimensions are assessed or explicitly unverified, the depth is justified
 by evidence, and no-op or localized drift is not inferred from a superficial/mobile-only scan.
 If material dimensions are unverified, keep the depth provisional and report incomplete assessment.
-When the user reports a previous polish was visually insufficient, revisit the entire requested
-surface against the craft guide; do not simply repeat the last fix category. Preserve existing
-work that succeeds. A usability fix alone is not evidence of improved visual craft.
+When the user reports a previous polish was visually insufficient, reopen the visual target and
+reassess the entire requested surface. Treat page-level redesign as the working hypothesis until
+visual evidence supports a narrower fix. Do not simply repeat the last fix category. Preserve
+existing work that succeeds. A usability fix alone is not evidence of improved visual craft.
 
 ## 3. Make the visual intent concrete
 
@@ -157,13 +162,14 @@ use quiet surfaces with semantic selection/status colors, and establish a clear 
 hierarchy. On mobile, reflow filters without sacrificing search or result access. This is an
 illustration of the reasoning, not a default layout or an observation about a real project.
 
-For systemic debt, develop at least two materially different visual treatments of the same
-content and select one by visual reasoning, not implementation convenience. Use a rough sketch,
-actual layout/color values or a rendered candidate as available; no mandatory separate artifact.
-Establish the intended visual difference before editing. A small fix needs only a concise
-solution, not a written spec or approval ceremony. For systemic
-work, use the inferred direction and proceed when the user already authorized refinement within
-scope; ask only about a material unresolved fork. Read-only requests still return the solution.
+For systemic debt, develop at least two materially different page compositions of the same content
+using the task-specific guidance in the craft guide. A color swap or spacing tweak is not a
+different composition. Compare region roles and visual weights; choose by the primary task and
+repo design baseline, not implementation convenience. Establish a visual target (a rough sketch,
+actual layout/color values or rendered candidate) before editing. No separate deliverable required.
+A small fix needs only a concise solution. In authorized implementation mode, proceed with the
+chosen page-level redesign without asking for approval of layout choices already in scope. Ask
+only about a material unresolved fork. Read-only requests still return the solution.
 
 **Done when:** the selected direction and actionable changes address the prioritized findings, including
 color and composition for broad requests. Vague recommendations or a mobile tweak alone do not
@@ -177,7 +183,8 @@ in coherent passes across affected elements; skip edits to sound dimensions, not
 - Correct component/token drift, alignment, grouping and density.
 - Clarify visual priority through type, semantic color, surfaces and contrast; verify role mappings.
 - Remove nonfunctional ornament or redundant wrappers; keep meaningful icons, copy and states.
-- Adjust composition and responsive behavior only within the approved visual scope.
+- For systemic debt, implement the chosen page composition across affected regions, not just
+  isolated class changes. Preserve access to existing information, controls and interactions.
 - Refine imagery and motion only when useful; preserve reduced-motion, focus and keyboard behavior.
 
 No arbitrary universal font, radius, color or layout rules. Do not rewrite a working app for taste.
@@ -202,8 +209,10 @@ A successful mobile fix does not close remaining desktop or palette findings. Fu
 metadata additions and responsive metrics do not establish an improvement in visual craft. Reassess the
 rendered result against the selected direction and findings, including the visual target and
 criteria in the craft guide. Examine the whole page at normal scale, not just cropped defects.
-When a material mismatch remains,
-fix it within scope and compare again. Use a fresh visual check rather than source-only approval.
+For systemic debt, explicitly verify that the primary task has gained visual priority and that
+competing regions no longer overwhelm it. If the original composition still fails the task,
+revise the page composition within the loop budget; do not close it with isolated improvements.
+Use a fresh visual check rather than source-only approval.
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Compare the refined target against the repo design baseline, including comparable
 screens and shared component states where applicable. Check unintended shared-style impact;
@@ -230,8 +239,8 @@ composition, palette and type hierarchy, or why each did not need change. When c
 provide accessible before/after references and identify residual visual debt. Name the repo design
 references used and the consistency check result, including any unresolved mismatch.
 Distinguish visual observations from source-only inference. Missing capture or tests means the
-affected acceptance is unverified;
-never claim rendered success or a test pass without evidence. Stop when scoped acceptance is
+affected acceptance is unverified; never claim rendered success or a test pass without evidence.
+Stop when scoped acceptance is
 met; do not continue restyling good UI.
 
 **Done when:** requested audit/proposal is delivered, or authorized changes and evidence are

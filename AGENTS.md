@@ -94,7 +94,8 @@ glossary in `CONTEXT.md`.
 For targeted visual refinement of an existing UI, select `polish` by intent (or explicit invocation)
 without requiring a new spec or feature pipeline. Establish the owning app's design baseline from
 approved guidance, shared tokens/components and relevant sibling screens. Preserve the adopted
-design system, common visual language and behavior;
+design system, common visual language and behavior; for systemic visual debt, recompose the
+requested page around its primary task instead of preserving a weak existing layout;
 use `design` for new specifications or a general UI audit, and `dev` for functional fixes. Read-only
 polish requests remain read-only. An imperative request to polish a named existing screen is an
 implementation request within its visual scope, subject to write permission and project policy;
