@@ -46,31 +46,30 @@ rendered acceptance or silently switch to audit-only. Missing source or authorit
 
 ## 2. Design: explore, critique, select
 
-For systemic debt, create two materially different **visual candidates** for the same task,
-content and brand before editing the target implementation. Prefer real visual artifacts:
-rendered scratch prototypes using the app's primitives, editable mockups, or generated concepts
-if permitted. Use existing preview tools and a disposable isolated surface when available.
-A diagram or source-supported sketch is a fallback when visual tooling is unavailable; label
-candidate comparison unverified. Text-only alternatives are not rendered candidates.
+For systemic debt, explore two materially different visual directions for the same task and
+repo design language. Use actual visual candidates when feasible: rendered scratch prototypes
+with existing primitives, editable mockups or permitted generated concepts. If the host cannot
+create separate previews, sketch concrete region proportions, token roles and type hierarchy,
+then use the first authorized implementation as the visual candidate. Do not install a new
+runtime or wait for unavailable tools. Text-only alternatives are not rendered candidates.
 
-Give each designer the same baseline, repo references and constraints. If authorized host
-subagents are available, delegate independent candidate creation in isolated contexts; otherwise
-create candidates sequentially and disclose the lack of independence. Do not have agents edit
-the same files concurrently. Neither candidate is constrained to the current column arrangement.
-Use the craft guide to design the entire composition: task priority, region proportions, actual
-palette roles, type hierarchy, surfaces, rhythm, component treatment and responsive adaptation.
+Use independent designers and a fresh design director when authorized and available; otherwise
+work inline, in sequence, and disclose the lack of independence. Compare candidates against the
+baseline and approved repo references for task priority, composition, palette, type and character.
+Reject weak directions and pivot rather than faithfully implementing a known bad concept.
+Use the craft guide; neither direction is constrained to the current layout.
 
-**Design director gate:** Compare the actual candidates against the original and comparable repo
-screens, ideally in a fresh reviewer context. Judge visible hierarchy, composition, color harmony,
-type/readability, purposeful character and consistency. Identify specific regions and choices
-that work or fail. Choose a candidate only if it offers a convincing task-appropriate improvement.
-Reject both if neither is strong enough; pivot the concept rather than selecting the least bad.
-Count redesign iterations against the same finite loop budget. If no adequate candidate is
-available, report incomplete rather than ship a weak design as polished.
+**Execution rule:** Design critique is not a permission gate. If source and write authority
+exist, select a grounded provisional direction and implement an in-scope, reversible improvement
+in the current run. Missing mockups, unavailable reviewers or incomplete candidate comparison
+block visual acceptance, not execution. If both concepts fail, pivot to a better grounded
+direction and build it provisionally; do not knowingly apply the rejected choices. If only
+some changes are supported, implement those and report the rest as blocked. Only stop without
+edits for a justified no-op, explicit read-only mode, a real authority/safety/evidence blocker
+to all changes, or exhausted execution resources. Do not stop at a design report or handoff.
 
-Keep the chosen visual target and its concrete decisions (region roles, proportions, token
-mappings, type and component choices) as session-local handoff evidence. No formal spec required.
-For a localized fix, use one concrete target; do not manufacture alternative concepts.
+Keep the chosen target and concrete layout, token and component decisions in session context.
+A local fix needs one target, not alternative concepts. Audit-only stays read-only.
 
 ## 3. Build against the visual target
 
@@ -107,7 +106,9 @@ itself fails, return to Design, not another micro-fix. If implementation diverge
 For systemic work, inspect the full page, not cropped defects alone. A mobile tweak cannot
 close desktop hierarchy or palette findings.
 
-Use one bounded parent loop. When source review is required/requested, follow the
+Use one bounded parent loop. Reserve capacity for an initial implementation and final check;
+do not spend the entire budget on planning or concept critique. Count subsequent revisions
+against the owning budget. When source review is required/requested, follow the
 [Review-Fix Protocol](../../docs/agents/review-fix-protocol.md) (MCP: request that exact path).
 Share its budget and use code-review/dev only as needed; do not start nested loops. Otherwise,
 allow at most three fix batches with a final review, unless the user/project specifies another
@@ -116,12 +117,13 @@ decision. Missing evidence blocks affected readiness, not independent safe work.
 
 ## 5. Deliver
 
-Report the mode, depth, chosen visual target and why it won; link available candidates and matched
+Report the mode, depth, chosen visual target and whether provisional; link available candidates and matched
 renders; list actual changes, repo references, reviewer mode, visual verdict, functional checks
 and unresolved issues. Keep the report concise. A no-op requires adequate evidence. A broad
 implementation cannot be ready without the required visual comparison and quality verdict,
 repo consistency and functional gates. If only a sketch or source evidence was possible, report
-the affected visual gates unverified. Never fabricate artifacts, screenshots, delegation,
+the affected visual gates unverified. In implementation mode report actual edited files or the
+specific blocker to all edits, not merely a plan. Never fabricate artifacts, screenshots, delegation,
 tests or acceptance. No arbitrary quality scores.
 
 ## Provenance
