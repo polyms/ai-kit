@@ -68,6 +68,11 @@ switching to audit-only.
 
 ## 2. Diagnose and choose depth
 
+For a whole-page request or repeated feedback that the existing UI still looks poor, read
+[visual craft guide](visual-craft.md) before choosing depth. Use it to produce a visual target,
+not merely a list of defects. Native: read the adjacent file; MCP: use the starter or request
+`skills/polish/visual-craft.md`. For a genuinely local fix, read only relevant guidance.
+
 Assess the whole requested surface before choosing the fix depth. For each applicable dimension
 below, record the actual issue or what is working, using screen/source evidence. Mark unavailable
 evidence as unverified and genuinely irrelevant dimensions as not applicable. A scoped single-issue
@@ -100,6 +105,9 @@ visual evidence is adequate, an audit may conclude no change is needed within th
 **Done when:** all applicable dimensions are assessed or explicitly unverified, the depth is justified
 by evidence, and no-op or localized drift is not inferred from a superficial/mobile-only scan.
 If material dimensions are unverified, keep the depth provisional and report incomplete assessment.
+When the user reports a previous polish was visually insufficient, revisit the entire requested
+surface against the craft guide; do not simply repeat the last fix category. Preserve existing
+work that succeeds. A usability fix alone is not evidence of improved visual craft.
 
 ## 3. Make the visual intent concrete
 
@@ -140,7 +148,11 @@ use quiet surfaces with semantic selection/status colors, and establish a clear 
 hierarchy. On mobile, reflow filters without sacrificing search or result access. This is an
 illustration of the reasoning, not a default layout or an observation about a real project.
 
-A small fix needs only a concise solution, not a written spec or approval ceremony. For systemic
+For systemic debt, develop at least two materially different visual treatments of the same
+content and select one by visual reasoning, not implementation convenience. Use a rough sketch,
+actual layout/color values or a rendered candidate as available; no mandatory separate artifact.
+Establish the intended visual difference before editing. A small fix needs only a concise
+solution, not a written spec or approval ceremony. For systemic
 work, use the inferred direction and proceed when the user already authorized refinement within
 scope; ask only about a material unresolved fork. Read-only requests still return the solution.
 
@@ -173,8 +185,11 @@ assessment and must distinguish existing satisfactory work from changes made in 
 
 Compare before/after with matching viewport, theme, content and state whenever possible. Reassess
 all applicable original findings and the resulting color, composition and typography as a whole.
-A successful mobile fix does not close remaining desktop or palette findings. Reassess the
-rendered result against the selected direction and findings. When a material mismatch remains,
+A successful mobile fix does not close remaining desktop or palette findings. Functional checks,
+metadata additions and responsive metrics do not establish an improvement in visual craft. Reassess the
+rendered result against the selected direction and findings, including the visual target and
+criteria in the craft guide. Examine the whole page at normal scale, not just cropped defects.
+When a material mismatch remains,
 fix it within scope and compare again. Use a fresh visual check rather than source-only approval.
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Use the project's existing tests/browser tools where authorized. Review the diff
@@ -193,7 +208,9 @@ incomplete, not ready. Do not invent a runtime or force an unrelated workflow.
 
 Report the target, execution mode, depth, direction, concrete solution, resolved/remaining
 findings, files actually changed in this run (or explicit no edits), before/after evidence,
-functional regression checks and limitations. Distinguish visual observations
+functional regression checks and limitations. For broad work, state what visibly improved in
+composition, palette and type hierarchy, or why each did not need change. When captures exist,
+provide accessible before/after references and identify residual visual debt. Distinguish visual observations
 from source-only inference. Missing capture or tests means the affected acceptance is unverified;
 never claim rendered success or a test pass without evidence. Stop when scoped acceptance is
 met; do not continue restyling good UI.

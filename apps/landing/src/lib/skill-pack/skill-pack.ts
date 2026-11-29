@@ -65,7 +65,7 @@ export const REQS_REFERENCE_PATHS = [
 export const WORK_ARTIFACT_STANDARD = 'docs/agents/work-artifact-standard.md'
 
 export const WORK_SKILL_PATHS = {
-  polish: ['skills/polish/SKILL.md'],
+  polish: ['skills/polish/SKILL.md', 'skills/polish/visual-craft.md'],
   research: [
     'skills/research/SKILL.md',
     'skills/research/research-template.md',

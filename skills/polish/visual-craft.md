@@ -1,0 +1,94 @@
+# Visual craft: existing interfaces
+
+Use this reference for broad polish, systemic visual debt or feedback that a previous refinement
+still looks poor. Its purpose is a perceptible, coherent visual improvement, not a bigger diff
+or a longer audit. Do not require a new product brief, library, branding exercise or approval for
+ordinary in-scope design choices. Preserve intentional brand, semantics, data and behavior.
+
+## Establish a visual target
+
+Look at the actual full page at normal scale before zooming into defects. Identify what the eye
+notices first, what it should notice first, where reading or action should continue, and what
+visual language fits the task. Distinguish navigational chrome, working content and focal
+content. Inspect existing tokens, type roles, component states and adjacent approved brand
+surfaces. If a suitable existing reference is available, borrow its visual principles, not its
+brand or content. External references are optional; do not block on research or copy a template.
+
+For systemic debt, consider two materially different treatments of the same existing content.
+For example, a reading surface can emphasize a continuous editorial column or a structured
+workbench with distinct navigation and reading regions. Compare which makes content legible,
+which makes the primary task apparent, and how each expresses the product. These are alternatives
+to evaluate, not default layouts. Choose a direction and describe its visible consequences
+in terms of actual regions, palette, hierarchy and density. A brief sketch or rendered candidate
+can communicate the difference; use available preview tools when feasible. Do not generate
+an unrelated prototype or insist on a presentation artifact for a coding request.
+
+## Composition: organize the whole canvas
+
+- Identify the anchor of each major view and supporting regions. Trace the reading path from
+  title to action/content. Equal visual weight across unrelated regions weakens the anchor.
+- Inspect region widths, content measure, section alignment and whitespace distribution.
+  Distinguish intentional negative space from empty space caused by competing containers.
+  Establish a common alignment axis; vary width and weight deliberately to communicate function.
+- Group related controls near their content, separate different tasks using spacing before
+  adding borders. Replace redundant panels with an appropriate shared surface when justified.
+  Use a raised surface only when it conveys grouping, layering, selection or interaction.
+- Sketch the proposed region layout with approximate widths and ordering at relevant breakpoints.
+  On narrow screens, decide what reflows, remains visible or moves within existing behavior;
+  do not hide needed functionality. Reuse established layout and component primitives.
+
+## Color: design a palette, not just replace classes
+
+Inspect actual color values or resolved theme roles. Use an existing screenshot to see color
+distribution, not to assert exact CSS values. Build a small current-to-proposed role map:
+canvas, content surface, raised/selected surface, primary/secondary text, muted text, boundary,
+brand accent, interactive states and semantic/data roles as applicable.
+
+- Inspect hue, lightness and saturation/chroma relationships. Identify competing accents,
+  inconsistent neutral undertones, muddy surface steps, overly loud boundaries and weak text.
+  Derive the supporting neutral family and emphasis from existing brand and context. A palette
+  can be warm, cool or neutral without requiring a change to the brand color.
+- Choose where color should concentrate: meaningful actions, selected state or focal content.
+  Keep supporting chrome subordinate without flattening important controls. Do not suppress
+  useful categorical/data colors or intentionally expressive product surfaces.
+- Choose surface separation through the existing tonal steps, boundaries and elevation.
+  Compare foreground/background pairs and check actual contrast against applicable accessibility
+  requirements, including focus, interactive and text states. Contrast compliance is a floor,
+  not proof of harmony.
+- For each affected role name the existing token and proposed token/value where inspectable.
+  If the existing system lacks a necessary role, prefer a supported local variant or a narrowly
+  scoped semantic extension under project policy, not arbitrary per-element colors or global
+  theme churn. Verify affected light/dark roles separately.
+
+## Typography and rhythm: make the hierarchy visible
+
+Inspect actual font roles, size, weight, line-height and measure. Choose the reading hierarchy
+before changing individual sizes: page title, section title, primary content, supporting labels
+and metadata. Distinguish roles by a meaningful combination of size, weight, color and spacing
+rather than bolding everything. Use the existing scale and fonts; keep text readable and avoid
+unnecessary uppercase tracking or decoration. Test real long titles, localized strings and
+representative dense content. Establish predictable within-group and between-group spacing,
+baseline alignment, and control density. Choose a consistent icon treatment and visual weight.
+Remove generic ornament when it competes with the task; keep purposeful details. A distinctive
+product may need richer content or a more expressive focal area, not just quieter chrome.
+
+## Implement and judge the actual design
+
+Translate the chosen direction into coherent changes across the affected regions. Do not stop
+after the easiest spacing or responsive issue if the broader palette, hierarchy or composition
+remains weak. Treat the visual target as acceptance criteria: which region leads, which surface
+and color roles support it, what type relationships are visible and what content reads better.
+
+Compare matched before/after views at normal scale using actual captures where available.
+Evaluate the new composition as a whole, including adjacent unaffected areas. Ask whether the
+visible result realizes the intended hierarchy, palette relationships, rhythm and character.
+A functional improvement or passing test is not a visual craft receipt. If the result is still
+generic, visually crowded or inconsistent with the selected direction, revise within the owning
+polish loop budget rather than adding cosmetic churn. If a fresh reviewer is available, give
+them the actual views and target criteria; otherwise review inline and disclose the limitation.
+Report meaningful visible changes and unresolved visual debt with evidence, not arbitrary scores.
+
+When visual tools are unavailable, provide a source-supported design solution and perform safe
+authorized edits/checks; report the visual result as unverified. For a sound surface or genuinely
+local issue, use only applicable levers and stop when evidence supports the scope. No universal
+palette, font, grid, radius or style prescription applies to every product.

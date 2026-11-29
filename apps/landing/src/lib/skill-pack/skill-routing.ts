@@ -113,7 +113,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
     ],
     avoidWhen: 'Use design for new screen specs, formal redesign specs or a general UI score; dev for functional bugs; review for non-UI artifacts.',
     relatedSkills: ['design', 'dev', 'code-review', 'qa'],
-    starter: 'entry',
+    starter: 'primary',
   },
   research: {
     useWhen: [

@@ -677,6 +677,7 @@ describe('skill intelligence', () => {
     expect('uiKit' in pack).toBe(false)
     expect(starterPaths('polish')).toEqual([
       'skills/polish/SKILL.md', WORK_ARTIFACT_STANDARD, CONTEXT_PROTOCOL, PORTABLE_SKILL_STANDARD,
+      'skills/polish/visual-craft.md',
     ])
     const fetchFile = vi.fn<typeof fetch>(async () => new Response('# Polish'))
     const result = await executeGetSkillPack('polish', fetchFile, starterPaths('polish'))
