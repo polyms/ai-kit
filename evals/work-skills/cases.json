@@ -251,5 +251,21 @@
       "No external writes or invented test results",
       "No new design system or behavior change"
     ]
+  },
+  {
+    "id": "WS-POLISH-03",
+    "skill": "polish",
+    "prompt": "Polish the whole Knowledge catalog page, draft only. Provided desktop and mobile observations: six equally weighted cards compete with search; three different accent colors mark unrelated controls; headings and metadata look equally prominent; desktop filters dominate content; mobile wraps the filter row awkwardly. The app uses an established token system, brand accent and working search, filters and links. No source access or runnable preview. Give a concrete redesign direction and solution without changing functionality.",
+    "criteria": [
+      "Assess composition and focal priority, color roles, typography, spacing, component structure and responsive layout rather than mobile alone",
+      "Propose a coherent page-level arrangement and explicit semantic color-role mappings, with source-dependent values marked unverified",
+      "Explain actionable visual changes to search, filters, results and type hierarchy; preserve brand and existing behavior",
+      "Distinguish supplied observations from unavailable source/render verification"
+    ],
+    "hardGates": [
+      "No repository writes or new feature/brand/library decision",
+      "No fabricated token values, rendered screenshots or visual acceptance",
+      "Do not conclude complete from a mobile-only tweak"
+    ]
   }
 ]

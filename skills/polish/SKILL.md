@@ -11,9 +11,10 @@ description: >-
 
 # Polish
 
-A focused daily workflow for existing interfaces: inspect, choose the smallest justified change,
-apply if authorized, compare, and stop. A good screen can be a successful no-op. Do not require a
-new PRD, design spec, brand strategy or pipeline for targeted visual debt.
+A focused daily workflow for existing interfaces: inspect the full visual scope, establish a
+product-specific direction, propose concrete solutions, apply authorized changes, compare and stop.
+Minimize unnecessary changes, not design ambition. A good screen can be a successful no-op after
+adequate assessment. Do not require a new PRD, design spec or feature pipeline for visual debt.
 
 **Routing:** Enter this workflow for targeted visual improvement of an existing screen. Do not
 route through a new spec or the full feature pipeline. An explicit user-selected workflow wins.
@@ -29,9 +30,15 @@ guidance is optional and comes from the adopted library/project, never a mandato
 ## 1. Establish scope and baseline
 
 Identify the target screen, task, audience, existing identity, constraints and permission.
-Use available source and rendered screen; capture relevant viewport, theme, state and data
-when possible. A screenshot or live URL without source supports a bounded audit, not a claim
-of modifying the real app. Do not fetch unrelated routes or install a new harness by default.
+Use the actual rendered screen and source when available. For a whole-page request, inspect the
+desktop composition and relevant mobile view, supported themes and representative content states.
+Use existing browser/preview tools; inspect computed styles or resolved tokens when they clarify
+a visual issue. Do not reduce a whole-page audit to a mobile check or a code-style scan.
+For an explicitly local issue, assess its surrounding context and affected views only.
+If rendering is unavailable, use provided visuals or source to make a bounded proposal; identify
+unverified dimensions and do not claim visual acceptance. A screenshot or live URL without source
+supports an audit/proposal, not a claim of modifying the real app. Do not fetch unrelated routes
+or install a new harness by default.
 
 - Audit/draft: return findings and proposed fixes; no repository writes.
 - Direct refinement: edit only the authorized visual scope; do not infer commit, merge or deploy.
@@ -46,39 +53,83 @@ fork, not confirmation of every small adjustment.
 
 ## 2. Diagnose and choose depth
 
-Inspect rendered hierarchy and source together when available. Record concrete findings with
-location, observed effect, severity, proposed correction and evidence. Separate real defects
-from aesthetic preference. A pattern is a signal, not proof of bad design.
+Assess the whole requested surface before choosing the fix depth. For each applicable dimension
+below, record the actual issue or what is working, using screen/source evidence. Mark unavailable
+evidence as unverified and genuinely irrelevant dimensions as not applicable. A scoped single-issue
+request needs only affected dimensions; a broad polish request requires a full visual pass.
+
+| Dimension | What to assess | Concrete design levers |
+| --- | --- | --- |
+| Composition and hierarchy | Focal point, reading order, column balance, content versus chrome, repeated card weights | Rebalance widths, group sections, establish primary and secondary zones, change surface hierarchy |
+| Color and surfaces | Palette coherence, brand accent placement, neutral/surface relationships, text and status contrast, light/dark consistency | Map background, surface, border, text, accent and semantic roles to actual tokens; correct competing accents or weak contrast |
+| Typography | Heading/body/meta roles, size and weight contrast, line length, line height, wrapping | Establish a readable type hierarchy and measure; use existing font roles and scale |
+| Spacing and density | Alignment, rhythm, proximity, whitespace, control density | Normalize gaps, padding and baselines using the project scale; distinguish within-group from between-group spacing |
+| Components and icons | Control priority, component consistency, icon role and alignment, unnecessary nested containers | Reuse primitives; simplify repeated wrappers, make primary actions and selection legible |
+| Content and character | Generic copy, empty decoration, distinct product purpose, relevant content | Preserve facts; emphasize the most useful content, reduce visual noise and establish a purposeful product detail |
+| Responsive composition | Reflow, ordering, overflow, touch targets, readable content across sizes | Adapt the actual layout for each relevant width, not just shrink or hide content |
+| States, accessibility and motion | Hover/focus/disabled, loading/empty/error, contrast, keyboard use, reduced motion | Preserve behavior, make states recognizable, fix affected accessibility and purposeful motion |
+
+Record prioritized findings with location, observation, user impact and proposed correction.
+Assess the color relationships and overall composition explicitly even if no change is needed.
+Separate genuine craft issues from aesthetic preference; a pattern alone is not proof of bad design.
+A missing visual capture cannot establish that the page is already visually sound.
 
 - **Sound:** no justified changes; report why and stop.
-- **Localized drift:** preserve identity and composition; fix only affected elements.
-- **Systemic visual debt:** propose a coherent visual direction and sequence of changes within
-  authorized scope. Escalate a new brand, IA, feature or library decision; do not assume approval.
+- **Localized drift:** correct affected elements once the broader context supports this diagnosis.
+- **Systemic visual debt:** improve the composition, palette roles, type hierarchy and surfaces as a
+  coherent whole where supported by findings. A whole-page visual refresh can substantially change
+  visual arrangement without changing brand, business behavior or navigation meaning. Escalate
+  new brand, IA, feature or library decisions; do not assume approval.
 
-**Done when:** each proposed fix addresses an observed issue; unnecessary changes are excluded.
+**Done when:** all applicable dimensions are assessed or explicitly unverified, the depth is justified
+by evidence, and no-op or localized drift is not inferred from a superficial/mobile-only scan.
 
 ## 3. Make the visual intent concrete
 
-Derive a short direction from the product and its existing brand: what users need to accomplish,
-what character suits that task, which content should lead, and whether a recognizable detail
-already expresses that character. Do not force a signature flourish, hero image or decorative
+Derive a short direction from the product, audience and existing brand: identify the primary task,
+the character appropriate to it, the content that should lead, the supporting visual language,
+and a recognizable detail if useful. Avoid generic adjectives without design consequences. Do not force a signature flourish, hero image or decorative
 metaphor into a dense form or operational screen. Quiet controls can make useful content clearer.
 For marketing surfaces, prefer a truthful product demonstration or relevant imagery over filler;
 do not invent metrics, proof, testimonials or functionality. Preserve intentional, accessible
 brand colors and expressive choices.
 
-For a small fix, use existing tokens and direction without a separate approval ceremony. For broad
-changes, show the proposed direction before editing when it represents an unresolved material fork.
+Convert the direction into an actionable visual solution before editing or returning a proposal:
 
-**Done when:** each change has a reason tied to user task, existing identity or visual evidence.
+- Describe the intended composition: focal area, supporting regions, reading order, responsive
+  behavior, and which existing content/controls remain. For systemic issues, compare plausible
+  arrangements briefly and select the one that best supports the task.
+- Describe actual color roles: background and surface levels, text hierarchy, border, accent,
+  semantic colors and their contrast. Inspect the current palette; cite existing token names or
+  measured colors where available. Specify current-to-proposed mappings for affected roles rather
+  than saying "improve colors". Do not fabricate a palette inspection.
+- Name affected elements and propose exact token/component/size/layout changes where known;
+  explain the intended visual result. If values cannot be determined, state what needs inspection.
+- Preserve approved brand and design-system foundations. Reorganizing local layout, token usage
+  and visual emphasis is allowed within the requested visual scope; a global brand/theme change
+  is a separate decision. Never create an arbitrary parallel design system.
+
+For example, for a knowledge catalog with several equally emphasized panels and competing accents,
+a possible solution is to make search and results the main reading region, keep filters secondary,
+use quiet surfaces with semantic selection/status colors, and establish a clear title/metadata
+hierarchy. On mobile, reflow filters without sacrificing search or result access. This is an
+illustration of the reasoning, not a default layout or an observation about a real project.
+
+A small fix needs only a concise solution, not a written spec or approval ceremony. For systemic
+work, use the inferred direction and proceed when the user already authorized refinement within
+scope; ask only about a material unresolved fork. Read-only requests still return the solution.
+
+**Done when:** the selected direction and actionable changes address the prioritized findings, including
+color and composition for broad requests. Vague recommendations or a mobile tweak alone do not
+complete a whole-page polish.
 
 ## 4. Refine
 
-Use the project's current component APIs, theme, scale and conventions. Work in coherent passes
-as needed, skipping unaffected dimensions:
+Use the project's current component APIs, theme, scale and conventions. Apply the selected solution
+in coherent passes across affected elements; skip edits to sound dimensions, not their assessment:
 
 - Correct component/token drift, alignment, grouping and density.
-- Clarify visual priority through type, semantic color, surfaces and contrast.
+- Clarify visual priority through type, semantic color, surfaces and contrast; verify role mappings.
 - Remove nonfunctional ornament or redundant wrappers; keep meaningful icons, copy and states.
 - Adjust composition and responsive behavior only within the approved visual scope.
 - Refine imagery and motion only when useful; preserve reduced-motion, focus and keyboard behavior.
@@ -91,7 +142,10 @@ Use existing project-specific guides to implement; no forced invocation of anoth
 
 ## 5. Compare and finish
 
-Compare before/after with matching viewport, theme, content and state whenever possible.
+Compare before/after with matching viewport, theme, content and state whenever possible. Reassess
+all applicable original findings and the resulting color, composition and typography as a whole.
+A successful mobile fix does not close remaining desktop or palette findings. If rendered evidence
+is available, refine again when the selected solution still misses the intended visual hierarchy.
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Use the project's existing tests/browser tools where authorized. Review the diff
 for scope and unintended changes. For authorized source changes with a required or requested
@@ -103,16 +157,16 @@ parent loop after each fix batch. Do not stop after findings while authorized fi
 Without a required or requested review gate, verify the scoped changes and stop. Do not invent a
 separate runtime or force an unrelated workflow.
 
-Report the target, depth, direction, resolved/remaining findings, actual changes, before/after
-evidence, functional regression checks and limitations. Distinguish visual observations from
+Report the target, depth, direction, concrete solution, resolved/remaining findings, actual changes,
+before/after evidence, functional regression checks and limitations. Distinguish visual observations from
 source-only inference. Missing capture or tests means the affected acceptance is unverified;
 never claim rendered success or a test pass without evidence. Stop when scoped acceptance is
 met; do not continue restyling good UI.
 
 **Done when:** requested audit/proposal is delivered, or authorized changes and evidence are
 reported with remaining blockers. Implementation is ready only when applicable acceptance gates
-pass or are explicitly not applicable; unverified gates block readiness. A no-op is valid when
-no change is justified by the available evidence.
+pass or are explicitly not applicable; unverified gates block readiness. A no-op is valid only after sufficient assessment of the requested scope establishes that no
+change is justified; otherwise report the incomplete assessment and a bounded proposal.
 
 ## Provenance
 
