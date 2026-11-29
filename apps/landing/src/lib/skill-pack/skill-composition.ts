@@ -257,7 +257,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'Systemic work explores visual directions and implements the grounded target within authority, even when separate visual prototypes or reviewers are unavailable; explicit audit stays read-only. A provisional implementation is not visual acceptance. Accept only when applicable matched rendered evidence, repo consistency and behavior gates pass. Local fixes and evidenced no-op remain lightweight.',
+    readyWhen: 'Systemic work explores visual directions and implements the grounded target within authority, even when separate visual prototypes or reviewers are unavailable; explicit audit stays read-only. Use inspected quality references when feasible to translate visual craft into repo-native decisions and critique remaining quality gaps. Reference/tool unavailability does not block safe implementation. A provisional implementation is not visual acceptance. Accept only when applicable matched rendered evidence, repo consistency and behavior gates pass. Local fixes and evidenced no-op remain lightweight.',
   },
   docs: {
     context: [

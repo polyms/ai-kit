@@ -21,7 +21,9 @@ Do not infer commit, merge, deploy or changes to external systems.
 **References:** Native hosts resolve the real installed SKILL.md path before resolving kit links.
 Apply the [portable skill standard](../../docs/agents/portable-skills.md) and execution profile;
 Codex/Copilot use [client compatibility](../../docs/agents/client-compatibility.md). Load
-[visual craft](visual-craft.md) for broad or repeated polish; MCP starter includes it.
+[visual craft](visual-craft.md) for broad or repeated polish; MCP starter includes it. For systemic
+or repeated visual debt also read [art direction](art-direction.md); MCP request the exact path
+`skills/polish/art-direction.md` if not loaded. Keep narrow fixes lightweight.
 Use the host's available visual tools and authorized delegation. Do not require a vendor,
 install a new runtime or transmit private project data to an unapproved service.
 
@@ -46,8 +48,11 @@ rendered acceptance or silently switch to audit-only. Missing source or authorit
 
 ## 2. Design: explore, critique, select
 
-For systemic debt, explore two materially different visual directions for the same task and
-repo design language. Use actual visual candidates when feasible: rendered scratch prototypes
+For systemic debt, inspect a strong task-comparable quality reference when available, in addition
+to the repo design baseline. Use art direction to translate its visual relationships into the
+repo's actual tokens and patterns. Record the source, what to borrow and what not to borrow.
+Explore two materially different visual directions for the same task and repo design language.
+Use actual visual candidates when feasible: rendered scratch prototypes
 with existing primitives, editable mockups or permitted generated concepts. If the host cannot
 create separate previews, sketch concrete region proportions, token roles and type hierarchy,
 then use the first authorized implementation as the visual candidate. Do not install a new
@@ -57,7 +62,10 @@ Use independent designers and a fresh design director when authorized and availa
 work inline, in sequence, and disclose the lack of independence. Compare candidates against the
 baseline and approved repo references for task priority, composition, palette, type and character.
 Reject weak directions and pivot rather than faithfully implementing a known bad concept.
-Use the craft guide; neither direction is constrained to the current layout.
+Use the craft and art direction guides; neither direction is constrained to the current layout.
+Compare against the quality reference for the specific design qualities it demonstrates, not
+visual resemblance. If no suitable reference can be inspected, proceed with the repo baseline
+and source-supported art direction; disclose the missing comparison, not a new execution blocker.
 
 **Execution rule:** Design critique is not a permission gate. If source and write authority
 exist, select a grounded provisional direction and implement an in-scope, reversible improvement
@@ -95,7 +103,10 @@ not the implementer's self-assessment. Otherwise review inline and disclose the 
 
 Assess independently:
 - **Visual quality:** the primary task leads; composition, color, type, rhythm and character
-  form a coherent whole. A passing test or different layout alone is not visual improvement.
+  form a coherent whole. Compare the specific qualities of the inspected reference with the
+  before/after and candidate. Identify remaining craft gaps, not merely improvements over a weak
+  baseline. Use the art direction diagnostics and make concrete refinements within the loop.
+  A passing test or different layout alone is not visual improvement.
 - **Target fidelity and repo fit:** the chosen design is realized with actual approved tokens,
   components and patterns; intentional task-specific differences are justified.
 - **Behavior:** relevant responsive, theme, keyboard/focus, accessibility (including affected
@@ -117,8 +128,9 @@ decision. Missing evidence blocks affected readiness, not independent safe work.
 
 ## 5. Deliver
 
-Report the mode, depth, chosen visual target and whether provisional; link available candidates and matched
-renders; list actual changes, repo references, reviewer mode, visual verdict, functional checks
+Report the mode, depth, chosen visual target and whether provisional; link available candidates
+and matched renders; list actual changes, repo and quality references, transferred design decisions,
+remaining quality gaps, reviewer mode, visual verdict, functional checks
 and unresolved issues. Keep the report concise. A no-op requires adequate evidence. A broad
 implementation cannot be ready without the required visual comparison and quality verdict,
 repo consistency and functional gates. If only a sketch or source evidence was possible, report

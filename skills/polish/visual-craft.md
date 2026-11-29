@@ -40,8 +40,9 @@ Look at the actual full page at normal scale before zooming into defects. Identi
 notices first, what it should notice first, where reading or action should continue, and what
 visual language fits the task. Distinguish navigational chrome, working content and focal
 content. Inspect existing tokens, type roles, component states and adjacent approved brand
-surfaces. If a suitable existing reference is available, borrow its visual principles, not its
-brand or content. External references are optional; do not block on research or copy a template.
+surfaces. Apply [art direction](art-direction.md) for systemic or repeated visual debt: choose
+and inspect task-comparable quality references, then translate observed visual relationships into
+repo-native decisions. External references are optional; do not block on research or copy a template.
 
 For systemic debt, explore two materially different visual directions for the same content.
 Use the Design step in SKILL.md; compare actual visual artifacts when feasible, otherwise
