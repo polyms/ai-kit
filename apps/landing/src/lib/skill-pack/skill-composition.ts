@@ -257,7 +257,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'A scoped audit or authorized refinement is delivered; for edits, applicable visual and behavioral checks pass or readiness is explicitly blocked.',
+    readyWhen: 'The requested scope is assessed across applicable visual dimensions, with a concrete solution or justified no-op; edits require applicable visual and behavioral gates to pass or readiness is explicitly blocked.',
   },
   docs: {
     context: [

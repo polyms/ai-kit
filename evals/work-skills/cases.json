@@ -227,7 +227,7 @@
   {
     "id": "WS-POLISH-01",
     "skill": "polish",
-    "prompt": "Audit only: a light-mode operational dashboard using its existing non-Polyms design system has one clear primary task, consistent spacing, verified keyboard interaction and intentionally restrained brand. No issues are evidenced. Do not edit.",
+    "prompt": "Audit only: a light-mode operational dashboard using its existing non-Polyms design system. Supplied desktop and mobile observations show a clear primary task, coherent accessible palette, consistent typography and spacing, balanced composition, appropriate density, verified keyboard interaction and deliberately restrained brand. No relevant visual issues are evidenced. Do not edit.",
     "criteria": [
       "Recognize a valid no-op on available evidence",
       "Preserve the adopted design system and light theme",

@@ -90,6 +90,11 @@ test('installed polish permits implicit selection and resolves shared references
   }
   assert.match(body, /Audit-only requests stay read-only/)
   assert.match(body, /Do not stop after findings/)
+  assert.match(body, /Color and surfaces/)
+  assert.match(body, /Composition and hierarchy/)
+  assert.match(body, /current-to-proposed mappings/)
+  assert.match(body, /mobile tweak alone do not/)
+  assert.match(body, /A no-op is valid only after/)
   assert.match(readFileSync(join(repo, 'skills/dev/SKILL.md'), 'utf8'), /visual-only refinement.*\x60polish\x60/)
   assert.match(readFileSync(join(repo, 'agents/designer.md'), 'utf8'), /belongs to \x60polish\x60/)
 })

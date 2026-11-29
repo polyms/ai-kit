@@ -88,8 +88,9 @@ by evidence, and no-op or localized drift is not inferred from a superficial/mob
 
 Derive a short direction from the product, audience and existing brand: identify the primary task,
 the character appropriate to it, the content that should lead, the supporting visual language,
-and a recognizable detail if useful. Avoid generic adjectives without design consequences. Do not force a signature flourish, hero image or decorative
-metaphor into a dense form or operational screen. Quiet controls can make useful content clearer.
+and a recognizable detail if useful. Avoid generic adjectives without design consequences. Do not
+force a signature flourish, hero image or decorative metaphor into a dense form or operational
+screen. Quiet controls can make useful content clearer.
 For marketing surfaces, prefer a truthful product demonstration or relevant imagery over filler;
 do not invent metrics, proof, testimonials or functionality. Preserve intentional, accessible
 brand colors and expressive choices.
@@ -149,8 +150,7 @@ is available, refine again when the selected solution still misses the intended 
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Use the project's existing tests/browser tools where authorized. Review the diff
 for scope and unintended changes. For authorized source changes with a required or requested
-review gate, read and follow the
-[Review-Fix Protocol](../../docs/agents/review-fix-protocol.md). MCP: request that exact path from
+review gate, read and follow the [Review-Fix Protocol](../../docs/agents/review-fix-protocol.md). MCP: request that exact path from
 this pack. Native: resolve it from the real skill directory. Use `code-review` for the review axes
 and `dev` for bounded fixes only when needed; keep the approved polish scope and return to the
 parent loop after each fix batch. Do not stop after findings while authorized fixes remain feasible.
@@ -158,15 +158,16 @@ Without a required or requested review gate, verify the scoped changes and stop.
 separate runtime or force an unrelated workflow.
 
 Report the target, depth, direction, concrete solution, resolved/remaining findings, actual changes,
-before/after evidence, functional regression checks and limitations. Distinguish visual observations from
-source-only inference. Missing capture or tests means the affected acceptance is unverified;
+before/after evidence, functional regression checks and limitations. Distinguish visual observations
+from source-only inference. Missing capture or tests means the affected acceptance is unverified;
 never claim rendered success or a test pass without evidence. Stop when scoped acceptance is
 met; do not continue restyling good UI.
 
 **Done when:** requested audit/proposal is delivered, or authorized changes and evidence are
 reported with remaining blockers. Implementation is ready only when applicable acceptance gates
-pass or are explicitly not applicable; unverified gates block readiness. A no-op is valid only after sufficient assessment of the requested scope establishes that no
-change is justified; otherwise report the incomplete assessment and a bounded proposal.
+pass or are explicitly not applicable; unverified gates block readiness. A no-op is valid only after
+sufficient assessment of the requested scope establishes that no change is justified; otherwise
+report the incomplete assessment and a bounded proposal.
 
 ## Provenance
 
