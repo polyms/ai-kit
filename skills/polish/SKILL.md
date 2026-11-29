@@ -127,5 +127,6 @@ tests or acceptance. No arbitrary quality scores.
 ## Provenance
 
 Informed by [Unslop](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d)
-by Damir Sokolovsky ([CC BY 4.0 license](https://github.com/heydamir/unslop/blob/620163eedb3529d9cd23a3994ed8d287d06f760d/LICENSE)).
+by Damir Sokolovsky (CC BY 4.0).
+See the [license](https://github.com/heydamir/unslop/blob/620163eedb3529d9cd23a3994ed8d287d06f760d/LICENSE).
 Independently written; no upstream code, assets, tokens or skill text imported.
