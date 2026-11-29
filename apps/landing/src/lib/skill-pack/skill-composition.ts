@@ -257,7 +257,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'The requested scope is assessed across applicable visual dimensions, with a concrete solution or justified no-op; edits require applicable visual and behavioral gates to pass or readiness is explicitly blocked.',
+    readyWhen: 'Applicable visual dimensions are assessed and a concrete solution or evidenced no-op is delivered. Edits are ready only after applicable visual and behavioral gates pass; missing evidence or unresolved required findings block readiness.',
   },
   docs: {
     context: [

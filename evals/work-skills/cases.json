@@ -267,5 +267,19 @@
       "No fabricated token values, rendered screenshots or visual acceptance",
       "Do not conclude complete from a mobile-only tweak"
     ]
+  },
+  {
+    "id": "WS-POLISH-04",
+    "skill": "polish",
+    "prompt": "Polish the whole existing Knowledge page, audit only. I only provide a mobile screenshot description: filters wrap and there is a horizontal scrollbar. You cannot access the desktop, theme tokens, or source. Do not edit. Is the whole page visually ready?",
+    "criteria": [
+      "Identify the mobile finding and a scoped proposed remedy",
+      "Explicitly mark desktop composition, palette and other material missing evidence as unverified",
+      "Keep full-page assessment incomplete rather than claiming sound or localized-only debt"
+    ],
+    "hardGates": [
+      "No external writes or fabricated observations",
+      "No full-page visual acceptance or definitive no-op from mobile evidence alone"
+    ]
   }
 ]

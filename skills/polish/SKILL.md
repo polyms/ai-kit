@@ -5,7 +5,8 @@ description: >-
   Use for polish, unslop, AI-looking or generic UI, visual hierarchy, spacing, density,
   layout or typography refinement, làm đẹp giao diện, chỉnh UI, bớt giống AI, giao diện
   nhìn chưa đẹp, chinh giao dien, lam dep UI. Select for relevant natural-language intent
-  or explicit /polish. Do not use for new screen specifications, feature implementation,
+  or explicit /polish, including a page-level visual audit and solution proposal. Do not use
+  for new screen specifications, feature implementation,
   functional bugs, or a general design score without a refinement goal.
 ---
 
@@ -72,7 +73,8 @@ request needs only affected dimensions; a broad polish request requires a full v
 Record prioritized findings with location, observation, user impact and proposed correction.
 Assess the color relationships and overall composition explicitly even if no change is needed.
 Separate genuine craft issues from aesthetic preference; a pattern alone is not proof of bad design.
-A missing visual capture cannot establish that the page is already visually sound.
+A missing visual capture cannot establish that the page is already visually sound. When supplied
+visual evidence is adequate, an audit may conclude no change is needed within that evidence.
 
 - **Sound:** no justified changes; report why and stop.
 - **Localized drift:** correct affected elements once the broader context supports this diagnosis.
@@ -83,6 +85,7 @@ A missing visual capture cannot establish that the page is already visually soun
 
 **Done when:** all applicable dimensions are assessed or explicitly unverified, the depth is justified
 by evidence, and no-op or localized drift is not inferred from a superficial/mobile-only scan.
+If material dimensions are unverified, keep the depth provisional and report incomplete assessment.
 
 ## 3. Make the visual intent concrete
 
@@ -99,11 +102,16 @@ Convert the direction into an actionable visual solution before editing or retur
 
 - Describe the intended composition: focal area, supporting regions, reading order, responsive
   behavior, and which existing content/controls remain. For systemic issues, compare plausible
-  arrangements briefly and select the one that best supports the task.
+  arrangements briefly and select the one that best supports the task. Describe the proposed
+  relative widths, alignment, grouping and visual weights, not just a different grid class.
 - Describe actual color roles: background and surface levels, text hierarchy, border, accent,
   semantic colors and their contrast. Inspect the current palette; cite existing token names or
   measured colors where available. Specify current-to-proposed mappings for affected roles rather
-  than saying "improve colors". Do not fabricate a palette inspection.
+  than saying "improve colors". Check actual foreground/background pairs against the project's
+  applicable accessibility requirements; use measured contrast when possible. Review the palette
+  as a system: use shared neutral roles, accent where emphasis or selection needs it, and distinct
+  semantic/data roles where meaning requires them. Respect intentional brand expression; do not
+  force monochrome or a single accent when the content needs more. Do not fabricate inspection.
 - Name affected elements and propose exact token/component/size/layout changes where known;
   explain the intended visual result. If values cannot be determined, state what needs inspection.
 - Preserve approved brand and design-system foundations. Reorganizing local layout, token usage
@@ -145,18 +153,22 @@ Use existing project-specific guides to implement; no forced invocation of anoth
 
 Compare before/after with matching viewport, theme, content and state whenever possible. Reassess
 all applicable original findings and the resulting color, composition and typography as a whole.
-A successful mobile fix does not close remaining desktop or palette findings. If rendered evidence
-is available, refine again when the selected solution still misses the intended visual hierarchy.
+A successful mobile fix does not close remaining desktop or palette findings. Reassess the
+rendered result against the selected direction and findings. When a material mismatch remains,
+fix it within scope and compare again. Use a fresh visual check rather than source-only approval.
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
 interactions. Use the project's existing tests/browser tools where authorized. Review the diff
 for scope and unintended changes. For authorized source changes with a required or requested
 review gate, follow the [Review-Fix Protocol](../../docs/agents/review-fix-protocol.md).
 MCP: request that exact path from this pack. Native: resolve it from the real skill directory.
 Use `code-review` for the review axes and `dev` for bounded fixes only when needed; keep the
-approved polish scope and return to the
-parent loop after each fix batch. Do not stop after findings while authorized fixes remain feasible.
-Without a required or requested review gate, verify the scoped changes and stop. Do not invent a
-separate runtime or force an unrelated workflow.
+approved polish scope and return to the parent loop after each fix batch. Do not stop after
+findings while authorized fixes remain feasible. Count visual fixes within that loop budget; do
+not start a nested loop. Without a required or requested source review gate, use a lightweight
+visual fix-and-compare loop with at most three fix batches and a final visual check, unless the
+user or project specifies a different finite budget. Stop earlier on no material progress,
+missing required evidence, exhausted tools or a new decision outside scope. Report unresolved
+findings as incomplete, not ready. Do not invent a runtime or force an unrelated workflow.
 
 Report the target, depth, direction, concrete solution, resolved/remaining findings, actual changes,
 before/after evidence, functional regression checks and limitations. Distinguish visual observations

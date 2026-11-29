@@ -324,8 +324,8 @@ export const skillOverlays: SkillOverlay[] = [
       vi: 'Tinh chỉnh giao diện hiện có, giữ nguyên hành vi sản phẩm và không cần đặc tả mới.',
     },
     summary: {
-      en: 'Inspect the current screen, fix justified visual issues, and verify the result against the original.',
-      vi: 'Quan sát màn hình hiện tại, sửa vấn đề thị giác có căn cứ và đối chiếu kết quả với ban đầu.',
+      en: 'Assess the requested visual scope, propose a concrete design direction, refine, and compare the result.',
+      vi: 'Đánh giá phạm vi thị giác, đề xuất hướng thiết kế cụ thể, tinh chỉnh và đối chiếu kết quả.',
     },
     whenToUse: {
       en: 'A working interface feels generic, inconsistent, overly decorative, or visually unfinished.',
@@ -337,13 +337,13 @@ export const skillOverlays: SkillOverlay[] = [
     },
     prerequisites: [{ en: 'An existing UI or screenshot and requested scope.', vi: 'Giao diện hoặc ảnh hiện có và phạm vi yêu cầu.' }],
     howTo: [
-      { en: 'Inspect the screen and preserve the existing identity and behavior.', vi: 'Quan sát màn hình và xác định bản sắc, hành vi cần giữ.' },
-      { en: 'Rank concrete issues and choose the smallest justified refinement.', vi: 'Xếp hạng vấn đề cụ thể và chọn thay đổi nhỏ nhất có căn cứ.' },
+      { en: 'Inspect the screen and source; assess composition, color, type and other applicable dimensions.', vi: 'Quan sát màn hình và mã nguồn; đánh giá bố cục, màu sắc, chữ và các chiều liên quan.' },
+      { en: 'Rank findings, select a direction and propose specific layout, color-role and component changes while preserving identity and behavior.', vi: 'Xếp hạng vấn đề, chọn hướng thiết kế và đề xuất thay đổi cụ thể về bố cục, vai trò màu, component; giữ bản sắc và hành vi.' },
       { en: 'Apply only authorized changes and compare the visual and functional results.', vi: 'Chỉ thực hiện thay đổi được phép và đối chiếu kết quả thị giác, chức năng.' },
     ],
     doneWhen: {
-      en: 'Findings are resolved or dispositioned; visual and behavior evidence or limitations are explicit.',
-      vi: 'Vấn đề đã được xử lý hoặc ghi nhận, kèm bằng chứng thị giác, hành vi hoặc giới hạn xác minh.',
+      en: 'The requested scope has a concrete solution or evidenced no-op; authorized edits pass applicable checks or are explicitly incomplete.',
+      vi: 'Phạm vi yêu cầu có giải pháp cụ thể hoặc căn cứ không cần sửa; thay đổi được phép phải qua kiểm tra liên quan hoặc được ghi nhận chưa hoàn tất.',
     },
     samplePrompt: { en: '/polish this dashboard without changing behavior', vi: '/polish dashboard này, giữ nguyên hành vi' },
   },
