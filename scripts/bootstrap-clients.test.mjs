@@ -417,7 +417,7 @@ for (const [client, root] of [
 ]) {
   test(`${client} installed review and dev resolve required kit references outside the consumer`, async t => {
     const { realpathSync } = await import('node:fs')
-    const { home, run } = fixture(t)
+    const { home, codexHome, run } = fixture(t)
     const result = run(client)
     assert.equal(result.status, 0, result.stderr)
     for (const name of ['code-review', 'dev']) {
@@ -426,7 +426,8 @@ for (const [client, root] of [
       assert.equal(canonical, realpathSync(join(repo, 'skills', name, 'SKILL.md')))
       const body = readFileSync(entry, 'utf8')
       const firstRelativeLink = body.indexOf('../../docs/agents/')
-      assert.ok(firstRelativeLink > body.indexOf('**Native:** resolve the installed'), name)
+      const nativeGuidance = body.indexOf('**Native:** resolve the installed')
+      assert.ok(nativeGuidance >= 0 && firstRelativeLink > nativeGuidance, name)
       for (const file of ['client-compatibility.md', 'portable-skills.md', 'review-fix-protocol.md']) {
         const relative = '../../docs/agents/' + file
         assert.ok(body.includes(relative), name + ': ' + file)
@@ -435,6 +436,16 @@ for (const [client, root] of [
         assert.equal(actual, join(repo, 'docs/agents', file))
         assert.ok(readFileSync(actual, 'utf8').trim().length > 0)
       }
+    }
+    if (client === 'codex' || client === 'copilot') {
+      const adapter = client === 'codex'
+        ? join(codexHome, 'agents', 'techlead.toml')
+        : join(home, '.copilot/agents/techlead.agent.md')
+      const body = readFileSync(adapter, 'utf8')
+      assert.ok(body.includes(join(repo, 'agents/techlead.md')))
+      assert.match(body, /Resolve explicit AI Kit-owned agents\/ and docs\/ references/)
+      assert.match(body, /Resolve relative kit links from the real source file/)
+      assert.match(body, /Project-owned context, execution profiles, ADRs, specs and standards/)
     }
   })
 }

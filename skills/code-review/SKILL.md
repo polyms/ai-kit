@@ -11,7 +11,8 @@ description: Review code changes since a pinned git fixed point — Standards, S
 Review source changes only. For product requirements, proposals, delivery plans or other non-code artifacts use `review`. Do not invoke both unless the user requests both distinct reviews.
 
 **Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
-kit references. Codex / GitHub Copilot: apply [client compatibility](../../docs/agents/client-compatibility.md).
+kit references. Codex / GitHub Copilot: apply
+[client compatibility](../../docs/agents/client-compatibility.md).
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md). Resolve target
 project context and execution routes from `docs/agents/execution-profile.md` when available. CLI
