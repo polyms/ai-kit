@@ -5,6 +5,35 @@ still looks poor. Its purpose is a perceptible, coherent visual improvement, not
 or a longer audit. Do not require a new product brief, library, branding exercise or approval for
 ordinary in-scope design choices. Preserve intentional brand, semantics, data and behavior.
 
+## Establish the repo design baseline
+
+The target belongs to a product, not a standalone canvas. Discover the design authority in the
+target repository: applicable AGENTS instructions, approved brand/theme or design documentation,
+the adopted component system and actual shared tokens, shells and patterns. In a monorepo,
+use the owning app's design language and shared packages rather than unrelated sibling products.
+Prefer explicit approved rules and supported component APIs over incidental styles on a page.
+
+Inspect a small representative set of comparable screens or canonical component examples:
+matching page families, shared headers, navigation, search/filter controls, lists/cards,
+reading surfaces and states, as relevant. Compare actual rendered views if available, otherwise
+inspect source and label visual comparisons unverified. Record the reference paths or surfaces
+and the common patterns they establish. Do not assume that the target's current styling is the
+repo standard, or that every sibling page is a quality reference.
+
+Map the applicable baseline: semantic colors and theme roles; type scale and font roles;
+spacing, radii and density; page shell, content alignment and responsive conventions; shared
+component variants, icons, interactions and motion. If sources disagree, follow the approved
+design authority and well-supported common patterns. Do not reproduce a known defect for
+consistency. If no established standard exists, infer a coherent direction from the best
+available evidence and disclose assumptions; ask only if a material design decision is blocked.
+
+Use this baseline to constrain both design alternatives. Adapt composition to the target's task
+without creating a new visual identity. A different layout may be appropriate; unrelated
+palette, type scale, icon style, navigation chrome or component treatment is not. Do not change
+a shared token, global theme or common component for a single page without checking its consumers
+and authority. Where a real system gap exists, prefer existing supported composition; propose
+a scoped extension only when justified and authorized. No repo-wide restyling is implied.
+
 ## Establish a visual target
 
 Look at the actual full page at normal scale before zooming into defects. Identify what the eye
@@ -80,8 +109,13 @@ remains weak. Treat the visual target as acceptance criteria: which region leads
 and color roles support it, what type relationships are visible and what content reads better.
 
 Compare matched before/after views at normal scale using actual captures where available.
-Evaluate the new composition as a whole, including adjacent unaffected areas. Ask whether the
-visible result realizes the intended hierarchy, palette relationships, rhythm and character.
+Evaluate the new composition as a whole, including adjacent unaffected areas. Compare the
+result with the representative repo references at comparable theme, size and density. Check
+that page-specific choices remain coherent with common color roles, typography, surfaces,
+component variants and shared layout. Inspect any changed shared styles for collateral effects.
+Ask whether the visible result realizes the intended hierarchy, palette relationships, rhythm
+and character without introducing design drift. Record justified task-specific differences;
+missing material repo evidence means consistency remains unverified, not passed.
 A functional improvement or passing test is not a visual craft receipt. If the result is still
 generic, visually crowded or inconsistent with the selected direction, revise within the owning
 polish loop budget rather than adding cosmetic churn. If a fresh reviewer is available, give

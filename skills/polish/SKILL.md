@@ -39,6 +39,11 @@ guidance is optional and comes from the adopted library/project, never a mandato
 ## 1. Establish scope and baseline
 
 Identify the target screen, task, audience, existing identity, constraints and permission.
+Establish the repo design baseline before proposing changes: read applicable project design
+instructions, shared theme/tokens, component and layout conventions, and inspect representative
+comparable screens in the same product. Follow the owning app's conventions in a monorepo.
+For a narrow fix, inspect only the relevant shared pattern and local context. Do not audit the
+entire repository or edit other pages merely to establish consistency.
 Use the actual rendered screen and source when available. For a whole-page request, inspect the
 desktop composition and relevant mobile view, supported themes and representative content states.
 Use existing browser/preview tools; inspect computed styles or resolved tokens when they clarify
@@ -51,6 +56,7 @@ blocker, not automatic conversion to audit-only. In authorized implementation mo
 safe, evidence-supported source changes and independent checks; defer changes whose correctness
 requires missing visual evidence. If source or write access is unavailable, return a concrete
 proposal or patch with that limitation. Never claim rendered acceptance without evidence.
+Read relevant sibling screens as comparison evidence, not as additional implementation scope.
 Do not fetch unrelated routes or install a new harness by default.
 
 - Audit/draft: return findings and proposed fixes; no repository writes.
@@ -62,7 +68,8 @@ Preserve routes, data, API contracts, permissions, analytics, meaningful copy, l
 accessibility and interaction states. Reuse approved decisions. Ask only for a material unresolved
 fork, not confirmation of every small adjustment.
 
-**Done when:** target, mode, baseline evidence and preservation constraints are explicit. Keep the
+**Done when:** target, mode, baseline evidence, repo design references and preservation constraints
+are explicit. Record unavailable design evidence rather than inventing conventions. Keep the
 selected mode through implementation and verification; report any real blocker instead of silently
 switching to audit-only.
 
@@ -140,7 +147,9 @@ Convert the direction into an actionable visual solution before editing or retur
   be determined, state what needs inspection.
 - Preserve approved brand and design-system foundations. Reorganizing local layout, token usage
   and visual emphasis is allowed within the requested visual scope; a global brand/theme change
-  is a separate decision. Never create an arbitrary parallel design system.
+  is a separate decision. Both candidate treatments must inherit the repo design baseline.
+  Do not introduce page-specific styling that conflicts with the common visual language.
+  Never create an arbitrary parallel design system.
 
 For example, for a knowledge catalog with several equally emphasized panels and competing accents,
 a possible solution is to make search and results the main reading region, keep filters secondary,
@@ -174,6 +183,10 @@ in coherent passes across affected elements; skip edits to sound dimensions, not
 No arbitrary universal font, radius, color or layout rules. Do not rewrite a working app for taste.
 If a visual fix exposes a functional defect, record it separately and resolve only within authority.
 Use existing project-specific guides to implement; no forced invocation of another skill.
+Prefer existing shared components, variants and layout patterns. Inspect consumers before changing
+shared primitives or tokens; if effects extend beyond the authorized scope, keep the fix local
+using supported composition or propose a separate shared-system change. Do not propagate defects
+from sibling pages just to make the target match.
 
 **Done when:** in implementation mode, apply the evidence-supported solution to the authorized
 target and inspect the diff; never substitute an audit or an existing worktree change for work
@@ -192,7 +205,11 @@ criteria in the craft guide. Examine the whole page at normal scale, not just cr
 When a material mismatch remains,
 fix it within scope and compare again. Use a fresh visual check rather than source-only approval.
 Check affected responsive sizes, relevant supported themes, focus/keyboard paths and key existing
-interactions. Use the project's existing tests/browser tools where authorized. Review the diff
+interactions. Compare the refined target against the repo design baseline, including comparable
+screens and shared component states where applicable. Check unintended shared-style impact;
+reuse of a component library alone does not prove cross-page visual consistency. Document any
+intentional, task-specific divergence and why it fits the approved system. Use the project's
+existing tests/browser tools where authorized. Review the diff
 for scope and unintended changes. For authorized source changes with a required or requested
 review gate, follow the [Review-Fix Protocol](../../docs/agents/review-fix-protocol.md).
 MCP: request that exact path from this pack. Native: resolve it from the real skill directory.
@@ -210,8 +227,10 @@ Report the target, execution mode, depth, direction, concrete solution, resolved
 findings, files actually changed in this run (or explicit no edits), before/after evidence,
 functional regression checks and limitations. For broad work, state what visibly improved in
 composition, palette and type hierarchy, or why each did not need change. When captures exist,
-provide accessible before/after references and identify residual visual debt. Distinguish visual observations
-from source-only inference. Missing capture or tests means the affected acceptance is unverified;
+provide accessible before/after references and identify residual visual debt. Name the repo design
+references used and the consistency check result, including any unresolved mismatch.
+Distinguish visual observations from source-only inference. Missing capture or tests means the
+affected acceptance is unverified;
 never claim rendered success or a test pass without evidence. Stop when scoped acceptance is
 met; do not continue restyling good UI.
 

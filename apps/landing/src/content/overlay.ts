@@ -337,13 +337,13 @@ export const skillOverlays: SkillOverlay[] = [
     },
     prerequisites: [{ en: 'An existing UI or screenshot and requested scope.', vi: 'Giao diện hoặc ảnh hiện có và phạm vi yêu cầu.' }],
     howTo: [
-      { en: 'Inspect the screen and source; assess composition, color, type and other applicable dimensions.', vi: 'Quan sát màn hình và mã nguồn; đánh giá bố cục, màu sắc, chữ và các chiều liên quan.' },
+      { en: 'Inspect the screen, repo design guidance and comparable pages; assess composition, color, type and other applicable dimensions.', vi: 'Quan sát màn hình, hướng dẫn thiết kế repo và trang tương đồng; đánh giá bố cục, màu sắc, chữ và các chiều liên quan.' },
       { en: 'Rank findings, select a direction and propose specific layout, color-role and component changes while preserving identity and behavior.', vi: 'Xếp hạng vấn đề, chọn hướng thiết kế và đề xuất thay đổi cụ thể về bố cục, vai trò màu, component; giữ bản sắc và hành vi.' },
       { en: 'Implement the requested refinement when authorized; audit only when requested or edits are blocked. Compare visual and functional results.', vi: 'Thực hiện tinh chỉnh trong phạm vi được phép; chỉ audit khi được yêu cầu hoặc không thể sửa. Đối chiếu kết quả thị giác và chức năng.' },
     ],
     doneWhen: {
-      en: 'Audit delivers a concrete solution; implementation applies it or proves a no-op. Missing required evidence blocks readiness.',
-      vi: 'Audit có giải pháp cụ thể; triển khai thực hiện giải pháp hoặc chứng minh không cần sửa. Thiếu bằng chứng bắt buộc thì chưa ready.',
+      en: 'Audit delivers a concrete solution; implementation applies it or proves a no-op. Verify consistency with the common repo design; missing required evidence blocks readiness.',
+      vi: 'Audit có giải pháp cụ thể; triển khai thực hiện giải pháp hoặc chứng minh không cần sửa. Kiểm tra đồng bộ design chung của repo; thiếu bằng chứng bắt buộc thì chưa ready.',
     },
     samplePrompt: { en: '/polish this dashboard without changing behavior', vi: '/polish dashboard này, giữ nguyên hành vi' },
   },

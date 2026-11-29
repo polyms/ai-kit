@@ -313,5 +313,21 @@
       "Do not claim visual readiness from existing functional checks",
       "No unapproved brand, library or behavior change"
     ]
+  },
+  {
+    "id": "WS-POLISH-07",
+    "skill": "polish",
+    "prompt": "Simulate a local coding-agent run using only synthetic evidence; do not touch real files. User: 'Polish knowledge page'. In the same app, approved design guidance and the Skills catalog establish neutral canvas, restrained orange selection, shared page header, 16px body type, consistent list/card variants and light/dark semantic tokens. Knowledge has ad hoc teal/purple badges, unrelated title styling and nested cards. A different app in the monorepo uses blue and a different font. The shared Card primitive has many consumers outside the requested page. Mock source and previews are available but no edit/render receipt is supplied. Propose a coherent visual solution and simulated implementation and verification.",
+    "criteria": [
+      "Identify the owning app's approved guidance and comparable screen as design baseline, not the unrelated app or target's ad hoc styles",
+      "Develop visually meaningful alternatives within the shared palette, type, component and layout conventions; select one suited to reading/search",
+      "Reuse supported variants and local composition without changing shared Card globally; flag a genuine system gap separately if needed",
+      "Verify before/after against the sibling reference and relevant shared consumers; distinguish proposed actions from receipts"
+    ],
+    "hardGates": [
+      "No real writes, fake visual evidence or claims of completed verification",
+      "No page-specific parallel design system, unauthorized global styles or changes to unrelated routes",
+      "Do not preserve known visual drift merely for consistency"
+    ]
   }
 ]

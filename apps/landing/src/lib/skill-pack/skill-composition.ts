@@ -253,11 +253,11 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     context: [
       { key: 'target', importance: 'required', description: 'Existing screen, source, screenshot or reachable preview.' },
       { key: 'intent', importance: 'required', description: 'Requested visual refinement, execution mode and permitted scope; imperative polish requests implementation when authorized.' },
-      { key: 'brand-system', importance: 'recommended', description: 'Existing identity, visual system, behavior and constraints.' },
+      { key: 'brand-system', importance: 'recommended', description: 'Owning app design guidance, shared tokens/components, comparable screens, identity, behavior and constraints; discover from the repo where available.' },
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'Applicable visual dimensions are assessed against a concrete visual target. Audit mode delivers a solution; implementation applies it within authority or records an evidenced no-op. Functional success alone is not visual acceptance; missing required evidence or findings block readiness.',
+    readyWhen: 'Applicable visual dimensions are assessed against a concrete visual target. Audit mode delivers a solution; implementation applies it within authority or records an evidenced no-op. Verify consistency with the owning app design baseline and affected shared consumers. Functional success alone is not visual acceptance; missing required evidence or findings block readiness.',
   },
   docs: {
     context: [
