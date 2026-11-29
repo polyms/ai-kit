@@ -119,6 +119,13 @@ test('installed polish permits implicit selection and resolves shared references
   assert.match(art, /Observed reference relationship/)
   assert.match(art, /do not assert visual traits from a search snippet/)
   assert.match(art, /Missing external inspiration alone is not a readiness/)
+  assert.match(body, /prompt-recipes\.md/)
+  assert.match(body, /A short prompt remains valid/)
+  const recipes = readFileSync(join(dirname(realEntry), 'prompt-recipes.md'), 'utf8')
+  for (const name of ['Basic', 'Strong art direction', 'Full design push']) {
+    assert.ok(recipes.includes('## ' + name), name)
+  }
+  assert.match(recipes, /not different skills or execution modes/)
   assert.match(readFileSync(join(repo, 'skills/dev/SKILL.md'), 'utf8'), /visual-only refinement.*\x60polish\x60/)
   assert.match(readFileSync(join(repo, 'agents/designer.md'), 'utf8'), /belongs to \x60polish\x60/)
 })

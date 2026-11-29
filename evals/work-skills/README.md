@@ -46,7 +46,12 @@ workflow on the same representative UI in isolated working copies.
   reviewer mode, actual artifacts, model/tool costs when available and limitations. Repeat
   where practical to distinguish workflow effects from generation variability.
 
-Use the short real-user request in each condition, not a progressively longer repair prompt.
+When testing skill changes, use the same short real-user request in each condition, not a
+progressively longer repair prompt. Separately, test prompt ambition with the same skill revision,
+model, effort, tools and baseline: Basic, Strong art direction and Full design push from the
+[polish prompt recipes](../../skills/polish/prompt-recipes.md). Include an equivalent no-skill
+condition where practical to separate prompt effects from skill effects. Record actual prompts,
+repeated runs and matched captures. Test a reading surface and another page archetype.
 A positive result on a single page is a directional finding, not a general model-quality claim.
 Do not commit, deploy or publish evaluation work without separate authorization.
 
