@@ -64,7 +64,8 @@ Confirmation completes the Discovery Workflow in [SKILL.md](SKILL.md). Do not dr
 
 Run from the PRD workflow after applicable confirmation. Gate: material business rules, error
 behavior, stored data, integrations, or model-output behavior are still unknown. Apply the same
-asking rules as above. "None" is a valid answer — delete the matching template subsection and note that deletion in the Appendix.
+asking rules as above. "None" is a valid answer — delete the matching template subsection and note
+that deletion in the Appendix.
 
 1. What business rules apply? Push until the rule names a threshold, a role, or a time window. "Refunds need
    approval" is not done. "Refunds above $200 require a user with the manager role" is.

@@ -6,7 +6,8 @@ description: >-
   ship from spec, deploy failure, Vercel build failed, sửa deploy or lỗi CI.
   Route PRDs to reqs, UI specs to design and unprepared new screens/CRUD to collab unless the
   developer workflow is explicitly selected for clear, authorized scope. Never bypass a blocking
-  decision. Route E2E harness/flake to e2e, API/tutorial docs to docs, and architecture to arch.
+  decision. Route E2E harness/flake to e2e and API/tutorial docs to docs. Architecture seam design
+belongs to arch; codebase architecture assessments belong to arch-refactor.
 ---
 
 **Execution authority:** Inherit the requested mode, actual permissions and target from the parent or user. Draft/analysis-only work returns proposals without repository or tracker writes, CI/deploy triggers or unauthorized environment mutations. Never infer permission from a skill selection. Report blocked actions and actual evidence separately.
