@@ -63,7 +63,7 @@ MCP endpoint. No new service, database, cache, dependency or MCP tool is introdu
 | arch-refactor | Architecture assessment and candidate report | HTML-REPORT.md |
 | collab | Coordinated PRD, ADR and UI spec packet | inference-brief.md |
 | dev | Implementation, TDD and debugging | tdd-guide.md, visual-ship.md, debug-loop.md |
-| e2e | Browser automation harness and CI test stability | visual-ship.md |
+| e2e | Browser automation harness and CI test stability | invocation guide; no bundled design-spec workflow |
 | code-review | Standards, Spec and Simplify source review | standards-baseline.md, simplify-baseline.md |
 | devops | Deploy/build/infra incident diagnosis | incident-templates.md, Knowledge and Ops CMS guides |
 | setup | Project configuration and execution profile | execution-profile.md and setup templates |
@@ -177,9 +177,11 @@ Existing clients may continue to omit both paths and strategy and receive comple
 `strategy: "manifest"` is equivalent to `paths: []`; `strategy: "full"` is the legacy core default.
 Combining `paths` with `strategy` fails with `INVALID_SELECTION` before upstream retrieval.
 Prefer the catalog's `starterPaths` for new calls: this returns entry content, shared standard for work packs and the default
-template where applicable. Research includes its short evidence guide; the legacy `to-issues`
-starter selects the vertical-slicing workflow and slice template, not the generic task template.
-Other file paths remain metadata. Full retrieval is unchanged. For large packs:
+template where applicable. Research includes its short evidence guide. Legacy starters select the
+lean PRD, vertical slicing or triage branch with applicable starter templates; unrelated default
+task/track templates stay metadata. Full strategy still loads the advertised live core manifest;
+refresh the manifest if paths changed. Cross-skill references live in their owning packs rather
+than unrelated full packs; see [skill intelligence](skill-intelligence.md). For large packs:
 
 - Discover file paths with `get_skill_pack({name: "design", paths: []})`; this performs no upstream fetch.
 - Fetch the entry point using `paths: ["skills/design/SKILL.md"]`, then request referenced files as needed.

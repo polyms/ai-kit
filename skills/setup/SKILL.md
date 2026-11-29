@@ -163,7 +163,8 @@ the published [Knowledge guide](../../docs/agents/knowledge.md). Filters `search
 2. Show the candidate list; let the user add/remove/confirm.
 3. Greenfield / unclear stack: ask once, or use `polyms-default` only when the user confirms org
    defaults.
-4. After axes are confirmed (and MCP is available): for each intent, build a heuristic **subset**
+4. After axes are confirmed, if a Coverage inventory is useful and MCP is available, build a
+   heuristic **subset** per intent
    (intersection with the intent pool, core priority, max ~3–4 — see
    [stack-profile.md](stack-profile.md) **Coverage**). Skip intents with an empty subset. Call
    **`get_knowledge_coverage`** per non-empty subset; write a **Coverage** section into

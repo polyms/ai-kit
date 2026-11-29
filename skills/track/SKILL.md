@@ -15,8 +15,9 @@ verification, state transitions, external PRs, agent briefs or rejection records
 [triage workflow](triage-workflow.md). Legacy `/triage` selects that workflow, not another skill.
 Never run triage mutations from a mere inspection request.
 
-Use the [tracking templates](tracking-templates.md) and shared work artifact standard
-(`docs/agents/work-artifact-standard.md`).
+Use the [tracking templates](tracking-templates.md) for Inspect and Update. The triage workflow
+has its own outputs and conditional references. Apply the shared work artifact standard
+(`docs/agents/work-artifact-standard.md`) to all branches.
 
 ## Inspect
 

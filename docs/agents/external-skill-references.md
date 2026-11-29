@@ -22,8 +22,9 @@ Existing `craft` guidance identifies its adapted source as
 Preserve that attribution when revising the methodology. The original AI Kit invocation guide
 (commit `e8f3cb6`, 2026-07-02) corresponds to the upstream historical
 [invocation guide at 6e178c6](https://github.com/mattpocock/skills/blob/6e178c6826d7a06fa21c1ae1c85a3c3c32b1f63b/.agents/invocation.md)
-from 2026-07-01; the exact historical checkout was not recorded. Both pinned upstream revisions
-carry the MIT license reproduced below. No new upstream material is imported by this revision.
+from 2026-07-01; the exact historical checkout was not recorded. The historical setup-dependency
+ADR is also available at that revision. Both pinned upstream revisions carry the MIT license
+reproduced below. No new upstream material is imported by this revision.
 
 ## Research, adaptation and ownership
 
@@ -58,7 +59,7 @@ These observations support engineering decisions, not a legal opinion. Recheck l
 
 ## Third-party notice: Matt Pocock Skills
 
-For the existing `craft` and invocation-guide adaptations, retain the upstream
+For the existing `craft`, invocation-guide and setup-dependency ADR adaptations, retain the upstream
 [MIT license](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/LICENSE):
 
 ```text

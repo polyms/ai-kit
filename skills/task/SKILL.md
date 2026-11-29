@@ -14,8 +14,9 @@ Choose standard task creation or [vertical slicing](vertical-slicing.md) for an 
 slices, prefactoring and dependency-ordered publication. Legacy `/to-issues` selects vertical slicing.
 Do not publish without explicit action authorization and approved breakdown.
 
-Use [task-template.md](task-template.md) and the shared work artifact standard
-(`docs/agents/work-artifact-standard.md`). These references may be bundled by a skill provider.
+For standard tasks use [task-template.md](task-template.md). For vertical slicing use its own
+workflow and template instead. Apply the shared work artifact standard
+(`docs/agents/work-artifact-standard.md`) to either branch.
 
 1. Read the user's request and available parent requirement, decision or related tickets.
 2. Identify one accountable outcome; split independent outcomes into separate tasks only when helpful.
