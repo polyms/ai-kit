@@ -7,11 +7,7 @@ disable-model-invocation: true
 
 # Brand Kit → @polyms/ui-kit
 
-A **token map + application rules** so every screen reads as one product. For day-to-day color rules: [theming.md](theming.md). For migrating existing screens: [redesign.md](redesign.md).
-
-## Core principle
-
-A brand kit here is not decoration. It is a **token map + application rules** so every screen reads as one product.
+Use this token map and its application rules so every screen reads as one product. For day-to-day color rules: [theming.md](theming.md). For migrating existing screens: [redesign.md](redesign.md).
 
 Every brand pass must answer:
 
@@ -19,7 +15,7 @@ Every brand pass must answer:
 2. What is the **one** brand accent (mapped to `primary`)?
 3. How do surfaces read in light and dark (`bg-body`, `text-fg`, `bg-surface`)?
 4. How do core components express the brand (`Button`, `Field`, `Badge`, `link-primary`, `item-primary`)?
-5. What must **not** change (semantic `danger` / `warning`, slate chrome, compound APIs)?
+5. What must **not** change (semantic `danger` / `warning`, neutral chrome, compound APIs)?
 
 ## Workflow
 
@@ -29,7 +25,7 @@ Strategy → Token map → Light/dark parity → Component applications → BRAN
 
 Declare one line before editing CSS:
 
-**"Brand kit for \<product> — \<personality> — primary \<hue family> on slate chrome, \<comfortable \| compact> density."**
+**"Brand kit for \<product> — \<personality> — primary \<hue family> on neutral chrome, \<comfortable \| compact> density."**
 
 ## Brand strategy first
 
@@ -43,6 +39,10 @@ Infer before touching tokens:
 | Existing assets | Logo, wordmark, primary hex, type stack — **extract first**, do not replace silently |
 | What to avoid   | AI-purple mesh, neon glow, fake luxury beige, inconsistent logo marks                |
 
+A polish request is not a brand reset. Preserve approved assets, accent, type and theme unless a
+brand change is explicitly authorized. Express product character through content hierarchy and
+appropriate existing tokens; keep status roles and component APIs independent of aesthetic taste.
+
 **Symbolic metaphor** (logo, icon, marketing) can inform accent hue and illustration direction. It does **not** justify breaking semantic tones or hand-rolling components.
 
 ## Token map (implementation)
@@ -51,18 +51,19 @@ Infer before touching tokens:
 
 ### What you own (brand)
 
-| Token family                                                                           | Role                                           | Override pattern                                  |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------- |
-| `--color-primary-50` … `--color-primary-950`                                           | Brand accent ramp                              | Remap steps to brand hue; keep 11-step scale      |
-| `--color-primary` / `--color-primary-700`                                              | Links, buttons, `item-primary`, focus emphasis | Usually tracks `primary-700`                      |
-| Optional: `--body`, `--fg`, `--surface`, `--surface-2`, `--muted`, `--line`, `--input` | Page chrome                                    | Tune for brand warmth; test light **and** `.dark` |
+| Token family                                                                                               | Role                                                     | Override pattern                                                 |
+| ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| `--color-primary-50` … `--color-primary-950`                                                               | Brand accent ramp                                        | Remap steps to brand hue; keep 11-step scale                     |
+| `--color-primary-700`                                                                                      | Links, buttons, `item-primary`, focus emphasis           | Brand emphasis step on the primary ramp                          |
+| Optional: `--body`, `--fg`, `--surface`, `--surface-2`, `--muted`, `--line`, `--input`                     | Page chrome                                              | Tune for brand warmth; test light **and** `.dark`                |
+| Optional: `--control-*`, `--group-radius`, `--popup-*`, `--dialog-radius`, `--sheet-radius`, `--overlay-*` | Shared corners, focus, press wash, dialog and sheet fill | Set on `:root`. Only `--control-ring` also needs a `.dark` value |
 
 ### What stays semantic (do not remap per brand whims)
 
 | Family                                 | Role                                                                                                 |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `success`, `warning`, `danger`, `info` | Intent — errors stay readable, success stays green-family unless accessibility review says otherwise |
-| `slate-*`                              | Gray chrome — **never** swap to `neutral-*` or `zinc-*` for library-adjacent UI                      |
+| `neutral-*`                            | Gray chrome — **never** swap to `zinc-*`, `gray-*`, or `stone-*` for library-adjacent UI             |
 | Z-index utilities                      | `.z-modal`, `.z-dropdown`, etc. — use library scale                                                  |
 
 ### Minimal brand theme example
@@ -81,7 +82,7 @@ Infer before touching tokens:
 /* Optional: warmer light surfaces */
 :root {
   --body: #fafaf9;
-  --surface: var(--color-slate-100);
+  --surface: var(--color-neutral-100);
 }
 
 .dark {
@@ -188,7 +189,7 @@ When the user wants a portable brand doc in the consumer repo, create `BRAND.md`
 ## Do not
 
 - Remap `danger` / `success` for brand flair
-- Use `neutral-*` for chrome
+- Use `zinc-*`, `gray-*`, or `stone-*` for chrome
 - Restyle `Modal.Content` / `Menu.Content` shells with ad-hoc Tailwind
 
 ## Brand checklist
@@ -206,7 +207,7 @@ Run before shipping branded shell changes. **If any item fails, the brand pass i
 
 - [ ] `@polyms/ui-kit` styles imported; overrides live in **consumer** CSS only
 - [ ] `primary-*` ramp complete enough for hover/active (`btn-*`, `item-primary` use `primary-700` / mixes)
-- [ ] `slate` chrome intact; semantic tones used for intent
+- [ ] `neutral` chrome intact; semantic tones used for intent
 - [ ] Light and `.dark` tested — brand accent readable on both
 - [ ] Applications use library components, not parallel button/input styles
 - [ ] Logo/icon consistent; Hugeicons for UI glyphs

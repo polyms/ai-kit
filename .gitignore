@@ -160,4 +160,4 @@ vite.config.ts.timestamp-*
 
 # Generated immutable skill delivery assets
 /apps/landing/public/skill-bundles/
-/apps/landing/src/lib/skill-pack/release-snapshot.generated.json
+*.generated.json
