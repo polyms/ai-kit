@@ -34,7 +34,7 @@ export function HomeFooter() {
   }, [])
 
   return (
-    <footer className='app-shell relative mx-5 mb-5 overflow-hidden rounded-[28px] bg-slate-900 text-[#eceff4]'>
+    <footer className='app-shell relative mx-5 mb-5 overflow-hidden rounded-[28px] bg-neutral-900 text-[#eceff4]'>
       <div aria-hidden className='app-footer__glow pointer-events-none absolute inset-0' />
       <div className='relative flex flex-wrap gap-15 px-11 pt-14 pb-8'>
         <div className='min-w-65 flex-[1_1_280px]'>

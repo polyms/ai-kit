@@ -101,11 +101,12 @@ export function GlobalActionFlyout() {
                       if (next === 'vi' || next === 'en') void setLocale(next)
                     }}
                     value={[locale]}
+                    variant='toolbar'
                   >
-                    <Toolbar.Button render={<Toggle className='toggle rounded-full' />} value='vi'>
+                    <Toolbar.Button render={<Toggle rounded variant='toolbar' />} value='vi'>
                       VI
                     </Toolbar.Button>
-                    <Toolbar.Button render={<Toggle className='toggle rounded-full' />} value='en'>
+                    <Toolbar.Button render={<Toggle rounded variant='toolbar' />} value='en'>
                       EN
                     </Toolbar.Button>
                   </ToggleGroup>

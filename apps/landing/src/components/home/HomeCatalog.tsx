@@ -1,8 +1,8 @@
 import { Toggle, ToggleGroup, Toolbar } from '@polyms/ui-kit'
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
-import { listSkillPacks } from '../../lib/skill-pack/skill-pack'
 import { SkillIcon } from '../../lib/skill-icons'
+import { listSkillPacks } from '../../lib/skill-pack/skill-pack'
 import { getSkills } from '../../lib/skills'
 import { defaultSkillsSearch } from '../../lib/skills-search'
 import { m } from '../../paraglide/messages.js'
@@ -23,9 +23,9 @@ export function HomeCatalog() {
   const [group, setGroup] = useState<'engineering' | 'work'>('work')
   const chatSlugs = listSkillPacks().map(pack => pack.name)
   const slugs = FEATURED_SKILL_SLUGS[group]
-  const homeCatalogSkills = slugs.map(slug => skills.find(s => s.slug === slug)).filter(
-    (s): s is NonNullable<typeof s> => s != null
-  )
+  const homeCatalogSkills = slugs
+    .map(slug => skills.find(s => s.slug === slug))
+    .filter((s): s is NonNullable<typeof s> => s != null)
 
   return (
     <section
@@ -50,18 +50,18 @@ export function HomeCatalog() {
               if (next === 'engineering' || next === 'work') setGroup(next)
             }}
             value={[group]}
+            variant='toolbar'
           >
-            <Toggle className='toolbar-button' value='work'>
+            <Toolbar.Button render={<Toggle variant='toolbar' />} value='work'>
               {m.home_catalog_work()}
-            </Toggle>
-            <Toggle className='toolbar-button' value='engineering'>
+            </Toolbar.Button>
+            <Toolbar.Button render={<Toggle variant='toolbar' />} value='engineering'>
               {m.home_catalog_engineering()}
-            </Toggle>
+            </Toolbar.Button>
           </ToggleGroup>
         </Toolbar>
-
       </div>
-      <p className='mb-5 text-sm text-muted'>
+      <p className='mb-5 text-muted text-sm'>
         {group === 'work' ? m.home_catalog_chat_hint() : m.home_catalog_dev_hint()}
       </p>
       <div className='app-catalog-grid'>
@@ -90,15 +90,21 @@ export function HomeCatalog() {
                 {catalogDisplayName(skill.slug, skill.name)}
               </div>
               <div className='text-[14.5px] text-muted leading-relaxed'>{skill.description}</div>
-              <div className='mt-auto pt-5 font-medium text-xs text-muted'>
-                {chatSlugs.some(name => name === skill.slug) ? m.skill_audience_both() : m.skill_audience_dev()}
+              <div className='mt-auto pt-5 font-medium text-muted text-xs'>
+                {chatSlugs.some(name => name === skill.slug)
+                  ? m.skill_audience_both()
+                  : m.skill_audience_dev()}
               </div>
             </Link>
           )
         })}
       </div>
       <div className='mt-7 text-center'>
-        <Link className='inline-flex rounded-full border border-line px-5 py-2.5 font-semibold text-primary-700 no-underline hover:bg-surface' search={defaultSkillsSearch} to='/skills'>
+        <Link
+          className='inline-flex rounded-full border border-line px-5 py-2.5 font-semibold text-primary-700 no-underline hover:bg-surface'
+          search={defaultSkillsSearch}
+          to='/skills'
+        >
           {m.home_catalog_all()} →
         </Link>
       </div>

@@ -108,11 +108,12 @@ export function SkillsSidebar({
               }
             }}
             value={[invocation]}
+            variant='toolbar'
           >
             {INVOCATION_TOGGLE_VALUES.map(value => (
               <Toolbar.Button
                 key={value}
-                render={<Toggle className='toggle w-full justify-center px-1 text-xs' />}
+                render={<Toggle className='w-full justify-center px-1 text-xs' variant='toolbar' />}
                 value={value}
               >
                 {value === 'all'
@@ -150,7 +151,7 @@ export function SkillsSidebar({
       <div className='shrink-0 border-line border-t px-5 py-4'>
         <RouterLink className='flex items-center gap-2 no-underline' to='/'>
           <PolymsWordmark
-            iconClassName='h-6 w-6 text-slate-500'
+            iconClassName='h-6 w-6 text-muted'
             textClassName='font-sans text-[15px] text-fg'
           />
         </RouterLink>

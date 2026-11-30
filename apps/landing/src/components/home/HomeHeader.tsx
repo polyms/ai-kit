@@ -41,7 +41,7 @@ export function HomeHeader() {
     <header className='app-header sticky top-0 z-20 flex items-center justify-between px-10 py-4'>
       <Link className='flex items-center gap-2.5 no-underline' to='/'>
         <PolymsWordmark
-          iconClassName='h-7 w-7 text-slate-500'
+          iconClassName='h-7 w-7 text-muted'
           size='header'
           textClassName='font-sans text-[19px] text-fg'
         />
