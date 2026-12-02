@@ -191,12 +191,12 @@ knowledge_intent_toolchain: Toolchain
 knowledge_intent_design_desc: Seams between stack choices — routing, state, modules.
 knowledge_intent_incident_desc: Deploy/CI symptom → cause → fix → verify.
 knowledge_intent_toolchain_desc: Org-wide setup recipes — formatters, tooling.
-knowledge_intro_body: Pick an article from the list on the left to read it, or filter by intent below.
+knowledge_intro_body: Technical guides for troubleshooting, architecture, and development tooling.
 knowledge_intro_title: Knowledge retrieval for agents
 knowledge_notFound: Knowledge article not found.
-knowledge_resultsCaption: Knowledge search results
+knowledge_resultsCaption: Articles
 knowledge_searchLabel: Search Knowledge by topic or symptom
-knowledge_searchPlaceholder: biome prettier setup
+knowledge_searchPlaceholder: Search by topic or symptom
 knowledge_sub: Incident · design · toolchain — one retrieval model for developer, /dev, /devops, /arch.
 knowledge_title: Knowledge
 
