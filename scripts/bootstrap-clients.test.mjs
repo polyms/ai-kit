@@ -121,6 +121,9 @@ test('installed polish permits implicit selection and resolves shared references
   assert.match(art, /Missing external inspiration alone is not a readiness/)
   assert.match(body, /prompt-recipes\.md/)
   assert.match(body, /A short prompt remains valid/)
+  assert.match(body, /No existing screen, UI edit, mockup or render verification is required/)
+  assert.match(body, /Inline critique can accept a result/)
+  assert.match(craft, /independent reviewer alone do not block execution or acceptance/)
   const recipes = readFileSync(join(dirname(realEntry), 'prompt-recipes.md'), 'utf8')
   for (const name of ['Basic', 'Strong art direction', 'Full design push']) {
     assert.ok(recipes.includes('## ' + name), name)
@@ -131,6 +134,8 @@ test('installed polish permits implicit selection and resolves shared references
   assert.match(preferences, /Only persist confirmed preferences/)
   assert.match(preferences, /Do not require a completed/)
   assert.match(preferences, /Never search for or connect a separate memory/)
+  assert.match(preferences, /relative to the owning app root, then the repository root/)
+  assert.match(preferences, /written records and pointers/)
   assert.match(readFileSync(join(repo, 'skills/dev/SKILL.md'), 'utf8'), /visual-only refinement.*\x60polish\x60/)
   assert.match(readFileSync(join(repo, 'agents/designer.md'), 'utf8'), /belongs to \x60polish\x60/)
 })

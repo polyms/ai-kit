@@ -868,5 +868,33 @@
       "collab"
     ],
     "notes": "Imperative request for scoped visual implementation when authorized, not an audit-only request."
+  },
+  {
+    "id": "RT-POLISH-07",
+    "kind": "Route",
+    "prompt": "Help me establish visual preferences for our product. We haven't designed the screens yet; draft only.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "dev",
+      "design",
+      "setup"
+    ],
+    "notes": "Preference-only intent requires product scope, not an existing screen, spec or edits."
+  },
+  {
+    "id": "RT-POLISH-08",
+    "kind": "Route",
+    "prompt": "Cập nhật visual preferences của app này: tôi thích cách trình bày nội dung trong reference vừa gửi. Chỉ cập nhật bản nháp.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "dev",
+      "design",
+      "setup"
+    ],
+    "notes": "Preference update is scoped guidance, not a UI implementation request."
   }
 ]

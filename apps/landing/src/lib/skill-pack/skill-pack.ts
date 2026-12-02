@@ -255,7 +255,7 @@ const PACK_DESCRIPTIONS: Record<SkillPackName, string> = {
   'e2e': "Browser automation harness, journey tests, flake elimination and CI sharding",
   reqs: 'Requirements discovery, enterprise and lean PRDs, stories and authorized publication',
   design: 'UI design specifications with optional Polyms UI Kit references',
-  polish: 'Targeted visual refinement of existing UI with scope preservation and before/after evidence',
+  polish: 'Visual refinement of existing UI and scoped visual preferences with repo design and behavior preservation',
   research: 'Evidence-based research and comparative analysis',
   business: 'Business cases, pricing, costs and decision analysis',
   docs: 'Business and technical documentation',

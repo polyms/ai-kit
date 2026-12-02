@@ -100,6 +100,8 @@ use `design` for new specifications or a general UI audit, and `dev` for functio
 polish requests remain read-only. An imperative request to polish a named existing screen is an
 implementation request within its visual scope, subject to write permission and project policy;
 do not downgrade it to audit-only because the skill was explicitly selected or rendering failed.
+For establishing or updating visual preferences, use `polish` without requiring an existing UI
+or performing unrelated UI edits. Preferences belong to the consumer project's design guidance.
 An explicitly selected workflow wins.
 
 For authorized implementation or review-and-fix requests with an applicable source review gate,

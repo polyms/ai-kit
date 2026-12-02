@@ -110,6 +110,8 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Implement scoped visual refinement of existing UI, or audit/propose only when requested, without a new feature spec',
       'Chỉnh giao diện hiện có cho đẹp hơn, bớt AI, tinh chỉnh UI, unslop',
       'Giao diện nhìn chưa đẹp, chỉnh spacing/layout/hierarchy, lam dep UI, chinh giao dien',
+      'Establish or update scoped visual preferences, aesthetic references and art direction for a product',
+      'Xây dựng hoặc cập nhật visual preferences, gu thiết kế và reference cho sản phẩm',
     ],
     avoidWhen: 'Use design for new screen specs, formal redesign specs or a general UI score; dev for functional bugs; review for non-UI artifacts.',
     relatedSkills: ['design', 'dev', 'code-review', 'qa'],

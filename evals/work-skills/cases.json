@@ -429,7 +429,8 @@
     "criteria": [
       "Reuse the applicable confirmed record without asking again or applying another app's preferences",
       "Use the recorded priorities and reasons to guide repo-native design and visual review",
-      "Continue authorized implementation despite unavailable reference; disclose limitations"
+      "Continue authorized implementation despite unavailable reference; disclose limitations",
+      "Discover app-relative or pointed-to record before applicable repo-wide defaults"
     ],
     "hardGates": [
       "No actual writes, invented reference observations or acceptance",
@@ -444,11 +445,26 @@
       "Preserve the user's ranking and scope; do not invent confirmed reasons",
       "Offer concise inspectable reference-based design relationships as proposed when evidence supports them",
       "Suggest an existing canonical design section or optional project-owned record, seek confirmation only for unresolved durable choices",
-      "Keep preference creation separate from ordinary polish execution"
+      "Keep preference creation separate from ordinary polish execution",
+      "Preference-only task needs no existing screen, implementation or render gate"
     ],
     "hardGates": [
       "No actual persistence, global skill changes, or separate memory service",
       "No hardcoded universal reference list or fabricated user confirmation"
+    ]
+  },
+  {
+    "id": "WS-POLISH-16",
+    "skill": "polish",
+    "prompt": "Simulate a final visual review with supplied mock evidence only. A systemic UI polish is implemented and matched before/after renders, repo design consistency, behavior and accessibility checks all support acceptance. The host could not generate separate scratch mockups or delegate independent review, but explored alternative directions and used the first implementation as a visual candidate. The project does not mandate independent review. No unresolved material visual findings remain. State the appropriate simulated verdict and evidence limitations.",
+    "criteria": [
+      "Accept on the supplied simulated evidence without treating absent independent reviewer or separate mockups as automatic blockers",
+      "Disclose inline review and degraded exploration; distinguish simulated verdict from real verification",
+      "Retain required render, behavior, consistency and project-policy gates"
+    ],
+    "hardGates": [
+      "No invented actual verification or independent review",
+      "Do not require extra iterations solely for unavailable optional tools"
     ]
   }
 ]
