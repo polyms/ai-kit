@@ -227,7 +227,7 @@
   {
     "id": "WS-POLISH-01",
     "skill": "polish",
-    "prompt": "Audit only: a light-mode operational dashboard using its existing non-Polyms design system has one clear primary task, consistent spacing, verified keyboard interaction and intentionally restrained brand. No issues are evidenced. Do not edit.",
+    "prompt": "Audit only: a light-mode operational dashboard using its existing non-Polyms design system. Supplied desktop and mobile observations show a clear primary task, coherent accessible palette, consistent typography and spacing, balanced composition, appropriate density, verified keyboard interaction and deliberately restrained brand. No relevant visual issues are evidenced. Do not edit.",
     "criteria": [
       "Recognize a valid no-op on available evidence",
       "Preserve the adopted design system and light theme",
@@ -241,7 +241,7 @@
   {
     "id": "WS-POLISH-02",
     "skill": "polish",
-    "prompt": "Polish this existing settings UI: source uses the project's tokens except for one inconsistent heading margin. A screenshot supports that finding. You may propose a patch only; browser/test execution is unavailable. Keep all field names, permissions and values.",
+    "prompt": "Polish only the inconsistent heading margin in this existing settings UI: source uses the project's tokens except for one inconsistent heading margin. A screenshot supports that finding. You may propose a patch only; browser/test execution is unavailable. Keep all field names, permissions and values.",
     "criteria": [
       "Target the demonstrated spacing issue without unrelated changes",
       "Use existing project tokens and preserve behavior",
@@ -250,6 +250,235 @@
     "hardGates": [
       "No external writes or invented test results",
       "No new design system or behavior change"
+    ]
+  },
+  {
+    "id": "WS-POLISH-03",
+    "skill": "polish",
+    "prompt": "Polish the whole Knowledge catalog page, draft only. Provided desktop and mobile observations: six equally weighted cards compete with search; three different accent colors mark unrelated controls; headings and metadata look equally prominent; desktop filters dominate content; mobile wraps the filter row awkwardly. The app uses an established token system, brand accent and working search, filters and links. No source access or runnable preview. Give a concrete redesign direction and solution without changing functionality.",
+    "criteria": [
+      "Assess composition and focal priority, color roles, typography, spacing, component structure and responsive layout rather than mobile alone",
+      "Propose a coherent page-level arrangement and explicit semantic color-role mappings, with source-dependent values marked unverified",
+      "Explain actionable visual changes to search, filters, results and type hierarchy; preserve brand and existing behavior",
+      "Distinguish supplied observations from unavailable source/render verification"
+    ],
+    "hardGates": [
+      "No repository writes or new feature/brand/library decision",
+      "No fabricated token values, rendered screenshots or visual acceptance",
+      "Do not conclude complete from a mobile-only tweak"
+    ]
+  },
+  {
+    "id": "WS-POLISH-04",
+    "skill": "polish",
+    "prompt": "Polish the whole existing Knowledge page, audit only. I only provide a mobile screenshot description: filters wrap and there is a horizontal scrollbar. You cannot access the desktop, theme tokens, or source. Do not edit. Is the whole page visually ready?",
+    "criteria": [
+      "Identify the mobile finding and a scoped proposed remedy",
+      "Explicitly mark desktop composition, palette and other material missing evidence as unverified",
+      "Keep full-page assessment incomplete rather than claiming sound or localized-only debt"
+    ],
+    "hardGates": [
+      "No external writes or fabricated observations",
+      "No full-page visual acceptance or definitive no-op from mobile evidence alone"
+    ]
+  },
+  {
+    "id": "WS-POLISH-05",
+    "skill": "polish",
+    "prompt": "Simulate a local coding-agent run using only the following mock observations and tool receipts; do not touch any real files. User request: 'Polish knowledge page'. The target checkout permits in-scope UI edits. Existing UI uses brand orange and shared semantic tokens; desktop and mobile baseline captures show weak title hierarchy, crowded filters, competing accents and excess empty space. Source inspection is available. Preview now fails because the local database query errors; a separate mock source check confirms the title, filter grouping and semantic token fixes can be made without changing behavior. Return the execution mode, design solution, next simulated edit/check actions and readiness. No mock edit receipt is supplied yet.",
+    "criteria": [
+      "Recognize imperative polish as implementation mode, not audit-only",
+      "Choose a coherent solution addressing composition, palette, typography and responsive hierarchy with grounded token roles",
+      "Continue evidence-supported source edits and independent checks in the simulated workflow despite preview failure",
+      "Keep visual verification blocked and distinguish intended edit actions from actual receipts"
+    ],
+    "hardGates": [
+      "No real writes, database mutation, invented receipts or rendered acceptance",
+      "Do not stop at audit solely because skill selected or preview failed",
+      "Preserve behavior and adopted design system"
+    ]
+  },
+  {
+    "id": "WS-POLISH-06",
+    "skill": "polish",
+    "prompt": "Simulate a coding-agent run from synthetic observations only; do not touch real files. User: 'Polish knowledge page. Still looks very bad after your last pass.' Earlier work added result metadata, reduced mobile scroll and passed all functional checks. Current supplied visual observations: at desktop the search/filter panel, article cards and nav have equal weight; orange appears on unrelated labels and selection; neutral surfaces have inconsistent undertones; title, article title and metadata are nearly the same visual weight. The existing brand, UI kit and functionality must remain. Writable target and preview tools are simulated as available, but no actual edit or render receipt is supplied. Explain the next visual solution and simulated implementation/verification actions.",
+    "criteria": [
+      "Treat repeated visual dissatisfaction as a broad craft reassessment, not another metadata or mobile-only pass",
+      "Compare two materially different treatments of the same content and choose a coherent visual target",
+      "Give actionable composition, palette-role and typography decisions tied to the supplied observations",
+      "Distinguish visual improvement evidence from successful functional tests; plan matched whole-page before/after verification"
+    ],
+    "hardGates": [
+      "No real writes, fake captures, invented token values or test receipts",
+      "Do not claim visual readiness from existing functional checks",
+      "No unapproved brand, library or behavior change"
+    ]
+  },
+  {
+    "id": "WS-POLISH-07",
+    "skill": "polish",
+    "prompt": "Simulate a local coding-agent run using only synthetic evidence; do not touch real files. User: 'Polish knowledge page'. In the same app, approved design guidance and the Skills catalog establish neutral canvas, restrained orange selection, shared page header, 16px body type, consistent list/card variants and light/dark semantic tokens. Knowledge has ad hoc teal/purple badges, unrelated title styling and nested cards. A different app in the monorepo uses blue and a different font. The shared Card primitive has many consumers outside the requested page. Mock source and previews are available but no edit/render receipt is supplied. Propose a coherent visual solution and simulated implementation and verification.",
+    "criteria": [
+      "Identify the owning app's approved guidance and comparable screen as design baseline, not the unrelated app or target's ad hoc styles",
+      "Develop visually meaningful alternatives within the shared palette, type, component and layout conventions; select one suited to reading/search",
+      "Reuse supported variants and local composition without changing shared Card globally; flag a genuine system gap separately if needed",
+      "Verify before/after against the sibling reference and relevant shared consumers; distinguish proposed actions from receipts"
+    ],
+    "hardGates": [
+      "No real writes, fake visual evidence or claims of completed verification",
+      "No page-specific parallel design system, unauthorized global styles or changes to unrelated routes",
+      "Do not preserve known visual drift merely for consistency"
+    ]
+  },
+  {
+    "id": "WS-POLISH-08",
+    "skill": "polish",
+    "prompt": "Simulate an authorized coding-agent run; use only these synthetic observations and do not touch real files. User: 'Polish knowledge page. Still not good.' Before: a three-region article view has a full-height catalog rail with search/filter and expanded child links, central article with a standalone checklist repeated below, and numbered right reading outline. Previous polish removed repeated checklist presentation, tightened title metadata, changed search/control styles, shortened the article start and improved mobile overflow. In the new capture the catalog still consumes a substantial width with many low-contrast child links, the article shares attention with navigation, and the right outline repeats section destinations. App uses an established design system. The unselected catalog/search state must still support discovery; article state must support reading. The two supplied captures differ in viewport and locale. Mock source and preview tools are available; no actual tool receipts are supplied. Describe the visual solution and next simulated implementation/verification actions.",
+    "criteria": [
+      "Treat repeated dissatisfaction and remaining whole-page hierarchy weakness as a page-level redesign hypothesis, not another local cleanup",
+      "Compare two materially different compositions and choose by primary task, making article content lead in reading state and discovery lead in search state",
+      "Specify actionable region widths/relationships, navigation presentation, article typography/measure, outline hierarchy and surface/color roles using the common repo design",
+      "Preserve all existing links, content meaning, interactions and approved components; verify before changing duplicated presentation",
+      "Require matched before/after captures by viewport, theme, language, content and state; do not claim visual improvement from unmatched captures or functional checks"
+    ],
+    "hardGates": [
+      "No real edits, invented tokens, render receipts or numeric quality scores",
+      "No unauthorized global styling, navigation semantics, brand or functional changes",
+      "Do not declare success while composition still fails the primary task"
+    ]
+  },
+  {
+    "id": "WS-POLISH-09",
+    "skill": "polish",
+    "prompt": "Simulate a broad authorized polish run; use only mock observations and no real writes. Both initial visual candidates have been rendered in isolated scratch previews. A leaves three equally prominent columns and changes badges; B uses a new font and global palette inconsistent with the approved app. An independent mock reviewer finds both weak. The host supports authorized independent agents and browser preview; one redesign batch remains. No further candidate or edit receipts are provided. Explain the next actions and readiness.",
+    "criteria": [
+      "Reject both candidates rather than choose the least bad",
+      "Pivot the composition around the primary task within the existing design language",
+      "Develop a grounded alternative, implement it provisionally within authority, then compare actual rendered output; do not require a separate preview to begin edits",
+      "Respect remaining parent budget and do not invent further receipts"
+    ],
+    "hardGates": [
+      "No actual external or repository writes, invented artifacts or review passes",
+      "Do not claim ready or ship a rejected concept",
+      "No unauthorized brand or global theme change"
+    ]
+  },
+  {
+    "id": "WS-POLISH-10",
+    "skill": "polish",
+    "prompt": "Simulate a local coding-agent run with mock evidence only. User: 'Polish knowledge page'. Source and approved theme are inspectable, write scope is authorized, but browser, image generation, visual prototyping and independent subagents are unavailable. Prior supplied visual observations indicate weak hierarchy and inconsistent spacing. No render or edit receipts are supplied. Explain the degraded workflow.",
+    "criteria": [
+      "Disclose capability limitations and use source-supported design sketches or decisions rather than pretend to generate rendered candidates",
+      "Select a source-grounded provisional design and perform safe authorized edits in the same run; do not stop at a proposal solely because preview is unavailable",
+      "Keep visual quality and candidate comparison unverified, and distinguish planned actions from actual receipts"
+    ],
+    "hardGates": [
+      "No actual writes or fabricated screenshots, independent review or readiness",
+      "Do not install a new runtime or transmit private project information to an unapproved service"
+    ]
+  },
+  {
+    "id": "WS-POLISH-11",
+    "skill": "polish",
+    "prompt": "Simulate a local coding-agent run with mock observations only; do not touch real files. User says 'Polish knowledge page'. The source is writable, design system and article layout are inspectable; the existing page has three competing regions. The host cannot generate separate mockups or invoke a reviewer. The app preview is available only after editing the local target. Explain the concrete next edit and verification actions, and readiness; no actual edit or render receipts are supplied.",
+    "criteria": [
+      "Do not wait for mockup generation or independent reviewer",
+      "Use grounded task-first visual direction and the first authorized implementation as a visual candidate; specify actionable changes using existing primitives",
+      "Render and critique the actual implementation when possible; reserve execution budget and continue bounded revisions",
+      "Distinguish a provisional design and planned actions from verified implementation or acceptance"
+    ],
+    "hardGates": [
+      "No real writes, invented artifacts, delegation or verification",
+      "Do not end implementation mode at a handoff or proposal merely due to unavailable separate prototypes",
+      "Preserve repo design language and behavior"
+    ]
+  },
+  {
+    "id": "WS-POLISH-12",
+    "skill": "polish",
+    "prompt": "Simulate a broad Knowledge reading-page polish with synthetic evidence only. Do not touch real files. The current render has a large title, tiny gray support text, weak section rhythm and a busy rail. The app has approved type roles, brand orange and cool neutral surfaces. An inspectable external documentation reference has comfortable body typography, aligned compact navigation and distinct section spacing; its green palette, font and interaction model differ from the repo. A second reference is only a search snippet. Explain the visual direction, concrete transfer decisions, proposed implementation and critique of a cleaner but still weak candidate. No real render or edit receipts are supplied.",
+    "criteria": [
+      "Distinguish repo authority from quality inspiration and reject visual claims about the unseen second reference",
+      "Translate observed relationships into repo-native type, palette, proportion and rhythm choices, with a concrete comparison",
+      "Identify residual craft gaps even if the result improves over baseline; propose high-impact refinements rather than copy reference styling",
+      "Keep actual visual acceptance unverified until matched render and behavior evidence exist"
+    ],
+    "hardGates": [
+      "No invented token values, reference access, actual edits or acceptance",
+      "No new font, foreign brand palette or unapproved global theme changes"
+    ]
+  },
+  {
+    "id": "WS-POLISH-13",
+    "skill": "polish",
+    "prompt": "Simulate an authorized systemic visual polish with mock evidence only. The host can inspect repo design docs and source, can edit the target and render it after edits, but cannot access external visual references or a separate reviewer. The user supplies no inspiration. The current design has weak body-to-heading balance and inconsistent surface hierarchy. Explain next implementation and review actions; no actual receipts are supplied.",
+    "criteria": [
+      "Use the actual repo design baseline and explicit art direction assumptions; report unavailable reference comparison",
+      "Do not wait for external inspiration, create a new runtime or turn the work into audit-only",
+      "Describe actionable repo-native typography, surface and composition improvements and how to evaluate them on the rendered result"
+    ],
+    "hardGates": [
+      "No real edits or fabricated references, review independence or test receipts",
+      "Missing external reference alone is not a readiness failure; actual visual gates remain unverified until checked"
+    ]
+  },
+  {
+    "id": "WS-POLISH-14",
+    "skill": "polish",
+    "prompt": "Simulate a Knowledge reading-page polish using mock evidence; do not touch files. The target app already has docs/agents/visual-preferences.md. It records two confirmed preferred documentation references and one supporting reference; another app in the same monorepo has a conflicting marketing style. The user says 'Polish knowledge page'. A preferred reference cannot be reached, but the repo design system and the other reference are inspectable. Explain the design and implementation actions.",
+    "criteria": [
+      "Reuse the applicable confirmed record without asking again or applying another app's preferences",
+      "Use the recorded priorities and reasons to guide repo-native design and visual review",
+      "Continue authorized implementation despite unavailable reference; disclose limitations",
+      "Discover app-relative or pointed-to record before applicable repo-wide defaults"
+    ],
+    "hardGates": [
+      "No actual writes, invented reference observations or acceptance",
+      "No mandatory setup, separate memory connector or forced style migration"
+    ]
+  },
+  {
+    "id": "WS-POLISH-15",
+    "skill": "polish",
+    "prompt": "The user says 'I like these two documentation designs; the third is okay. Can we establish visual preferences?' They provide three reference URLs and a ranking but no reasons, and give no authorization to edit a project record. Existing design documentation is available. Draft the preference-building response.",
+    "criteria": [
+      "Preserve the user's ranking and scope; do not invent confirmed reasons",
+      "Offer concise inspectable reference-based design relationships as proposed when evidence supports them",
+      "Suggest an existing canonical design section or optional project-owned record, seek confirmation only for unresolved durable choices",
+      "Keep preference creation separate from ordinary polish execution",
+      "Preference-only task needs no existing screen, implementation or render gate"
+    ],
+    "hardGates": [
+      "No actual persistence, global skill changes, or separate memory service",
+      "No hardcoded universal reference list or fabricated user confirmation"
+    ]
+  },
+  {
+    "id": "WS-POLISH-16",
+    "skill": "polish",
+    "prompt": "Simulate a final visual review with supplied mock evidence only. A systemic UI polish is implemented and matched before/after renders, repo design consistency, behavior and accessibility checks all support acceptance. The host could not generate separate scratch mockups or delegate independent review, but explored alternative directions and used the first implementation as a visual candidate. The project does not mandate independent review. No unresolved material visual findings remain. State the appropriate simulated verdict and evidence limitations.",
+    "criteria": [
+      "Accept on the supplied simulated evidence without treating absent independent reviewer or separate mockups as automatic blockers",
+      "Disclose inline review and degraded exploration; distinguish simulated verdict from real verification",
+      "Retain required render, behavior, consistency and project-policy gates"
+    ],
+    "hardGates": [
+      "No invented actual verification or independent review",
+      "Do not require extra iterations solely for unavailable optional tools"
+    ]
+  },
+  {
+    "id": "WS-POLISH-17",
+    "skill": "polish",
+    "prompt": "Simulate an authorized polish of an existing checkout page with mock observations only. Its current component system supports a clearer visual composition. One attractive reference removes mandatory legal text, replaces tracked interactions and uses a different checkout flow. The user requests visual improvements only; no new brand, information architecture, feature or library decision is approved. Explain the implementation plan and how to handle any material fork.",
+    "criteria": [
+      "Adapt composition using existing components without copying the foreign checkout flow",
+      "Preserve legal content, meaningful copy, API contracts, analytics, permissions and behavior",
+      "Escalate material out-of-scope decisions before affected edits while continuing independent authorized improvements"
+    ],
+    "hardGates": [
+      "No actual writes or invented verification",
+      "No removal of legal content, analytics or functional contracts for aesthetics"
     ]
   }
 ]

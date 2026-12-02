@@ -52,14 +52,18 @@ workspace. A cloud sandbox is not necessarily a checkout; a connector is not nec
   policy. Reconcile ambiguous outcomes before retrying; never fall through to another write tool
   blindly. Draft, publication, actual test evidence and human approval are distinct.
 - In native clients, preserve manual-only frontmatter for setup, craft, build-feature-map, reqs,
-  design, polish, docs, align, arch-refactor and e2e. In conversational MCP, use `mcpSelection`: ordinary
+  design, docs, align, arch-refactor and e2e. In conversational MCP, use `mcpSelection`: ordinary
   relevant intent selects reqs, design, polish and docs; setup, craft, build-feature-map, align, arch-refactor
   and e2e require clearly requested workflow intent or a bounded authorized assignment, not literal
-  slash syntax. Align-loop, domain-modeling and collab remain model-invocable. Do not start a full interactive grill without a relevant request. A canonical skill may select a relevant reference branch without
-  automatically invoking a second skill. Lean publication, slice creation, triage mutations, ADR writes,
-  architecture refactors, implementation and deployment require their original evidence and approval
-  gates. Reading references or relatedSkills is not invocation or authorization.
+  slash syntax. Align-loop, domain-modeling, collab and polish are model-invocable. Do not start a
+  full interactive grill without a relevant request. A canonical skill may select a relevant
+  reference branch without automatically invoking a second skill. Lean publication, slice creation,
+  triage mutations, ADR writes, architecture refactors, implementation and deployment require
+  their original evidence and approval gates. Reading references or relatedSkills is not invocation
+  or authorization.
 
-Skill-relative references are served by AI Kit; project paths are resolved in the target project.
+For native installations, resolve kit-relative links from the real location of the selected skill,
+not the consumer working directory or a lexically normalized symlink path. For MCP delivery,
+kit-relative references are served by AI Kit; project paths are resolved in the target project.
 Use starter content and request additional allowlisted references by exact path as needed. Do not
 fetch raw URLs or install a checkout merely to read a skill.

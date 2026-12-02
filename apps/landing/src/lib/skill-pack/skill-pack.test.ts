@@ -466,7 +466,7 @@ describe('consolidated engineering packs', () => {
 describe('portable engineering packs', () => {
   it('separates native invocation from conversational selection for every canonical pack', async () => {
     const manualEngineering = ['setup', 'craft', 'build-feature-map', 'align', 'arch-refactor', 'e2e']
-    const nativeManual = [...manualEngineering, 'reqs', 'design', 'polish', 'docs']
+    const nativeManual = [...manualEngineering, 'reqs', 'design', 'docs']
     for (const pack of listSkillPacks()) {
       const source = readFileSync(join(repoRoot, 'skills', pack.name, 'SKILL.md'), 'utf8')
       const frontmatter = source.split('---')[1] ?? ''
@@ -478,17 +478,18 @@ describe('portable engineering packs', () => {
       const result = await executeGetSkillPack(pack.name, vi.fn<typeof fetch>(), [])
       expect(JSON.parse(result.content[0]!.text), pack.name).toMatchObject(skillInvocationPolicy(pack.name))
     }
-    for (const name of ['reqs', 'design', 'polish', 'docs'] as const) {
+    for (const name of ['reqs', 'design', 'docs'] as const) {
       expect(skillInvocationPolicy(name)).toEqual({ nativeInvocation: 'explicit', mcpSelection: 'intent' })
     }
+    expect(skillInvocationPolicy('polish')).toEqual({ nativeInvocation: 'model', mcpSelection: 'intent' })
     const alias = await executeGetSkillPack('to-prd', vi.fn<typeof fetch>(), [])
     expect(JSON.parse(alias.content[0]!.text)).toMatchObject({ name: 'reqs', nativeInvocation: 'explicit', mcpSelection: 'intent' })
   })
 
-  it('delivers the shared review-fix protocol on demand from both owning packs', async () => {
+  it('delivers the shared review-fix protocol on demand from applicable packs', async () => {
     const path = 'docs/agents/review-fix-protocol.md'
     const source = readFileSync(join(repoRoot, path), 'utf8')
-    for (const name of ['dev', 'code-review'] as const) {
+    for (const name of ['dev', 'code-review', 'polish'] as const) {
       expect(getSkillPack(name)?.files.map(file => file.path)).toContain(path)
       expect(starterPaths(name)).not.toContain(path)
       const fetchFile = vi.fn<typeof fetch>(async () => new Response(source))
@@ -676,11 +677,45 @@ describe('skill intelligence', () => {
     expect('uiKit' in pack).toBe(false)
     expect(starterPaths('polish')).toEqual([
       'skills/polish/SKILL.md', WORK_ARTIFACT_STANDARD, CONTEXT_PROTOCOL, PORTABLE_SKILL_STANDARD,
+      'skills/polish/visual-craft.md',
     ])
     const fetchFile = vi.fn<typeof fetch>(async () => new Response('# Polish'))
     const result = await executeGetSkillPack('polish', fetchFile, starterPaths('polish'))
     expect(result.isError).toBeUndefined()
     expect(fetchFile.mock.calls.map(call => call[0]).sort()).toEqual(starterPaths('polish').map(skillPackRawUrl).sort())
+  })
+
+  it('retrieves art direction on demand without loading it for narrow polish', async () => {
+    const path = 'skills/polish/art-direction.md'
+    const source = readFileSync(join(repoRoot, path), 'utf8')
+    expect(getSkillPack('polish')?.files.map(file => file.path)).toContain(path)
+    expect(starterPaths('polish')).not.toContain(path)
+    const fetchFile = vi.fn<typeof fetch>(async () => new Response(source))
+    const result = await executeGetSkillPack('polish', fetchFile, [path])
+    expect(result.isError).toBeUndefined()
+    expect(fetchFile.mock.calls.map(call => call[0])).toEqual([skillPackRawUrl(path)])
+  })
+
+  it('retrieves optional polish prompt recipes on demand', async () => {
+    const path = 'skills/polish/prompt-recipes.md'
+    const source = readFileSync(join(repoRoot, path), 'utf8')
+    expect(getSkillPack('polish')?.files.map(file => file.path)).toContain(path)
+    expect(starterPaths('polish')).not.toContain(path)
+    const fetchFile = vi.fn<typeof fetch>(async () => new Response(source))
+    const result = await executeGetSkillPack('polish', fetchFile, [path])
+    expect(result.isError).toBeUndefined()
+    expect(fetchFile.mock.calls.map(call => call[0])).toEqual([skillPackRawUrl(path)])
+  })
+
+  it('retrieves consumer visual preference guidance without extending the starter', async () => {
+    const path = 'skills/polish/visual-preferences.md'
+    const source = readFileSync(join(repoRoot, path), 'utf8')
+    expect(getSkillPack('polish')?.files.map(file => file.path)).toContain(path)
+    expect(starterPaths('polish')).not.toContain(path)
+    const fetchFile = vi.fn<typeof fetch>(async () => new Response(source))
+    const result = await executeGetSkillPack('polish', fetchFile, [path])
+    expect(result.isError).toBeUndefined()
+    expect(fetchFile.mock.calls.map(call => call[0])).toEqual([skillPackRawUrl(path)])
   })
 
   it('keeps routing evaluation fixtures valid and covers every published pack', () => {

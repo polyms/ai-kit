@@ -17,8 +17,12 @@ Match the user's session language. Prefer ambient IDE/user-rule tone. If
 
 ## When Invoked
 
-1. **Read the design skill** at `skills/design/SKILL.md` (or `~/.cursor/skills/design/SKILL.md`
-   when linked) and follow its **Quick Router** and workflows.
+1. **Route first:** targeted refinement of an existing interface belongs to `polish`; read that skill
+   for an explicitly delegated polish assessment, preserve the assigned mode, and return findings
+   to the parent. Do not generate a design spec or implement under a read-only assignment.
+   For polish assessments, stop after the assigned polish output; do not continue the spec steps.
+   For specification or general audit requests, **read the design skill** at `skills/design/SKILL.md`
+   (or `~/.cursor/skills/design/SKILL.md` when linked) and follow its **Quick Router** and workflows.
 2. **Audit-only** (`audit UI` / `chấm UI` / `score this screen` / `anti-slop audit`): deliver §E
    punch list per the skill → **stop** (do not draft a spec). Optional `## Next Step` → `/design`
    redesign only if critical tells remain.
