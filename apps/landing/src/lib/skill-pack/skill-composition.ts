@@ -254,6 +254,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
       { key: 'target', importance: 'required', description: 'Existing screen, source, screenshot or reachable preview.' },
       { key: 'intent', importance: 'required', description: 'Requested visual refinement, execution mode and permitted scope; imperative polish requests implementation when authorized.' },
       { key: 'brand-system', importance: 'recommended', description: 'Owning app design guidance, shared tokens/components, comparable screens, identity, behavior and constraints; discover from the repo where available.' },
+      { key: 'visual-preferences', importance: 'optional', description: 'Scoped user-confirmed visual taste, preferred/supporting/avoid references and desired character; reuse target-project records or supplied context without requiring setup.' },
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
     produces: ['review-findings', 'change-receipt', 'evidence'],

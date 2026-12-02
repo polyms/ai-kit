@@ -70,6 +70,7 @@ export const WORK_SKILL_PATHS = {
     'skills/polish/visual-craft.md',
     'skills/polish/art-direction.md',
     'skills/polish/prompt-recipes.md',
+    'skills/polish/visual-preferences.md',
   ],
   research: [
     'skills/research/SKILL.md',

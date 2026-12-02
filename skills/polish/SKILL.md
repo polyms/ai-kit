@@ -12,8 +12,9 @@ description: >-
 Make the interface visibly better, not merely cleaner in code. For broad requests, **design
 before building; judge the rendered design before accepting it**. For a narrow fix, skip
 unnecessary exploration. Preserve the design system, not a weak page composition.
-Optional user-facing [prompt recipes](prompt-recipes.md) express the desired design ambition.
-A short prompt remains valid; infer depth from the actual visual debt, not prompt length.
+Reuse the user's established visual preferences for the owning product; see
+[building visual preferences](visual-preferences.md). Optional [prompt recipes](prompt-recipes.md)
+express ambition, not a fixed aesthetic. A short prompt remains valid; infer depth from the debt.
 
 **Mode:** An imperative request to polish an existing screen asks for implementation in an
 authorized writable workspace. Check target, permissions and project policy. Explicit audit-only,
@@ -25,7 +26,9 @@ Apply the [portable skill standard](../../docs/agents/portable-skills.md) and ex
 Codex/Copilot use [client compatibility](../../docs/agents/client-compatibility.md). Load
 [visual craft](visual-craft.md) for broad or repeated polish; MCP starter includes it. For systemic
 or repeated visual debt also read [art direction](art-direction.md); MCP request the exact path
-`skills/polish/art-direction.md` if not loaded. Keep narrow fixes lightweight.
+`skills/polish/art-direction.md` if not loaded. For preference discovery, creation or updates,
+read `skills/polish/visual-preferences.md` from the same pack (native: adjacent file).
+Keep narrow fixes lightweight.
 Use the host's available visual tools and authorized delegation. Do not require a vendor,
 install a new runtime or transmit private project data to an unapproved service.
 
@@ -36,6 +39,11 @@ content states. Read relevant source, actual shared tokens, component APIs, proj
 and comparable pages in the owning app. Identify the primary task, brand, layout conventions,
 and what must stay: routes, data, permissions, content meaning, controls, accessibility and behavior.
 A local request needs only relevant context; do not audit or edit unrelated pages.
+Discover applicable visual preferences in the target project's existing design guidance or
+`docs/agents/visual-preferences.md` (optional, not AI Kit storage). Reuse supplied preferences and
+available native conversation context; respect their scope and confirmation status. Do not ask
+again or require setup. If preferences are absent, infer a provisional direction from the repo
+and continue; offer to establish preferences when useful, without blocking implementation.
 
 Determine depth using the craft guide:
 - Sound: an evidenced no-op is valid.
@@ -50,8 +58,9 @@ rendered acceptance or silently switch to audit-only. Missing source or authorit
 
 ## 2. Design: explore, critique, select
 
-For systemic debt, inspect a strong task-comparable quality reference when available, in addition
-to the repo design baseline. Use art direction to translate its visual relationships into the
+For systemic debt, prioritize task-relevant user-approved preferences and inspect a strong
+comparable quality reference when available, in addition to the repo design baseline.
+Use art direction to translate its visual relationships into the
 repo's actual tokens and patterns. Record the source, what to borrow and what not to borrow.
 Explore two materially different visual directions for the same task and repo design language.
 Use actual visual candidates when feasible: rendered scratch prototypes
@@ -132,13 +141,16 @@ decision. Missing evidence blocks affected readiness, not independent safe work.
 
 Report the mode, depth, chosen visual target and whether provisional; link available candidates
 and matched renders; list actual changes, repo and quality references, transferred design decisions,
-remaining quality gaps, reviewer mode, visual verdict, functional checks
+remaining quality gaps, applicable preference source, reviewer mode, visual verdict, functional checks
 and unresolved issues. Keep the report concise. A no-op requires adequate evidence. A broad
 implementation cannot be ready without the required visual comparison and quality verdict,
 repo consistency and functional gates. If only a sketch or source evidence was possible, report
 the affected visual gates unverified. In implementation mode report actual edited files or the
 specific blocker to all edits, not merely a plan. Never fabricate artifacts, screenshots, delegation,
 tests or acceptance. No arbitrary quality scores.
+When feedback reveals a reusable taste preference, distinguish it from a one-off page decision.
+Offer a concise preference update if useful; persist only confirmed preferences with authorized
+writes to the target project's chosen record, never to the kit or a separate memory service.
 
 ## Provenance
 

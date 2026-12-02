@@ -13,6 +13,9 @@ Keep three roles distinct:
 - **Quality reference:** an exemplar of specific visual relationships that serve a comparable
   task. It can be a strong internal screen, supplied design, or a public interface.
 
+Start with applicable user-approved [visual preferences](visual-preferences.md), including
+preferred, supporting and avoid references. Reuse the recorded reasons, not just brand names.
+Preferences are scoped inspiration, not authority to replace the repo design system.
 Prefer one or two inspectable references with similar content type, interaction demands, density,
 viewport and audience. An article page needs readable prose and navigation, not an impressive
 marketing hero. Prefer real product views with representative data over decorative mockups.
@@ -67,7 +70,8 @@ palette relationships and character, then inspect affected details and states. A
 inspect the overall hierarchy. Check actual contrast separately; a squint test is a diagnostic,
 not an accessibility test.
 
-For each material gap, state the visible region, what the reference handles better or differently,
+For each material gap, state the visible region, whether it matches the user's scoped visual
+preferences, what the reference handles better or differently,
 why the difference matters for this task, and the concrete repo-native correction. Identify
 intentional differences that serve the product. Do not mistake similarity to the reference,
 mere improvement over the baseline, or a passing functional test for high visual quality.

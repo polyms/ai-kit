@@ -3,7 +3,9 @@
 These optional companion prompts communicate how ambitious the user wants a visual improvement
 to be. They use the same [polish workflow](SKILL.md), not different skills or execution modes.
 Replace `[target]` with the actual page, view, component, route or preview URL. Add specific
-requirements or a reference only when useful.
+requirements or a reference only when useful. For recurring aesthetic choices, establish
+[visual preferences](visual-preferences.md) once in the target project instead of repeating
+site lists or style instructions in each prompt.
 
 | Recipe | Choose when |
 | --- | --- |
@@ -43,8 +45,9 @@ Aim for a substantial improvement in visual quality. Reimagine the page composit
 necessary, with particular attention to color harmony, typography, visual hierarchy,
 proportions, spacing, readability, and product character.
 
-Study high-quality interfaces with similar purposes. Adapt their design principles to the
-repository's existing visual language, brand, tokens, and components.
+Use my established visual preferences when available. Study high-quality interfaces with similar
+purposes as needed. Adapt their design principles to the repository's existing visual language,
+brand, tokens, and components.
 
 Do not treat the current layout as a constraint. Be creative and ambitious while preserving
 existing functionality and design consistency.
