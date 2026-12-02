@@ -31,7 +31,8 @@ bounded draft or blocked handoff for unavailable actions.
 For native clients use the installed skill source directory for the protocol link. For MCP,
 request its exact path from the code-review pack. If required methodology is inaccessible,
 report the missing reference and incomplete gate; never substitute a one-pass review for the
-requested loop and mark it ready. Do not run setup merely to enter this mode; load dev only when a fix is required.
+requested loop and mark it ready. Do not run setup merely to enter this mode; load `dev` only
+when a fix is required.
 
 Three-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
@@ -194,10 +195,9 @@ severity** (e.g. `Standards: 1🔴 2🟡 · Spec: 0 · Simplify: 3💭`), and th
 _within each axis_ (if any), stated as a plain sentence — not a re-paste of the
 sub-agent's shorthand. Don't pick a single winner across axes. Then run **6. Handoff**.
 
-**Completion criterion:** Each run axis under its heading (`## Spec` states **no spec
-available** when skipped); every finding rewritten as a full sentence in the requested/project language with no
-bare jargon tags; every finding tagged; severity legend stated once; per-axis totals by
-severity and worst issue stated in prose. Step 6 has run.
+**Completion criterion:** Intermediate findings have axis, evidence, severity and coverage gaps;
+final user reports also include the headings, plain-language findings, legend and per-axis
+totals above. Continue to step 6 without stopping an authorized loop.
 
 ### 6. Handoff
 
@@ -205,17 +205,19 @@ Severity cues are when/why (not a pasteable menu). Review-only does not authoriz
 comments, approvals or merge. A clean review is a finding, not a merge instruction; if the user
 requests fixes, preserve the verified diff/ref and continue the Review-Fix Protocol selected
 before step 1, loading `dev` for necessary fixes and including verification even if the first review is clean.
-Return findings to an existing parent loop instead of starting a nested loop. Intermediate handoffs are internal;
+Return findings to an
+existing parent loop instead of starting a nested loop. Intermediate handoffs are internal;
 do not return control to the user between authorized iterations. The final report ends with
-`## Next Step` (CONTEXT.md **Handoff**) — prefer **exactly one** `→ /skill`. A summary
-without this block is an unfinished review.
+`## Next Step` (CONTEXT.md **Handoff**) — prefer **exactly one** useful next action.
+For a completed loop, use the protocol's readiness status rather than recommending another review.
 
 | Next step | When                                                                                                   |
 | --------- | ------------------------------------------------------------------------------------------------------ |
-| `/dev`    | 🔴 in the code or Simplify cuts — name the fix or delete-list. No open 🔴 — report review result; verify remaining ship gates and merge only when separately authorized |
-| `/reqs`   | Spec is wrong (not the code) — update the issue before coding further                                  |
+| `/dev`    | Confirmed actionable in-scope source findings — fix within the authorized loop, or recommend fixes in review-only mode. Readiness also requires applicable verification. |
+| `/reqs`   | Material spec gap — escalate the decision; do not update an issue without separate authority. |
 
-🟡 suggestions and 💭 nits stay in the report body. They do not add a third arrow.
+🟡 actionable in-scope suggestions also enter the authorized fix loop. Optional nits stay in the
+report body; they do not add another handoff.
 
 Blocker in the code:
 
