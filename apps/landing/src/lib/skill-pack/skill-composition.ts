@@ -96,12 +96,12 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
   },
   'code-review': {
     context: [
-      { key: 'review-target', importance: 'required', description: 'Exact repository, comparison/base and head revision or supplied source diff.' },
+      { key: 'review-target', importance: 'required', description: 'Exact repository, comparison/base and head revision or supplied source diff; review-only or authorized review-and-fix mode.' },
       { key: 'source-spec', importance: 'recommended', description: 'Originating approved requirement or issue and applicable coding standards; explicit gaps.' },
     ],
     accepts: ['context', 'evidence', 'requirements', 'work-item', 'change-receipt', 'decision'],
     produces: ['review-findings'],
-    readyWhen: 'Standards, Spec and Simplify findings remain independent and evidence-grounded; missing specification or partial diff and merge blockers are explicit.',
+    readyWhen: 'Standards, Spec and Simplify findings remain distinct and evidence-grounded; missing specification, partial diff and blockers are explicit. For authorized review-and-fix, follow the shared protocol until fresh final review and matching required verification pass or a bounded stop is reported.',
   },
   'align': {
     context: [{ key: 'decision-goal', importance: 'required', description: 'Requested outcome, target project/revision, approved scope and relevant evidence.' }],

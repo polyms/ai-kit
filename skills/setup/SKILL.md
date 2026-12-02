@@ -320,7 +320,8 @@ Author or repair areas with `/build-feature-map`.
 
 Idea → `/align` → `/reqs` → `/task` → `/design` → `/dev` → `/code-review`; raw issues via `/track`
 (triage). Specs in [path]; glossary in `CONTEXT.md`. Load AI Kit methodology through the host's
-installed skills or MCP, not relative paths in this target project. `qa` owns functional verification; `e2e` owns browser automation; `collab` prepares feature packets.
+installed skills or MCP, not relative paths in this target project. `qa` owns functional verification;
+`e2e` owns browser automation; `collab` prepares feature packets.
 For an authorized review-and-fix request, load the Review-Fix Protocol from the installed `code-review`
 skill or its MCP pack before reviewing. Review-only stays read-only; merge and deploy require separate
 authority. Do not copy shared protocol files into the target project.

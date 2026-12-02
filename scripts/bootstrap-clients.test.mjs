@@ -533,6 +533,8 @@ test('review and fix activates before the first review, without bypassing small-
   assert.match(review, /Both branches continue to steps 2–3/)
   assert.match(review, /including verification even if the first review is clean/)
   assert.match(review, /Delegated reviewer inside a loop: return findings only/)
+  assert.match(review, /return a compact finding ledger to the\s+coordinator/)
+  assert.match(review, /Intermediate findings returned to the coordinator without a user stop/)
   assert.match(read('skills/setup/SKILL.md'), /Review-Fix Protocol from the installed/)
   assert.match(read('scripts/bootstrap-clients.mjs'), /Resolve relative kit links from the real source file/)
 })

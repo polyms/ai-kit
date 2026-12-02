@@ -31,7 +31,7 @@ bounded draft or blocked handoff for unavailable actions.
 For native clients use the installed skill source directory for the protocol link. For MCP,
 request its exact path from the code-review pack. If required methodology is inaccessible,
 report the missing reference and incomplete gate; never substitute a one-pass review for the
-requested loop and mark it ready. No extra skill or project setup is needed to enter this mode.
+requested loop and mark it ready. Do not run setup merely to enter this mode; load dev only when a fix is required.
 
 Three-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
@@ -106,10 +106,9 @@ Collect anything in the repo that documents how code should be written:
 
 On top of repo docs, the Standards axis always carries the **smell baseline** in
 [standards-baseline.md](standards-baseline.md) — paste it in full into the Standards
-sub-agent prompt; the sub-agent has no other access to it.
+sub-agent prompt if the reviewer cannot read the reference directly; use it in inline review too.
 
-**Completion criterion:** Standards-source file list assembled; smell baseline ready to
-paste.
+**Completion criterion:** Standards sources identified and smell baseline available to the reviewer.
 
 ### 4. Review the three axes
 
@@ -124,8 +123,8 @@ Always include Standards and Simplify. Include Spec when a spec source exists.
 **Standards sub-agent prompt** — include:
 
 - The full diff command and commit list.
-- The list of standards-source files found in step 3, **plus the smell baseline pasted in
-  full**.
+- The standards sources from step 3 and the smell baseline (actual content or verified readable
+  references).
 - Brief: "Report — per file/hunk where relevant — (a) every place the diff violates a
   documented standard: cite the standard (file + rule); and (b) any baseline smell you
   spot: name it and quote the hunk. Distinguish hard violations from judgement calls —
@@ -145,20 +144,25 @@ Always include Standards and Simplify. Include Spec when a spec source exists.
 **Simplify sub-agent prompt** — include:
 
 - The full diff command and commit list.
-- The **simplify baseline pasted in full** from [simplify-baseline.md](simplify-baseline.md).
+- The [simplify baseline](simplify-baseline.md), as actual content or a verified readable reference.
 - Brief: "Hunt over-engineering only. One tagged line per finding
   (`delete:` / `stdlib:` / `native:` / `yagni:` / `shrink:`). End with
   `net: -N lines possible.` or `Lean already. Ship.` Do not use Fowler smell names, do
   not judge spec fidelity, do not apply fixes. Under 400 words."
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+If the spec is missing, skip that axis and note this in the findings and final report.
 Simplify still runs.
 
 **Completion criterion:** Standards + Simplify completed independently; Spec completed when available or skipped with explicit reason; disclose when delegation is unavailable.
 
 ### 5. Aggregate
 
-Present each run axis under `## Standards`, `## Spec`, and `## Simplify` headings
+In a delegated review or intermediate review-fix pass, return a compact finding ledger to the
+coordinator, not a final user handoff. Keep axes distinct and include evidence, severity and
+spec/coverage gaps. The coordinator owns verification, fix batches and the final readiness report.
+
+For a standalone or final user-facing review, present each run axis under `## Standards`,
+`## Spec`, and `## Simplify` headings
 (`## Spec` states **no spec available** when that axis was skipped). Do **not** merge or
 rerank findings across axes.
 
@@ -200,8 +204,8 @@ severity and worst issue stated in prose. Step 6 has run.
 Severity cues are when/why (not a pasteable menu). Review-only does not authorize fixes, PR
 comments, approvals or merge. A clean review is a finding, not a merge instruction; if the user
 requests fixes, preserve the verified diff/ref and continue the Review-Fix Protocol selected
-before step 1 with `dev`, including verification even if the first review is clean. Return findings to an
-existing parent loop instead of starting a nested loop. Intermediate handoffs are internal;
+before step 1, loading `dev` for necessary fixes and including verification even if the first review is clean.
+Return findings to an existing parent loop instead of starting a nested loop. Intermediate handoffs are internal;
 do not return control to the user between authorized iterations. The final report ends with
 `## Next Step` (CONTEXT.md **Handoff**) — prefer **exactly one** `→ /skill`. A summary
 without this block is an unfinished review.
@@ -235,8 +239,9 @@ Two arrows only when fix vs product-gap is a real fork:
 → /dev — after the issue is corrected, implement the missing export
 ```
 
-**Completion criterion:** Report includes `## Next Step` with one preferred skill (two max
-with when/why when the fix-vs-product-gap fork is real).
+**Completion criterion:** Intermediate findings returned to the coordinator without a user stop,
+or the final report includes `## Next Step` with one preferred action (two max for a real
+fix-vs-product-gap fork). Readiness and separate merge/deploy authority follow the protocol.
 
 ## Why three axes
 
