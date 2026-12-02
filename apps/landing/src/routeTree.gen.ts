@@ -14,9 +14,12 @@ import { Route as KnowledgeRouteRouteImport } from './routes/knowledge/route'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as OpsRouteRouteImport } from './routes/ops/route'
 import { Route as QuickStartRouteImport } from './routes/quick-start'
+import { Route as SdkRouteImport } from './routes/sdk'
 import { Route as SkillsRouteRouteImport } from './routes/skills/route'
 import { Route as DotwellKnownOauthAuthorizationServerRouteImport } from './routes/[.]well-known.oauth-authorization-server'
 import { Route as DotwellKnownOauthProtectedResourceRouteImport } from './routes/[.]well-known.oauth-protected-resource'
+import { Route as ApiSkillsRouteImport } from './routes/api/skills'
+import { Route as ExamplesTeamInvitationRouteImport } from './routes/examples/team-invitation'
 import { Route as KnowledgeIndexRouteImport } from './routes/knowledge/index'
 import { Route as KnowledgeIdRouteImport } from './routes/knowledge/$id'
 import { Route as OpsIndexRouteImport } from './routes/ops/index'
@@ -55,6 +58,11 @@ const QuickStartRoute = QuickStartRouteImport.update({
   path: '/quick-start',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SdkRoute = SdkRouteImport.update({
+  id: '/sdk',
+  path: '/sdk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SkillsRouteRoute = SkillsRouteRouteImport.update({
   id: '/skills',
   path: '/skills',
@@ -72,6 +80,16 @@ const DotwellKnownOauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiSkillsRoute = ApiSkillsRouteImport.update({
+  id: '/api/skills',
+  path: '/api/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamplesTeamInvitationRoute = ExamplesTeamInvitationRouteImport.update({
+  id: '/examples/team-invitation',
+  path: '/examples/team-invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KnowledgeIndexRoute = KnowledgeIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -141,8 +159,11 @@ export interface FileRoutesByFullPath {
   '/skills': typeof SkillsRouteRouteWithChildren
   '/mcp': typeof McpRoute
   '/quick-start': typeof QuickStartRoute
+  '/sdk': typeof SdkRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
+  '/api/skills': typeof ApiSkillsRoute
+  '/examples/team-invitation': typeof ExamplesTeamInvitationRoute
   '/knowledge/$id': typeof KnowledgeIdRoute
   '/ops/login': typeof OpsLoginRoute
   '/skills/$slug': typeof SkillsSlugRoute
@@ -160,8 +181,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mcp': typeof McpRoute
   '/quick-start': typeof QuickStartRoute
+  '/sdk': typeof SdkRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
+  '/api/skills': typeof ApiSkillsRoute
+  '/examples/team-invitation': typeof ExamplesTeamInvitationRoute
   '/knowledge/$id': typeof KnowledgeIdRoute
   '/ops/login': typeof OpsLoginRoute
   '/skills/$slug': typeof SkillsSlugRoute
@@ -183,8 +207,11 @@ export interface FileRoutesById {
   '/skills': typeof SkillsRouteRouteWithChildren
   '/mcp': typeof McpRoute
   '/quick-start': typeof QuickStartRoute
+  '/sdk': typeof SdkRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
+  '/api/skills': typeof ApiSkillsRoute
+  '/examples/team-invitation': typeof ExamplesTeamInvitationRoute
   '/knowledge/$id': typeof KnowledgeIdRoute
   '/ops/login': typeof OpsLoginRoute
   '/skills/$slug': typeof SkillsSlugRoute
@@ -207,8 +234,11 @@ export interface FileRouteTypes {
     | '/skills'
     | '/mcp'
     | '/quick-start'
+    | '/sdk'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/oauth-protected-resource'
+    | '/api/skills'
+    | '/examples/team-invitation'
     | '/knowledge/$id'
     | '/ops/login'
     | '/skills/$slug'
@@ -226,8 +256,11 @@ export interface FileRouteTypes {
     | '/'
     | '/mcp'
     | '/quick-start'
+    | '/sdk'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/oauth-protected-resource'
+    | '/api/skills'
+    | '/examples/team-invitation'
     | '/knowledge/$id'
     | '/ops/login'
     | '/skills/$slug'
@@ -248,8 +281,11 @@ export interface FileRouteTypes {
     | '/skills'
     | '/mcp'
     | '/quick-start'
+    | '/sdk'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/oauth-protected-resource'
+    | '/api/skills'
+    | '/examples/team-invitation'
     | '/knowledge/$id'
     | '/ops/login'
     | '/skills/$slug'
@@ -271,8 +307,11 @@ export interface RootRouteChildren {
   SkillsRouteRoute: typeof SkillsRouteRouteWithChildren
   McpRoute: typeof McpRoute
   QuickStartRoute: typeof QuickStartRoute
+  SdkRoute: typeof SdkRoute
   DotwellKnownOauthAuthorizationServerRoute: typeof DotwellKnownOauthAuthorizationServerRoute
   DotwellKnownOauthProtectedResourceRoute: typeof DotwellKnownOauthProtectedResourceRouteWithChildren
+  ApiSkillsRoute: typeof ApiSkillsRoute
+  ExamplesTeamInvitationRoute: typeof ExamplesTeamInvitationRoute
   ApiOpsAuthCallbackRoute: typeof ApiOpsAuthCallbackRoute
   ApiOpsAuthLoginRoute: typeof ApiOpsAuthLoginRoute
   ApiOpsAuthLogoutRoute: typeof ApiOpsAuthLogoutRoute
@@ -315,6 +354,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuickStartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sdk': {
+      id: '/sdk'
+      path: '/sdk'
+      fullPath: '/sdk'
+      preLoaderRoute: typeof SdkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/skills': {
       id: '/skills'
       path: '/skills'
@@ -334,6 +380,20 @@ declare module '@tanstack/react-router' {
       path: '/.well-known/oauth-protected-resource'
       fullPath: '/.well-known/oauth-protected-resource'
       preLoaderRoute: typeof DotwellKnownOauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/skills': {
+      id: '/api/skills'
+      path: '/api/skills'
+      fullPath: '/api/skills'
+      preLoaderRoute: typeof ApiSkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/examples/team-invitation': {
+      id: '/examples/team-invitation'
+      path: '/examples/team-invitation'
+      fullPath: '/examples/team-invitation'
+      preLoaderRoute: typeof ExamplesTeamInvitationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/knowledge/': {
@@ -491,10 +551,13 @@ const rootRouteChildren: RootRouteChildren = {
   SkillsRouteRoute: SkillsRouteRouteWithChildren,
   McpRoute: McpRoute,
   QuickStartRoute: QuickStartRoute,
+  SdkRoute: SdkRoute,
   DotwellKnownOauthAuthorizationServerRoute:
     DotwellKnownOauthAuthorizationServerRoute,
   DotwellKnownOauthProtectedResourceRoute:
     DotwellKnownOauthProtectedResourceRouteWithChildren,
+  ApiSkillsRoute: ApiSkillsRoute,
+  ExamplesTeamInvitationRoute: ExamplesTeamInvitationRoute,
   ApiOpsAuthCallbackRoute: ApiOpsAuthCallbackRoute,
   ApiOpsAuthLoginRoute: ApiOpsAuthLoginRoute,
   ApiOpsAuthLogoutRoute: ApiOpsAuthLogoutRoute,
