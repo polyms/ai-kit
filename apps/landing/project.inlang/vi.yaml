@@ -192,12 +192,12 @@ knowledge_intent_toolchain: Công cụ
 knowledge_intent_design_desc: Seam giữa các lựa chọn stack — routing, state, module hoá.
 knowledge_intent_incident_desc: Triệu chứng deploy/CI → nguyên nhân → cách sửa → xác minh.
 knowledge_intent_toolchain_desc: Công thức thiết lập dùng chung toàn tổ chức — formatter, tooling.
-knowledge_intro_body: Chọn một tài liệu ở danh sách bên trái để xem chi tiết, hoặc lọc theo mục đích bên dưới.
+knowledge_intro_body: Tài liệu kỹ thuật về xử lý sự cố, thiết kế hệ thống và công cụ phát triển.
 knowledge_intro_title: Tra cứu tri thức cho agent
 knowledge_notFound: Không tìm thấy bài Knowledge.
-knowledge_resultsCaption: Kết quả tìm Knowledge
+knowledge_resultsCaption: Tài liệu
 knowledge_searchLabel: Tìm Knowledge theo chủ đề hoặc triệu chứng
-knowledge_searchPlaceholder: biome prettier setup
+knowledge_searchPlaceholder: Tìm theo chủ đề hoặc triệu chứng
 knowledge_sub: Sự cố · thiết kế · công cụ — một mô hình truy xuất chung cho lập trình viên, /dev, /devops, /arch.
 knowledge_title: Knowledge
 
