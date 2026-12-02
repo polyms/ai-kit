@@ -91,6 +91,19 @@ resolved from approved evidence, ask before implementing the affected work. Expl
 `/reqs`, `/design`, or `/dev` selects the workflow, not additional authority. Specs on issue tracker;
 glossary in `CONTEXT.md`.
 
+For targeted visual refinement of an existing UI, select `polish` by intent (or explicit invocation)
+without requiring a new spec or feature pipeline. Establish the owning app's design baseline from
+approved guidance, shared tokens/components and relevant sibling screens. Preserve the adopted
+design system, common visual language and behavior; for systemic visual debt, recompose the
+requested page around its primary task instead of preserving a weak existing layout;
+use `design` for new specifications or a general UI audit, and `dev` for functional fixes. Read-only
+polish requests remain read-only. An imperative request to polish a named existing screen is an
+implementation request within its visual scope, subject to write permission and project policy;
+do not downgrade it to audit-only because the skill was explicitly selected or rendering failed.
+For establishing or updating visual preferences, use `polish` without requiring an existing UI
+or performing unrelated UI edits. Preferences belong to the consumer project's design guidance.
+An explicitly selected workflow wins.
+
 For authorized implementation or review-and-fix requests with an applicable source review gate,
 follow [Review-Fix Protocol](docs/agents/review-fix-protocol.md). The host repeats review, fixes
 and verification within the authorized scope until ready or a bounded stop condition is reached.

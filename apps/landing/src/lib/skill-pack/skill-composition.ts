@@ -251,13 +251,14 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
   },
   polish: {
     context: [
-      { key: 'target', importance: 'required', description: 'Existing screen, source, screenshot or reachable preview.' },
-      { key: 'intent', importance: 'required', description: 'Requested visual refinement and permitted scope.' },
-      { key: 'brand-system', importance: 'recommended', description: 'Existing identity, visual system, behavior and constraints.' },
+      { key: 'target', importance: 'required', description: 'Existing UI target for refinement, or product/app/page-family scope for preference-only guidance; no existing screen needed for preferences.' },
+      { key: 'intent', importance: 'required', description: 'Requested visual refinement or preference-building outcome, execution mode and permitted scope; imperative UI polish requests implementation when authorized.' },
+      { key: 'brand-system', importance: 'recommended', description: 'Owning app design guidance, shared tokens/components, comparable screens, identity, behavior and constraints; discover from the repo where available.' },
+      { key: 'visual-preferences', importance: 'optional', description: 'Scoped user-confirmed visual taste, preferred/supporting/avoid references and desired character; reuse target-project records or supplied context without requiring setup.' },
     ],
     accepts: ['context', 'ui-spec', 'review-findings', 'evidence'],
-    produces: ['review-findings', 'change-receipt', 'evidence'],
-    readyWhen: 'A scoped audit or authorized refinement is delivered; for edits, applicable visual and behavioral checks pass or readiness is explicitly blocked.',
+    produces: ['context', 'document', 'review-findings', 'change-receipt', 'evidence'],
+    readyWhen: 'Preference-only work delivers the scoped draft or authorized, verified record update; no UI or render gate. Systemic work explores visual directions and implements the grounded target within authority, even when separate visual prototypes or reviewers are unavailable; explicit audit stays read-only. Use inspected quality references when feasible to translate visual craft into repo-native decisions and critique remaining quality gaps. Reference/tool unavailability does not block safe implementation. Missing separate mockups or independent review alone do not block acceptance unless required by project policy. A provisional implementation is not visual acceptance. Accept only when applicable matched rendered evidence, repo consistency and behavior gates pass. Local fixes and evidenced no-op remain lightweight.',
   },
   docs: {
     context: [

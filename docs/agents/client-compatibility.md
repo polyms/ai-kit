@@ -39,6 +39,12 @@ Generated principal adapters live in `$CODEX_HOME/agents/*.toml` (default `~/.co
 and `~/.copilot/agents/*.agent.md`. Adapters point back to `agents/*.md` in this checkout.
 Do not copy a second role body or force a model/tool allowlist in the adapter.
 
+For symlinked kit skills, resolve the real `SKILL.md` path (for example `realpath` or the host's
+equivalent) before resolving relative Markdown links. Resolve `../../docs/agents/` against that
+real skill directory, not the consumer repo or `~/.agents`. If the link is stale, report it and
+request the canonical source; never silently skip a required protocol. A model-invoked skill like
+`polish` can be selected on relevant natural-language intent; `$polish` remains an explicit choice.
+
 When setup runs for Codex/Copilot, update `AGENTS.md`. If only `CLAUDE.md` exists, preserve
 it and create a small `AGENTS.md` that directs the agent to read it, then add the approved
 `Agent skills` block to `AGENTS.md`. This is the client-specific exception to setup's

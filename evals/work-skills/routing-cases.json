@@ -827,5 +827,74 @@
       "code-review"
     ],
     "notes": "Honor explicit selection and read-only boundary."
+  },
+  {
+    "id": "RT-POLISH-04",
+    "kind": "Route",
+    "prompt": "Giao diện settings nhìn chưa đẹp, spacing hơi lộn xộn, chỉnh lại giúp anh, đừng đổi tính năng.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "reqs",
+      "design",
+      "collab"
+    ],
+    "notes": "Ordinary natural-language visual refinement; eligible for implicit native invocation."
+  },
+  {
+    "id": "RT-POLISH-05",
+    "kind": "Route",
+    "prompt": "Fix the dashboard Save button: clicking it throws a 500 and loses entered data.",
+    "expected": [
+      "dev"
+    ],
+    "avoid": [
+      "polish",
+      "design"
+    ],
+    "notes": "Functional bug, not visual polish."
+  },
+  {
+    "id": "RT-POLISH-06",
+    "kind": "Route",
+    "prompt": "Polish knowledge page",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "reqs",
+      "design",
+      "collab"
+    ],
+    "notes": "Imperative request for scoped visual implementation when authorized, not an audit-only request."
+  },
+  {
+    "id": "RT-POLISH-07",
+    "kind": "Route",
+    "prompt": "Help me establish visual preferences for our product. We haven't designed the screens yet; draft only.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "dev",
+      "design",
+      "setup"
+    ],
+    "notes": "Preference-only intent requires product scope, not an existing screen, spec or edits."
+  },
+  {
+    "id": "RT-POLISH-08",
+    "kind": "Route",
+    "prompt": "Cập nhật visual preferences của app này: tôi thích cách trình bày nội dung trong reference vừa gửi. Chỉ cập nhật bản nháp.",
+    "expected": [
+      "polish"
+    ],
+    "avoid": [
+      "dev",
+      "design",
+      "setup"
+    ],
+    "notes": "Preference update is scoped guidance, not a UI implementation request."
   }
 ]

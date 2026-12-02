@@ -8,6 +8,7 @@ import {
   readFileSync,
   readdirSync,
   readlinkSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -66,6 +67,79 @@ test('Codex target installs every skill and role, honors CODEX_HOME, and is idem
   assert.equal(result.status, 0, result.stderr)
   assert.equal(result.stdout.includes('Backup:'), false)
   assert.equal(result.stdout.includes('Installed:'), false)
+})
+
+test('installed polish permits implicit selection and resolves shared references outside the target project', t => {
+  const { home, run } = fixture(t)
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  const entry = join(home, '.agents/skills/polish/SKILL.md')
+  const realEntry = realpathSync(entry)
+  assert.equal(realEntry, realpathSync(join(repo, 'skills/polish/SKILL.md')))
+  const body = readFileSync(entry, 'utf8')
+  const header = parse(body.match(/^---\n([\s\S]*?)\n---/)[1])
+  assert.notEqual(header['disable-model-invocation'], true)
+  assert.equal(
+    parse(readFileSync(join(dirname(realEntry), 'agents/openai.yaml'), 'utf8')).policy.allow_implicit_invocation,
+    true
+  )
+  for (const path of ['portable-skills.md', 'client-compatibility.md', 'review-fix-protocol.md']) {
+    const relative = '../../docs/agents/' + path
+    assert.ok(body.includes(relative), path)
+    assert.ok(readFileSync(resolve(dirname(realEntry), relative), 'utf8').length > 0, path)
+  }
+  assert.match(body, /imperative request to polish an existing screen asks for implementation/)
+  assert.match(body, /proposal-only, draft-only and no-edit instructions win/)
+  assert.match(body, /visual-craft\.md/)
+  assert.match(body, /continue safe, evidence-supported source work/)
+  assert.match(body, /API contracts, permissions, analytics, meaningful copy, legal\s+content/)
+  assert.match(body, /before the affected edits; continue independent authorized work/)
+  assert.match(body, /systemic redesign the working\s+hypothesis/)
+  assert.match(body, /two materially different visual directions/)
+  assert.match(body, /use the first authorized implementation as the visual candidate/)
+  assert.match(body, /Text-only alternatives are not rendered candidates/)
+  assert.match(body, /Design critique is not a permission gate/)
+  assert.match(body, /If both concepts fail, pivot/)
+  assert.match(body, /Reserve capacity for an initial implementation/)
+  assert.match(body, /disclose the lack of independence/)
+  assert.match(body, /Check shared consumers before changing/)
+  assert.match(body, /Compare matched before\/after/)
+  assert.match(body, /If the concept\s+itself fails, return to Design/)
+  assert.match(body, /at most three fix batches/)
+  assert.match(body, /Missing evidence blocks affected readiness/)
+  const craft = readFileSync(join(dirname(realEntry), 'visual-craft.md'), 'utf8')
+  assert.match(craft, /Establish the repo design baseline/)
+  assert.match(craft, /Recompose by primary task/)
+  assert.match(craft, /Color: design a palette/)
+  assert.match(craft, /Typography and rhythm/)
+  assert.match(craft, /Article \/ documentation/)
+  assert.match(craft, /representative repo references/)
+  assert.match(craft, /passing test is not a visual craft receipt/)
+  assert.match(body, /art-direction\.md/)
+  assert.match(body, /not a new execution blocker/)
+  const art = readFileSync(join(dirname(realEntry), 'art-direction.md'), 'utf8')
+  assert.match(art, /Observed reference relationship/)
+  assert.match(art, /do not assert visual traits from a search snippet/)
+  assert.match(art, /Missing external inspiration alone is not a readiness/)
+  assert.match(body, /prompt-recipes\.md/)
+  assert.match(body, /A short prompt remains valid/)
+  assert.match(body, /No existing screen, UI edit, mockup or render verification is required/)
+  assert.match(body, /Inline critique can accept a result/)
+  assert.match(craft, /independent reviewer alone do not block execution or acceptance/)
+  const recipes = readFileSync(join(dirname(realEntry), 'prompt-recipes.md'), 'utf8')
+  for (const name of ['Basic', 'Strong art direction', 'Full design push']) {
+    assert.ok(recipes.includes('## ' + name), name)
+  }
+  assert.match(recipes, /not different skills or execution modes/)
+  assert.match(body, /visual-preferences\.md/)
+  const preferences = readFileSync(join(dirname(realEntry), 'visual-preferences.md'), 'utf8')
+  assert.match(preferences, /Only persist confirmed preferences/)
+  assert.match(preferences, /Do not require a completed/)
+  assert.match(preferences, /Never search for or connect a separate memory/)
+  assert.match(preferences, /relative to the owning app root, then the repository root/)
+  assert.match(preferences, /written records and pointers/)
+  assert.match(readFileSync(join(repo, 'skills/dev/SKILL.md'), 'utf8'), /visual-only refinement.*\x60polish\x60/)
+  assert.match(readFileSync(join(repo, 'agents/designer.md'), 'utf8'), /belongs to \x60polish\x60/)
 })
 
 test('installation preserves existing skill folders, role files, broken links, and previous backups', t => {

@@ -4,7 +4,8 @@ description: Fullstack implementation with TDD and disciplined debugging. Use wh
   implement from spec, fix bug, sửa lỗi, red-green-refactor, test-first, triển khai, or ship from
   spec. For a new page or CRUD without a spec packet, use `collab` unless explicitly selecting
   `/dev` or the developer workflow with clear scope. Unaccented Vietnamese examples include
-  sua loi, trien khai theo spec.
+  sua loi, trien khai theo spec. For visual-only refinement of existing UI use polish,
+  unless explicitly assigned dev.
 ---
 
 # Dev — Fullstack Implementation
@@ -23,6 +24,9 @@ Ship production code from specs. Read `CONTEXT.md` and relevant ADRs before touc
 
 ## Quick Router
 
+- Existing UI, visual-only refinement (hierarchy, spacing, density, typography) → `polish`.
+  Follow that workflow unless the user explicitly selects `/dev`; functional defects stay here.
+  If assigned a bounded fix batch by the parent polish loop, fix only that batch and return evidence.
 - New feature from spec → [Implement workflow](#implement-workflow);
   reference: [tdd-guide.md](tdd-guide.md), [solution-ladder.md](solution-ladder.md)
 - Touch untested shipping code → [characterization.md](characterization.md) before

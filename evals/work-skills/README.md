@@ -17,6 +17,44 @@ criterion remains unverified; report it separately from pass rate.
 Use the rubric and cases as starting points. Add a regression case whenever a skill fails in real use,
 with anonymized inputs and explicit expected behavior. Use the [evaluation runner](../README.md) for opt-in paired model runs and deterministic scores.
 
+## Visual polish outcome experiment
+
+Static fixture checks and mock-model tests verify contracts and delivery, not visual taste.
+Before asserting a visual quality improvement, compare the earlier workflow and visual-first
+workflow on the same representative UI in isolated working copies.
+
+- Pin the model, effort, host, source revision, skill revision, task prompt, repo design
+  references and available capabilities. Run the previous skill (A), visual-first inline (B),
+  and visual-first with authorized independent design critique (C) where supported. Do not
+  claim isolation or independence if the host cannot provide it.
+- Capture baseline, candidates and final implementations with matched viewport, theme, locale,
+  data and interaction state; keep a comparable approved repo screen as a design reference.
+  Preserve candidate artifacts and their review findings, including rejected concepts.
+- Record any quality reference actually inspected, its task fit and transferred visual
+  relationships. Compare the same reference across runs when testing art direction; distinguish
+  repo consistency, reference-inspired quality and fidelity. Missing external inspiration is
+  a capability limitation, not an automatic failure. A snippet is not visual evidence.
+- Blind a visual evaluator to the workflow labels and implementer explanations where practical.
+  Compare output images pairwise (A vs B, B vs C, and each vs baseline). Ask which is better,
+  tied or unobservable for primary-task hierarchy, composition, color/surface harmony,
+  typography/readability, purposeful character and repo fit. Require evidence from visible
+  regions; do not average these into an invented numerical quality score.
+- Check functionality, accessibility, shared-system regression and fidelity to the selected
+  concept separately. A design that is attractive but violates the repo or breaks behavior
+  fails acceptance. A faithful implementation of a weak concept also fails.
+- Report the overall visual preference with concrete reasons, unresolved design issues,
+  reviewer mode, actual artifacts, model/tool costs when available and limitations. Repeat
+  where practical to distinguish workflow effects from generation variability.
+
+When testing skill changes, use the same short real-user request in each condition, not a
+progressively longer repair prompt. Separately, test prompt ambition with the same skill revision,
+model, effort, tools and baseline: Basic, Strong art direction and Full design push from the
+[polish prompt recipes](../../skills/polish/prompt-recipes.md). Include an equivalent no-skill
+condition where practical to separate prompt effects from skill effects. Record actual prompts,
+repeated runs and matched captures. Test a reading surface and another page archetype.
+A positive result on a single page is a directional finding, not a general model-quality claim.
+Do not commit, deploy or publish evaluation work without separate authorization.
+
 ## Everyday-mode regression
 
 Use RT-39 and CP-18/CP-19 on the everyday/default configuration of any host that
