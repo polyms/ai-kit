@@ -78,6 +78,4 @@ It is intentionally not included in the starter bundle.
 
 The full recipe is informed by a maintainer's qualitative local test of a Knowledge reading
 surface. The reported improvement is directional evidence, not a controlled comparison or
-proof of a general quality gain. See the
-[visual polish experiment](../../evals/work-skills/README.md#visual-polish-outcome-experiment)
-for how to evaluate prompt and skill effects separately.
+proof of a general quality gain.

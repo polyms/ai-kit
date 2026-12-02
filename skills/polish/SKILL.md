@@ -4,7 +4,8 @@ description: >-
   Visually improve or redesign an existing UI while preserving functionality and the repo design
   language. Use for polish, unslop, generic or poor-looking UI, hierarchy, layout, color,
   typography, spacing, làm đẹp giao diện, chỉnh UI, bớt giống AI, chinh giao dien, lam dep UI.
-  Select by intent or explicit invocation. Not for new feature specs, functional bugs or rebrands.
+  Also help establish or update scoped visual preferences. Select by intent or explicit invocation.
+  Not for new feature specs, functional bugs or rebrands.
 ---
 
 # Polish
@@ -20,6 +21,12 @@ express ambition, not a fixed aesthetic. A short prompt remains valid; infer dep
 authorized writable workspace. Check target, permissions and project policy. Explicit audit-only,
 proposal-only, draft-only and no-edit instructions win; skill selection alone is not write authority.
 Do not infer commit, merge, deploy or changes to external systems.
+
+**Preference-only requests:** Help establish, review or update visual preferences using the
+[preference guide](visual-preferences.md); stop after the requested draft or authorized record
+update. No existing screen, UI edit, mockup or render verification is required for this task.
+Confirm only unresolved durable choices; do not turn preference approval into UI edit authority.
+For a combined request, establish the applicable context and continue the requested polish.
 
 **References:** Native hosts resolve the real installed SKILL.md path before resolving kit links.
 Apply the [portable skill standard](../../docs/agents/portable-skills.md) and execution profile;
@@ -60,11 +67,11 @@ rendered acceptance or silently switch to audit-only. Missing source or authorit
 
 For systemic debt, prioritize task-relevant user-approved preferences and inspect a strong
 comparable quality reference when available, in addition to the repo design baseline.
-Use art direction to translate its visual relationships into the
-repo's actual tokens and patterns. Record the source, what to borrow and what not to borrow.
+Use art direction to translate its visual relationships into the repo's actual tokens and patterns.
+Record the source, what to borrow and what not to borrow.
 Explore two materially different visual directions for the same task and repo design language.
-Use actual visual candidates when feasible: rendered scratch prototypes
-with existing primitives, editable mockups or permitted generated concepts. If the host cannot
+Use actual visual candidates when feasible: rendered scratch prototypes with existing primitives,
+editable mockups or permitted generated concepts. If the host cannot
 create separate previews, sketch concrete region proportions, token roles and type hierarchy,
 then use the first authorized implementation as the visual candidate. Do not install a new
 runtime or wait for unavailable tools. Text-only alternatives are not rendered candidates.
@@ -80,8 +87,9 @@ and source-supported art direction; disclose the missing comparison, not a new e
 
 **Execution rule:** Design critique is not a permission gate. If source and write authority
 exist, select a grounded provisional direction and implement an in-scope, reversible improvement
-in the current run. Missing mockups, unavailable reviewers or incomplete candidate comparison
-block visual acceptance, not execution. If both concepts fail, pivot to a better grounded
+in the current run. Missing separate mockups or independent reviewers alone do not block
+execution or acceptance. Missing required rendered evidence or unresolved quality findings block
+acceptance; disclose degraded exploration and review modes. If both concepts fail, pivot to a better grounded
 direction and build it provisionally; do not knowingly apply the rejected choices. If only
 some changes are supported, implement those and report the rest as blocked. Only stop without
 edits for a justified no-op, explicit read-only mode, a real authority/safety/evidence blocker
@@ -111,6 +119,8 @@ Render the actual implementation. Compare matched before/after and chosen target
 viewport, theme, locale, content and state. Use a fresh visual reviewer when the host supports
 authorized independent review; provide actual views, repo references and target criteria,
 not the implementer's self-assessment. Otherwise review inline and disclose the limitation.
+Inline critique can accept a result when required rendered and behavior evidence supports it,
+unless project policy requires independent review.
 
 Assess independently:
 - **Visual quality:** the primary task leads; composition, color, type, rhythm and character
@@ -141,8 +151,8 @@ decision. Missing evidence blocks affected readiness, not independent safe work.
 
 Report the mode, depth, chosen visual target and whether provisional; link available candidates
 and matched renders; list actual changes, repo and quality references, transferred design decisions,
-remaining quality gaps, applicable preference source, reviewer mode, visual verdict, functional checks
-and unresolved issues. Keep the report concise. A no-op requires adequate evidence. A broad
+remaining quality gaps, applicable preference source, reviewer mode, visual verdict, functional
+checks and unresolved issues. Keep the report concise. A no-op requires adequate evidence. A broad
 implementation cannot be ready without the required visual comparison and quality verdict,
 repo consistency and functional gates. If only a sketch or source evidence was possible, report
 the affected visual gates unverified. In implementation mode report actual edited files or the
@@ -150,7 +160,8 @@ specific blocker to all edits, not merely a plan. Never fabricate artifacts, scr
 tests or acceptance. No arbitrary quality scores.
 When feedback reveals a reusable taste preference, distinguish it from a one-off page decision.
 Offer a concise preference update if useful; persist only confirmed preferences with authorized
-writes to the target project's chosen record, never to the kit or a separate memory service.
+writes to the target project's chosen record, never to shared AI Kit skill files, the Knowledge
+CMS or a separate memory service. AI Kit's own app may have consumer-scoped preferences.
 
 ## Provenance
 

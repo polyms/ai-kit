@@ -9,8 +9,10 @@ gallery, default product style or a personal taste profile in the skill.
 
 Read applicable design guidance and agent instructions in the target project. Follow an
 existing preference record or pointer; otherwise look for the optional convention
-`docs/agents/visual-preferences.md` in the target repository. In a monorepo, use the owning
-app's scoped record if one exists. Reuse explicit preferences in the current conversation
+`docs/agents/visual-preferences.md` relative to the owning app root, then the repository root.
+Use only applicable scopes; a repo-wide record may supply shared defaults. Resolve pointers
+from the project documentation, not the installed skill directory. Reuse explicit preferences
+in the current conversation
 and already available native host context. Never search for or connect a separate memory
 service. Distinguish a missing record from an inaccessible record.
 
@@ -77,8 +79,12 @@ ordinary request to polish UI. In read-only mode return the draft, never write i
 create a new setup requirement, modify global agent config, or write into shared AI Kit skill
 files or the Knowledge CMS to store consumer preferences. AI Kit's own product may have its
 own project-scoped preferences, separate from its distributed methodology.
-If an existing record is authoritative, update it
-rather than creating a competing record. Record actual write status and location.
+Update an existing authoritative record instead of creating a competing record. Prefer the
+app-relative convention above for a new app-local record. For another authorized location,
+ensure the owning app's existing design guidance or agent instructions point to it; include
+any necessary pointer update in the proposed write scope. If the pointer cannot be written,
+report discovery as incomplete rather than assuming future sessions will find it. Read back
+written records and pointers; report actual write status and location.
 
 ## Apply and evolve
 

@@ -166,8 +166,10 @@ polish loop budget rather than adding cosmetic churn. If a fresh reviewer is ava
 them the actual views and target criteria; otherwise review inline and disclose the limitation.
 Report meaningful visible changes and unresolved visual debt with evidence, not arbitrary scores.
 The design director may reject both concepts; the final reviewer may reject a faithful build if
-the chosen concept itself is weak. Pivot rather than stop at critique. A missing independent
-preview or reviewer does not block safe implementation; it leaves visual acceptance unverified.
+the chosen concept itself is weak. Pivot rather than stop at critique. Missing separate mockups
+or an independent reviewer alone do not block execution or acceptance. Inline critique with
+required rendered and behavior evidence can support acceptance unless project policy requires
+independence. Missing required rendered evidence leaves visual acceptance unverified.
 Distinguish concept failure from implementation mismatch.
 
 When visual tools are unavailable, provide a source-supported design solution and perform safe
