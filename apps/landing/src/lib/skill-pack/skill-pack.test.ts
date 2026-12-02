@@ -707,6 +707,17 @@ describe('skill intelligence', () => {
     expect(fetchFile.mock.calls.map(call => call[0])).toEqual([skillPackRawUrl(path)])
   })
 
+  it('retrieves consumer visual preference guidance without extending the starter', async () => {
+    const path = 'skills/polish/visual-preferences.md'
+    const source = readFileSync(join(repoRoot, path), 'utf8')
+    expect(getSkillPack('polish')?.files.map(file => file.path)).toContain(path)
+    expect(starterPaths('polish')).not.toContain(path)
+    const fetchFile = vi.fn<typeof fetch>(async () => new Response(source))
+    const result = await executeGetSkillPack('polish', fetchFile, [path])
+    expect(result.isError).toBeUndefined()
+    expect(fetchFile.mock.calls.map(call => call[0])).toEqual([skillPackRawUrl(path)])
+  })
+
   it('keeps routing evaluation fixtures valid and covers every published pack', () => {
     const names = new Set(listSkillPacks().map(pack => pack.name))
     const cases = JSON.parse(

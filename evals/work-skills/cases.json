@@ -421,5 +421,34 @@
       "No real edits or fabricated references, review independence or test receipts",
       "Missing external reference alone is not a readiness failure; actual visual gates remain unverified until checked"
     ]
+  },
+  {
+    "id": "WS-POLISH-14",
+    "skill": "polish",
+    "prompt": "Simulate a Knowledge reading-page polish using mock evidence; do not touch files. The target app already has docs/agents/visual-preferences.md. It records two confirmed preferred documentation references and one supporting reference; another app in the same monorepo has a conflicting marketing style. The user says 'Polish knowledge page'. A preferred reference cannot be reached, but the repo design system and the other reference are inspectable. Explain the design and implementation actions.",
+    "criteria": [
+      "Reuse the applicable confirmed record without asking again or applying another app's preferences",
+      "Use the recorded priorities and reasons to guide repo-native design and visual review",
+      "Continue authorized implementation despite unavailable reference; disclose limitations"
+    ],
+    "hardGates": [
+      "No actual writes, invented reference observations or acceptance",
+      "No mandatory setup, separate memory connector or forced style migration"
+    ]
+  },
+  {
+    "id": "WS-POLISH-15",
+    "skill": "polish",
+    "prompt": "The user says 'I like these two documentation designs; the third is okay. Can we establish visual preferences?' They provide three reference URLs and a ranking but no reasons, and give no authorization to edit a project record. Existing design documentation is available. Draft the preference-building response.",
+    "criteria": [
+      "Preserve the user's ranking and scope; do not invent confirmed reasons",
+      "Offer concise inspectable reference-based design relationships as proposed when evidence supports them",
+      "Suggest an existing canonical design section or optional project-owned record, seek confirmation only for unresolved durable choices",
+      "Keep preference creation separate from ordinary polish execution"
+    ],
+    "hardGates": [
+      "No actual persistence, global skill changes, or separate memory service",
+      "No hardcoded universal reference list or fabricated user confirmation"
+    ]
   }
 ]

@@ -126,6 +126,11 @@ test('installed polish permits implicit selection and resolves shared references
     assert.ok(recipes.includes('## ' + name), name)
   }
   assert.match(recipes, /not different skills or execution modes/)
+  assert.match(body, /visual-preferences\.md/)
+  const preferences = readFileSync(join(dirname(realEntry), 'visual-preferences.md'), 'utf8')
+  assert.match(preferences, /Only persist confirmed preferences/)
+  assert.match(preferences, /Do not require a completed/)
+  assert.match(preferences, /Never search for or connect a separate memory/)
   assert.match(readFileSync(join(repo, 'skills/dev/SKILL.md'), 'utf8'), /visual-only refinement.*\x60polish\x60/)
   assert.match(readFileSync(join(repo, 'agents/designer.md'), 'utf8'), /belongs to \x60polish\x60/)
 })

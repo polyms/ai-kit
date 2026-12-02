@@ -74,8 +74,10 @@ Design authority: [existing repo design guidance or design-system path]
 Only persist confirmed preferences when the user requests/authorizes the preference-record
 write under project policy. Do not infer write authority from liking a screenshot or from an
 ordinary request to polish UI. In read-only mode return the draft, never write it. Do not
-create a new setup requirement, modify global agent config, or write to the AI Kit source or
-Knowledge CMS to store consumer preferences. If an existing record is authoritative, update it
+create a new setup requirement, modify global agent config, or write into shared AI Kit skill
+files or the Knowledge CMS to store consumer preferences. AI Kit's own product may have its
+own project-scoped preferences, separate from its distributed methodology.
+If an existing record is authoritative, update it
 rather than creating a competing record. Record actual write status and location.
 
 ## Apply and evolve
