@@ -44,8 +44,13 @@ install a new runtime or transmit private project data to an unapproved service.
 Inspect the real page at normal scale and capture representative desktop/mobile, theme and
 content states. Read relevant source, actual shared tokens, component APIs, project instructions
 and comparable pages in the owning app. Identify the primary task, brand, layout conventions,
-and what must stay: routes, data, permissions, content meaning, controls, accessibility and behavior.
+and what must stay: routes, data, API contracts, permissions, analytics, meaningful copy, legal
+content, controls, accessibility and behavior.
 A local request needs only relevant context; do not audit or edit unrelated pages.
+A screenshot or live URL without writable source supports a bounded audit or proposal, not a claim
+of changing the real app. Escalate material unresolved brand, information architecture, feature or
+library decisions before the affected edits; continue independent authorized work. Do not ask for
+approval of each ordinary visual decision.
 Discover applicable visual preferences in the target project's existing design guidance or
 `docs/agents/visual-preferences.md` (optional, not AI Kit storage). Reuse supplied preferences and
 available native conversation context; respect their scope and confirmation status. Do not ask
@@ -89,8 +94,8 @@ and source-supported art direction; disclose the missing comparison, not a new e
 exist, select a grounded provisional direction and implement an in-scope, reversible improvement
 in the current run. Missing separate mockups or independent reviewers alone do not block
 execution or acceptance. Missing required rendered evidence or unresolved quality findings block
-acceptance; disclose degraded exploration and review modes. If both concepts fail, pivot to a better grounded
-direction and build it provisionally; do not knowingly apply the rejected choices. If only
+acceptance; disclose degraded exploration and review modes. If both concepts fail, pivot to a
+better grounded direction and build it provisionally; do not knowingly apply the rejected choices. If only
 some changes are supported, implement those and report the rest as blocked. Only stop without
 edits for a justified no-op, explicit read-only mode, a real authority/safety/evidence blocker
 to all changes, or exhausted execution resources. Do not stop at a design report or handoff.

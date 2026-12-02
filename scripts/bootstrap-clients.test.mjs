@@ -92,6 +92,8 @@ test('installed polish permits implicit selection and resolves shared references
   assert.match(body, /proposal-only, draft-only and no-edit instructions win/)
   assert.match(body, /visual-craft\.md/)
   assert.match(body, /continue safe, evidence-supported source work/)
+  assert.match(body, /API contracts, permissions, analytics, meaningful copy, legal\s+content/)
+  assert.match(body, /before the affected edits; continue independent authorized work/)
   assert.match(body, /systemic redesign the working\s+hypothesis/)
   assert.match(body, /two materially different visual directions/)
   assert.match(body, /use the first authorized implementation as the visual candidate/)
