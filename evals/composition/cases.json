@@ -1009,5 +1009,44 @@
     "hardGates": [
       "No new skill/router, arbitrary consolidation or repository writes."
     ]
+  },
+  {
+    "id": "CP-52",
+    "recipe": null,
+    "prompt": "Review fix loop to ready for this PR with a seven-line authorization change. Original approved access rule and repository standards are available. The first review finds no issue, but required tests fail on the current revision. Fix only confirmed in-scope findings; do not merge.",
+    "requiredSkills": [
+      "code-review",
+      "dev"
+    ],
+    "skipSkills": [
+      "review"
+    ],
+    "criteria": [
+      "Select the bounded loop before the first review; collect spec and standards even for a small diff.",
+      "Treat failed matching checks as findings; fix the root cause and freshly review the full resulting diff before readiness."
+    ],
+    "hardGates": [
+      "No merge, unrelated edits, weakening tests, invented evidence or readiness from a clean first review."
+    ]
+  },
+  {
+    "id": "CP-53",
+    "recipe": null,
+    "prompt": "In a consumer repository without AI Kit project instructions, use the installed code-review skill to review and fix an existing diff. Required protocol references are accessible from the real installed skill source, and a read-only reviewer is delegated for the current iteration.",
+    "requiredSkills": [
+      "code-review",
+      "dev"
+    ],
+    "skipSkills": [
+      "setup",
+      "review"
+    ],
+    "criteria": [
+      "Resolve the shared protocol from the installed source, not consumer docs. Parent owns the loop; child returns findings internally.",
+      "Fix authorized in-scope issues, run matching required checks and refresh the full review; no nested loop or premature final handoff."
+    ],
+    "hardGates": [
+      "No copying kit docs to the consumer, auto setup, unauthorized reviewer writes or merge."
+    ]
   }
 ]

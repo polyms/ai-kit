@@ -485,3 +485,58 @@ test('daily workflows reuse approved context and preserve policy and evidence ga
   assert.match(review, /two consecutive batches without\s+material progress/)
   assert.match(read('docs/agents/skill-composition.md'), /iterative non-code review-and-revision workflow/)
 })
+
+for (const [client, root] of [
+  ['codex', '.agents'], ['copilot', '.agents'], ['cursor', '.cursor'], ['claude', '.claude'],
+]) {
+  test(`${client} installed review and dev resolve required kit references outside the consumer`, t => {
+    const { home, codexHome, run } = fixture(t)
+    const result = run(client)
+    assert.equal(result.status, 0, result.stderr)
+    for (const name of ['code-review', 'dev']) {
+      const entry = join(home, root, 'skills', name, 'SKILL.md')
+      const canonical = realpathSync(entry)
+      assert.equal(canonical, realpathSync(join(repo, 'skills', name, 'SKILL.md')))
+      const body = readFileSync(entry, 'utf8')
+      const firstRelativeLink = body.indexOf('../../docs/agents/')
+      const nativeGuidance = body.indexOf('**Native:** resolve the installed')
+      assert.ok(nativeGuidance >= 0 && firstRelativeLink > nativeGuidance, name)
+      for (const file of ['client-compatibility.md', 'portable-skills.md', 'review-fix-protocol.md']) {
+        const relative = '../../docs/agents/' + file
+        assert.ok(body.includes(relative), name + ': ' + file)
+        assert.equal(existsSync(resolve(dirname(entry), relative)), false, 'lexical path is not the kit')
+        const actual = resolve(dirname(canonical), relative)
+        assert.equal(actual, join(repo, 'docs/agents', file))
+        assert.ok(readFileSync(actual, 'utf8').trim().length > 0)
+      }
+    }
+    if (client === 'codex' || client === 'copilot') {
+      const adapter = client === 'codex'
+        ? join(codexHome, 'agents', 'techlead.toml')
+        : join(home, '.copilot/agents/techlead.agent.md')
+      const body = readFileSync(adapter, 'utf8')
+      assert.ok(body.includes(join(repo, 'agents/techlead.md')))
+      assert.match(body, /Resolve explicit AI Kit-owned agents\/ and docs\/ references/)
+      assert.match(body, /Resolve relative kit links from the real source file/)
+      assert.match(body, /Project-owned context, execution profiles, ADRs, specs and standards/)
+    }
+  })
+}
+
+test('review and fix activates before the first review, without bypassing small-diff gates', () => {
+  const read = path => readFileSync(join(repo, path), 'utf8')
+  const review = read('skills/code-review/SKILL.md')
+  assert.ok(review.indexOf('## Select execution mode before review') < review.indexOf('### 1. Pin'))
+  assert.match(review, /review fix loop/)
+  assert.match(review, /\*\*before step 1\*\*/)
+  assert.match(review, /Review-only: inspect and return findings/)
+  assert.match(review, /Both branches continue to steps 2–3/)
+  assert.match(review, /including verification even if the first review is clean/)
+  assert.match(review, /Delegated reviewer inside a loop: return findings only/)
+  assert.match(review, /return a compact finding ledger to the\s+coordinator/)
+  assert.match(review, /Intermediate findings returned to the coordinator without a user stop/)
+  assert.match(review, /Intermediate findings have axis, evidence, severity and coverage gaps/)
+  assert.match(review, /actionable in-scope suggestions also enter the authorized fix loop/)
+  assert.match(read('skills/setup/SKILL.md'), /Review-Fix Protocol from the installed/)
+  assert.match(read('scripts/bootstrap-clients.mjs'), /Resolve relative kit links from the real source file/)
+})

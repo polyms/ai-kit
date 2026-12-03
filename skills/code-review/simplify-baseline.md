@@ -1,7 +1,8 @@
 # Simplify axis baseline
 
-Paste this in full into the Simplify sub-agent prompt. Scope: **over-engineering and
-surplus complexity only** — not correctness bugs, security holes, or performance tuning.
+Supply this baseline as actual content or a verified readable reference to the reviewer.
+Scope: **over-engineering and surplus complexity only** — not correctness bugs, security holes,
+or performance tuning.
 Those belong on Standards or Spec (or a normal fix pass).
 
 ## Tags (one finding per line)
