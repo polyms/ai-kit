@@ -489,19 +489,27 @@ test('daily workflows reuse approved context and preserve policy and evidence ga
 for (const [client, root] of [
   ['codex', '.agents'], ['copilot', '.agents'], ['cursor', '.cursor'], ['claude', '.claude'],
 ]) {
-  test(`${client} installed review and dev resolve required kit references outside the consumer`, t => {
+  test(`${client} installed catalog resolves kit references outside the consumer`, t => {
     const { home, codexHome, run } = fixture(t)
     const result = run(client)
     assert.equal(result.status, 0, result.stderr)
-    for (const name of ['code-review', 'dev']) {
+    const names = readdirSync(join(repo, 'skills')).filter(name => existsSync(join(repo, 'skills', name, 'SKILL.md')))
+    for (const name of names) {
       const entry = join(home, root, 'skills', name, 'SKILL.md')
       const canonical = realpathSync(entry)
       assert.equal(canonical, realpathSync(join(repo, 'skills', name, 'SKILL.md')))
       const body = readFileSync(entry, 'utf8')
       const firstRelativeLink = body.indexOf('../../docs/agents/')
-      const nativeGuidance = body.indexOf('**Native:** resolve the installed')
+      const nativeGuidance = body.search(/(?:\*\*Native:\*\* resolve the installed|Native hosts resolve the real installed)/)
       assert.ok(nativeGuidance >= 0 && firstRelativeLink > nativeGuidance, name)
-      for (const file of ['client-compatibility.md', 'portable-skills.md', 'review-fix-protocol.md']) {
+      for (const [, relative] of body.matchAll(/\]\(([^)\s#]+\.md)(?:#[^)]*)?\)/g)) {
+        if (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(relative)) continue
+        const actual = resolve(dirname(canonical), relative)
+        assert.ok(readFileSync(actual, 'utf8').trim().length > 0, name + ': ' + relative)
+      }
+      const required = ['client-compatibility.md', 'portable-skills.md']
+      if (['dev', 'code-review', 'polish'].includes(name)) required.push('review-fix-protocol.md')
+      for (const file of required) {
         const relative = '../../docs/agents/' + file
         assert.ok(body.includes(relative), name + ': ' + file)
         assert.equal(existsSync(resolve(dirname(entry), relative)), false, 'lexical path is not the kit')
