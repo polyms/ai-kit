@@ -152,7 +152,7 @@ describe('home catalog metadata', () => {
       ['align-loop', 'GRILL', 'Align loop'],
       ['domain-modeling', 'DOMAIN', 'Domain modeling'],
       ['code-review', 'AUDIT', 'Code review'],
-      ['blast-radius', 'IMPACT', 'Blast radius'],
+      ['impact', 'IMPACT', 'Impact'],
       ['how', 'FLOW', 'How'],
       ['why', 'RATIONALE', 'Why'],
       ['teach', 'TEACH', 'Teach'],

@@ -126,7 +126,7 @@ reflects the server version. Select the relevant workflow within each skill; exe
 | [`/domain-modeling`](skills/domain-modeling/) | Canonical terminology, glossary and ADRs |
 | [`/arch`](skills/arch/) | Deep-module vocabulary, interface and seam design |
 | [`/arch-refactor`](skills/arch-refactor/) | Codebase deepening assessment and candidate report |
-| [`/blast-radius`](skills/blast-radius/) | Downstream regression risks and evidence for a change's safety |
+| [`/impact`](skills/impact/) | Downstream regression risks and evidence for a change's safety |
 | [`/bug`](skills/bug/) | Evidence-based defect reports |
 | [`/build-feature-map`](skills/build-feature-map/) | Project-owned behavior map authoring and maintenance |
 | [`/business`](skills/business/) | Commercial and strategic decision analysis |
@@ -158,7 +158,7 @@ Principal agents (`pm`, `designer`, `developer`, `tester`, `techlead`) map to **
 skills per agent OK. Use `/craft` when writing or editing any skill.
 
 **Descriptions:** WHAT in English; invoke triggers in **English + Vietnamese** — bilingual recall for you, auto-discovery
-for model-invoked skills such as `dev`, `code-review`, `blast-radius`, `how`, `why`, `teach` and `unslop`.
+for model-invoked skills such as `dev`, `code-review`, `impact`, `how`, `why`, `teach` and `unslop`.
 
 ## Remote skill provider (MCP)
 

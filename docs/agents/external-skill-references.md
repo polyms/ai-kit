@@ -26,7 +26,7 @@ individual pack downloads carry the notice.
 
 | AI Kit entry | Source path in pstack | Adapted methodology |
 | --- | --- | --- |
-| [Blast radius](../../skills/blast-radius/SKILL.md) | `skills/blast-radius/SKILL.md` | Safety fact, evidence ladder and downstream risk report |
+| [Impact](../../skills/impact/SKILL.md) | `skills/blast-radius/SKILL.md` | Safety fact, evidence ladder and downstream risk report |
 | [How](../../skills/how/SKILL.md) | `skills/how/SKILL.md` | Read-only architecture exploration and mental-model brief |
 | [Why](../../skills/why/SKILL.md) | `skills/why/SKILL.md` | Commit and PR evidence, labeled inferences and gaps |
 | [Teach](../../skills/teach/SKILL.md) | `skills/teach/SKILL.md` | How and why composition, pacing and progressive diagrams |

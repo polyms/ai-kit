@@ -1,12 +1,12 @@
 ---
-name: blast-radius
+name: impact
 description: >-
-  Trace regressions beyond a source change and verify the safety fact it depends on. Use for
+  Assess a code change's impact on downstream behavior and verify its main safety assumption. Use for
   "what could this break?", blast radius, "thay đổi này có thể làm hỏng gì?", phạm vi ảnh hưởng,
   or pham vi anh huong. Use code-review for Standards, Spec and Simplify review.
 ---
 
-# Blast radius
+# Impact
 
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md).
 

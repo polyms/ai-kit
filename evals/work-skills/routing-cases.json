@@ -898,10 +898,10 @@
     "notes": "Preference update is scoped guidance, not a UI implementation request."
   },
   {
-    "id": "RT-BLAST-RADIUS-01",
+    "id": "RT-IMPACT-01",
     "kind": "Route",
-    "prompt": "What could this cache cleanup change break outside the diff? Check whether active entries can be removed.",
-    "expected": ["blast-radius"],
+    "prompt": "Xem blast radius của thay đổi dọn cache này. Caller khác có thể mất entry đang dùng không?",
+    "expected": ["impact"],
     "avoid": ["code-review", "dev"]
   },
   {

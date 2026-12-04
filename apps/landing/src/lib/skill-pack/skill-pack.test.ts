@@ -91,7 +91,7 @@ describe('skill pack manifest', () => {
       'dev',
       'craft',
       'build-feature-map',
-      'blast-radius',
+      'impact',
       'how',
       'why',
       'teach',
@@ -471,7 +471,7 @@ describe('consolidated engineering packs', () => {
 describe('portable engineering packs', () => {
   it('keeps the new entry-only workflows independently retrievable with explicit routing boundaries', async () => {
     const boundaries = {
-      'blast-radius': ['code-review'],
+      impact: ['code-review'],
       how: ['arch', 'docs'],
       why: ['docs'],
       teach: ['docs'],

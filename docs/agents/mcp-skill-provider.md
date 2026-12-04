@@ -65,7 +65,7 @@ MCP endpoint. No new service, database, cache, dependency or MCP tool is introdu
 | dev | Implementation, TDD and debugging | tdd-guide.md, visual-ship.md, debug-loop.md |
 | e2e | Browser automation harness and CI test stability | invocation guide; no bundled design-spec workflow |
 | code-review | Standards, Spec and Simplify source review | standards-baseline.md, simplify-baseline.md |
-| blast-radius | Downstream risks and verification of a safety fact | Entry only |
+| impact | Downstream risks and verification of a safety fact | Entry only |
 | how | Source-grounded walkthrough of existing code | Entry only |
 | why | Cited rationale for an existing decision or change | Entry only |
 | teach | Paced explanation of a change or subsystem | Entry only |
@@ -167,7 +167,7 @@ track for inspect/update or triage. Align composes align-loop and domain-modelin
 interfaces; arch-refactor assesses the codebase. Collab prepares feature packets; dev implements.
 QA owns functional verification; e2e owns automation. Review critiques artifacts; code-review
 assesses source changes. These skills keep independent invocation, contract and gates.
-Blast-radius traces downstream regressions beyond the diff. For conversational code explanations,
+Impact traces downstream regressions beyond the diff. For conversational code explanations,
 how traces the current mechanism, why reads the historical record and teach combines their findings
 at the reader's pace. Docs produces standalone documentation. Unslop edits prose, comms drafts
 messages and polish refines visual UI.

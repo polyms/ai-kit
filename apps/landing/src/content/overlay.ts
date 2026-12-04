@@ -1216,12 +1216,12 @@ export const skillOverlays: SkillOverlay[] = [
   },
   ...workSkillOverlays,
   {
-    name: 'blast-radius',
-    invoke: '/blast-radius',
-    slug: 'blast-radius',
+    name: 'impact',
+    invoke: '/impact',
+    slug: 'impact',
     invocation: 'model',
     domain: 'review',
-    githubPath: 'skills/blast-radius/',
+    githubPath: 'skills/impact/',
     description: {
       en: 'Find what a change could break outside its diff.',
       vi: 'Tìm phần có thể hỏng ngoài phạm vi diff.',

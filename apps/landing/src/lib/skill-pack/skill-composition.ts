@@ -64,7 +64,7 @@ export type SkillContract = {
 }
 
 export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
-  'blast-radius': {
+  impact: {
     context: [
       {
         key: 'change',

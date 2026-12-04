@@ -9,13 +9,13 @@ export type SkillRoutingHint = {
 }
 
 export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
-  'blast-radius': {
+  impact: {
     useWhen: [
-      'What could this change break outside the diff? Verify the safety fact.',
+      'Assess the downstream impact or blast radius of a code change. What could this break outside the diff?',
       'Kiểm tra phạm vi ảnh hưởng, thay đổi này có thể làm hỏng gì?',
     ],
     avoidWhen:
-      'Use code-review for Standards, Spec and Simplify review, and qa for functional acceptance. Blast-radius is read-only by default.',
+      'Use code-review for Standards, Spec and Simplify review, and qa for functional acceptance. Impact is read-only by default.',
     relatedSkills: ['code-review', 'dev', 'qa', 'how', 'why', 'unslop'],
     starter: 'entry',
   },
@@ -88,8 +88,8 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
   },
   'code-review': {
     useWhen: ['Review source code, a commit, PR or diff for Standards, Spec and Simplify', 'Review PR, rà soát mã nguồn, kiểm tra diff trước merge', 'Review and fix until ready, tự review và sửa đến khi đạt gate'],
-    avoidWhen: 'Review of requirements, proposals, business documents or plans belongs to review. Use blast-radius for breakage outside the diff. Do not implement fixes or merge unless separately authorized.',
-    relatedSkills: ['dev', 'arch', 'reqs', 'qa', 'blast-radius'],
+    avoidWhen: 'Review of requirements, proposals, business documents or plans belongs to review. Use impact for breakage outside the diff. Do not implement fixes or merge unless separately authorized.',
+    relatedSkills: ['dev', 'arch', 'reqs', 'qa', 'impact'],
     starter: 'entry',
   },
   'align': {
