@@ -116,8 +116,8 @@ The goal: a coherent pipeline where PM artifacts hand off cleanly to design and 
 
 ### Catalog
 
-27 canonical skills are available both as native skill entries and live MCP packs. Select the relevant
-workflow within each skill; actual execution depends on the host.
+This checkout defines 32 canonical skills as native entries and live MCP packs. The deployed catalog
+reflects the server version. Select the relevant workflow within each skill; execution depends on the host.
 
 | Invoke | Scope |
 | --- | --- |
@@ -126,6 +126,7 @@ workflow within each skill; actual execution depends on the host.
 | [`/domain-modeling`](skills/domain-modeling/) | Canonical terminology, glossary and ADRs |
 | [`/arch`](skills/arch/) | Deep-module vocabulary, interface and seam design |
 | [`/arch-refactor`](skills/arch-refactor/) | Codebase deepening assessment and candidate report |
+| [`/blast-radius`](skills/blast-radius/) | Downstream regression risks and evidence for a change's safety |
 | [`/bug`](skills/bug/) | Evidence-based defect reports |
 | [`/build-feature-map`](skills/build-feature-map/) | Project-owned behavior map authoring and maintenance |
 | [`/business`](skills/business/) | Commercial and strategic decision analysis |
@@ -137,6 +138,10 @@ workflow within each skill; actual execution depends on the host.
 | [`/collab`](skills/collab/) | Coordinate feature PRD, ADR and UI spec packet |
 | [`/devops`](skills/devops/) | Deploy, CI and infrastructure incidents |
 | [`/docs`](skills/docs/) | Business and technical documentation |
+| [`/how`](skills/how/) | Existing architecture, ownership and runtime flow |
+| [`/why`](skills/why/) | Historical rationale from commits, PRs and decision records |
+| [`/teach`](skills/teach/) | Conversational teaching for code changes and subsystems |
+| [`/unslop`](skills/unslop/) | Prose editing to remove formulaic writing patterns |
 | [`/plan`](skills/plan/) | Effort, dependencies, capacity and delivery planning |
 | [`/qa`](skills/qa/) | Functional test design, UAT and verification |
 | [`/e2e`](skills/e2e/) | Browser automation harness, flake, journey and CI sharding |
@@ -153,7 +158,7 @@ Principal agents (`pm`, `designer`, `developer`, `tester`, `techlead`) map to **
 skills per agent OK. Use `/craft` when writing or editing any skill.
 
 **Descriptions:** WHAT in English; invoke triggers in **English + Vietnamese** — bilingual recall for you, auto-discovery
-for model-invoked skills (`align-loop`, `domain-modeling`, `arch`, `dev`, `code-review`, `devops`, `collab`, `review`, `qa`, `task`, `track`).
+for model-invoked skills such as `dev`, `code-review`, `blast-radius`, `how`, `why`, `teach` and `unslop`.
 
 ## Remote skill provider (MCP)
 

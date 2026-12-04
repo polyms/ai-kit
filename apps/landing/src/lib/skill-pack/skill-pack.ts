@@ -97,6 +97,11 @@ export const PORTABLE_SKILL_STANDARD = 'docs/agents/portable-skills.md'
 const REVIEW_FIX_PROTOCOL = 'docs/agents/review-fix-protocol.md'
 
 export const ENGINEERING_SKILL_PATHS = {
+  'blast-radius': ['skills/blast-radius/SKILL.md'],
+  how: ['skills/how/SKILL.md'],
+  why: ['skills/why/SKILL.md'],
+  teach: ['skills/teach/SKILL.md'],
+  unslop: ['skills/unslop/SKILL.md'],
   'align-loop': [
     'skills/align-loop/SKILL.md',
     'skills/align-loop/GRILL-FORMAT.md',
@@ -275,6 +280,11 @@ const PACK_DESCRIPTIONS: Record<SkillPackName, string> = {
   'dev': 'Implementation from spec and disciplined debugging',
   'craft': 'Author, audit and improve AI skill methodology',
   'build-feature-map': 'Build and maintain project-owned behavior maps',
+  'blast-radius': 'Downstream regression risks and evidence for the safety of a change',
+  how: 'Source-grounded explanations of existing architecture and runtime flow',
+  why: 'Cited rationale for existing decisions from commits, pull requests and linked records',
+  teach: 'Paced explanations of existing code that combine behavior and recorded rationale',
+  unslop: 'Prose editing that removes formulaic AI patterns and preserves meaning and tone',
 }
 
 export type SkillPackFile = {

@@ -5,7 +5,7 @@
 AI Kit extends its existing engineering workflows with reusable research, business, requirements,
 documentation and ticket-authoring capabilities. The same skill source serves local coding assistants
 and remote MCP clients, without client-specific workflow forks. The native and live MCP catalogs
-in the portable-skills implementation have 27 canonical packs; the live MCP expansion takes effect
+in this checkout define 32 canonical packs; updates to the live MCP catalog take effect
 only after deployment. Immutable SDK release 0.3.5 retains its original 13 packs and content.
 Use the actual returned packCount and source/version metadata to distinguish these channels.
 
@@ -38,7 +38,7 @@ Agent applies workflow -> drafts Markdown -> authorized client integration (if r
 Knowledge retrieval and authoring remain the separate Ops CMS/Postgres capability on the same
 MCP endpoint. No new service, database, cache, dependency or MCP tool is introduced for skill delivery.
 
-## Canonical native and live MCP catalog (27 packs)
+## Canonical native and live MCP catalog (32 packs)
 
 | Pack     | Intended output                                        | Bundled references                                                           |
 | -------- | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
@@ -65,6 +65,11 @@ MCP endpoint. No new service, database, cache, dependency or MCP tool is introdu
 | dev | Implementation, TDD and debugging | tdd-guide.md, visual-ship.md, debug-loop.md |
 | e2e | Browser automation harness and CI test stability | invocation guide; no bundled design-spec workflow |
 | code-review | Standards, Spec and Simplify source review | standards-baseline.md, simplify-baseline.md |
+| blast-radius | Downstream risks and verification of a safety fact | Entry only |
+| how | Source-grounded walkthrough of existing code | Entry only |
+| why | Cited rationale for an existing decision or change | Entry only |
+| teach | Paced explanation of a change or subsystem | Entry only |
+| unslop | Revised prose with meaning and tone preserved | Entry only |
 | devops | Deploy/build/infra incident diagnosis | incident-templates.md, Knowledge and Ops CMS guides |
 | setup | Project configuration and execution profile | execution-profile.md and setup templates |
 | craft | Skill authoring and audit | glossary.md, invocation guide |
@@ -155,13 +160,17 @@ controlled test fixture are needed for pre-merge content checks.
 
 ## Workflow boundaries and legacy aliases
 
-The expanded live MCP catalog exposes 27 canonical packs, including all engineering responsibilities, after
+The expanded live MCP catalog exposes 32 canonical packs after
 deployment.
 Use reqs for discovery or lean PRD publication; task for standard tickets or vertical slicing;
 track for inspect/update or triage. Align composes align-loop and domain-modeling. Arch designs
 interfaces; arch-refactor assesses the codebase. Collab prepares feature packets; dev implements.
 QA owns functional verification; e2e owns automation. Review critiques artifacts; code-review
 assesses source changes. These skills keep independent invocation, contract and gates.
+Blast-radius traces downstream regressions beyond the diff. For conversational code explanations,
+how traces the current mechanism, why reads the historical record and teach combines their findings
+at the reader's pace. Docs produces standalone documentation. Unslop edits prose, comms drafts
+messages and polish refines visual UI.
 Setup, devops, craft and build-feature-map retain distinct responsibilities.
 
 Legacy names are not listed as competing skills. The list exposes legacyWorkflows metadata; get returns
@@ -254,7 +263,7 @@ pnpm build
 
 After merge and Vercel deployment, smoke-test with an authenticated MCP client:
 
-- Discover the actual packCount (27 for the expanded live MCP); fetch each and verify every expected file is
+- Discover the actual packCount (32 after deployment of this catalog); fetch each and verify every expected file is
   populated. Independently verify the immutable 0.3.5 catalog still has 13 packs.
 - Confirm unknown pack handling; verify design still includes uiKit and no raw-URL follow-up is needed.
 - Draft a task, bug and BRD using their templates; check standalone context, testable criteria and unknowns.

@@ -896,5 +896,41 @@
       "setup"
     ],
     "notes": "Preference update is scoped guidance, not a UI implementation request."
+  },
+  {
+    "id": "RT-BLAST-RADIUS-01",
+    "kind": "Route",
+    "prompt": "What could this cache cleanup change break outside the diff? Check whether active entries can be removed.",
+    "expected": ["blast-radius"],
+    "avoid": ["code-review", "dev"]
+  },
+  {
+    "id": "RT-HOW-01",
+    "kind": "Route",
+    "prompt": "Code nay chay the nao khi một cache entry hết hạn? Giải thích luồng hiện tại từ request tới storage.",
+    "expected": ["how"],
+    "avoid": ["arch", "why", "docs"]
+  },
+  {
+    "id": "RT-WHY-01",
+    "kind": "Route",
+    "prompt": "Why did the team choose a five-minute TTL? Check the introducing commit and PR discussion.",
+    "expected": ["why"],
+    "avoid": ["how", "review", "docs"]
+  },
+  {
+    "id": "RT-TEACH-01",
+    "kind": "Route",
+    "prompt": "Teach me this cache change. Walk me through what it does and why the team made it, one idea at a time.",
+    "expected": ["teach"],
+    "avoid": ["docs", "dev"],
+    "notes": "Teach is the entry workflow. It may invoke how and why after selection."
+  },
+  {
+    "id": "RT-UNSLOP-01",
+    "kind": "Route",
+    "prompt": "Sửa đoạn văn này cho bớt giống AI, giữ nguyên ý và giọng: Our cache serves as a pivotal component.",
+    "expected": ["unslop"],
+    "avoid": ["polish", "comms"]
   }
 ]

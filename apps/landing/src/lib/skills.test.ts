@@ -121,7 +121,7 @@ describe('MCP packs in the skill catalog', () => {
       const slugs = skills.map(skill => skill.slug)
       expect(new Set(slugs).size).toBe(slugs.length)
       expect([...slugs].sort()).toEqual(listSkillPacks().map(pack => pack.name).sort())
-      expect(slugs).toHaveLength(27)
+      expect(slugs).toHaveLength(32)
       expect(getSkillBySlug('to-prd', locale)?.slug).toBe('reqs')
       expect(getSkillBySlug('code-review', locale)?.slug).toBe('code-review')
       expect(getSkillBySlug('review', locale)?.slug).toBe('review')
@@ -152,6 +152,11 @@ describe('home catalog metadata', () => {
       ['align-loop', 'GRILL', 'Align loop'],
       ['domain-modeling', 'DOMAIN', 'Domain modeling'],
       ['code-review', 'AUDIT', 'Code review'],
+      ['blast-radius', 'IMPACT', 'Blast radius'],
+      ['how', 'FLOW', 'How'],
+      ['why', 'RATIONALE', 'Why'],
+      ['teach', 'TEACH', 'Teach'],
+      ['unslop', 'EDIT', 'Unslop'],
     ] as const
     for (const [slug, category, label] of restored) {
       expect(catalogCategory(slug)).toBe(category)

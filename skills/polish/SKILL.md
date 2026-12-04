@@ -2,10 +2,10 @@
 name: polish
 description: >-
   Visually improve or redesign an existing UI while preserving functionality and the repo design
-  language. Use for polish, unslop, generic or poor-looking UI, hierarchy, layout, color,
+  language. Use for UI polish, visual unslop, generic or poor-looking UI, hierarchy, layout, color,
   typography, spacing, làm đẹp giao diện, chỉnh UI, bớt giống AI, chinh giao dien, lam dep UI.
   Also help establish or update scoped visual preferences. Select by intent or explicit invocation.
-  Not for new feature specs, functional bugs or rebrands.
+  Use unslop for prose editing. New feature specs, functional bugs and rebrands have separate workflows.
 ---
 
 # Polish

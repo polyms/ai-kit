@@ -1,8 +1,7 @@
 # External skill references and licensing
 
-Reviewed 2026-11-18. AI Kit's repository LICENSE is MIT. This change uses independently written
-workflows, templates and evaluation prompts. External projects are conceptual references only;
-no third-party skill, code or substantial text is imported in this change.
+AI Kit's repository LICENSE is MIT. The table records conceptual references and attributed
+adaptations. See the file-level records below for reused expression and its license.
 
 | Source                                                                                                          | Observed license                           | Use in AI Kit                                                    |
 | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------- |
@@ -16,6 +15,25 @@ no third-party skill, code or substantial text is imported in this change.
 | [Asklear Commercial Deep Research](https://github.com/Asklear/commercial-deep-research-skill/blob/main/LICENSE) | MIT                                        | Commercial research coverage ideas                               |
 | [VoltAgent Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills/blob/main/LICENSE)           | MIT for the catalog                        | Discovery only; linked projects have independent licenses        |
 | [Agent Skills Specification](https://github.com/agentskills/agentskills)                                        | Apache-2.0                                 | Progressive disclosure and interoperable packaging concepts      |
+| [pstack 0.15.51](https://github.com/cursor/plugins/tree/main/pstack)                                              | MIT, Copyright (c) 2026 Lauren Tan         | Adapted impact review, code explanation and prose editing workflows |
+
+## Pstack file-level provenance
+
+The supplied `pstack-for-ai-kit.zip` identifies pstack 0.15.51 and source cache revision
+`eae858f3b0c8f6feb1cc2b37095d13133261fc58`. Its five skill entries are the source of the
+adaptations below. Each AI Kit entry retains the supplied copyright and complete MIT license so
+individual pack downloads carry the notice.
+
+| AI Kit entry | Source path in pstack | Adapted methodology |
+| --- | --- | --- |
+| [Blast radius](../../skills/blast-radius/SKILL.md) | `skills/blast-radius/SKILL.md` | Safety fact, evidence ladder and downstream risk report |
+| [How](../../skills/how/SKILL.md) | `skills/how/SKILL.md` | Read-only architecture exploration and mental-model brief |
+| [Why](../../skills/why/SKILL.md) | `skills/why/SKILL.md` | Commit and PR evidence, labeled inferences and gaps |
+| [Teach](../../skills/teach/SKILL.md) | `skills/teach/SKILL.md` | How and why composition, pacing and progressive diagrams |
+| [Unslop](../../skills/unslop/SKILL.md) | `skills/unslop/SKILL.md` | Stable rule IDs and scan-then-rewrite prose editing |
+
+The adaptations use the project's authorized routes, portable host capabilities and AI Kit
+invocation metadata in place of pstack's client-specific instructions.
 
 Existing `craft` guidance identifies its adapted source as
 [writing-great-skills at 6bcbcb0](https://github.com/mattpocock/skills/blob/6bcbcb09e2f1ed5fa20b4e890c732ecbb58c6b64/skills/productivity/writing-great-skills/SKILL.md).

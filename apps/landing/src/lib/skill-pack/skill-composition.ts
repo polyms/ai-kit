@@ -64,6 +64,87 @@ export type SkillContract = {
 }
 
 export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
+  'blast-radius': {
+    context: [
+      {
+        key: 'change',
+        importance: 'required',
+        description: 'Target repository and exact comparison or supplied patch.',
+      },
+      {
+        key: 'verification',
+        importance: 'recommended',
+        description: 'Authorized environment and safe verification routes for affected behavior.',
+      },
+    ],
+    accepts: ['context', 'evidence', 'change-receipt'],
+    produces: ['review-findings', 'evidence'],
+    readyWhen:
+      'The safety fact has an evidence level and is marked unproven when warranted. Findings distinguish cited downstream risks, checked cases and pending verification.',
+  },
+  how: {
+    context: [
+      {
+        key: 'mechanism',
+        importance: 'required',
+        description: 'Question, target subsystem or change, and accessible source at the relevant revision.',
+      },
+    ],
+    accepts: ['context', 'evidence', 'change-receipt'],
+    produces: ['message'],
+    readyWhen:
+      'The explanation traces a representative flow, names ownership boundaries and cites the current source or states gaps.',
+  },
+  why: {
+    context: [
+      {
+        key: 'decision',
+        importance: 'required',
+        description: 'Existing decision or change to explain, with repository or record identity.',
+      },
+      {
+        key: 'history',
+        importance: 'recommended',
+        description: 'Introducing and follow-up commits, PR discussion and linked decision records.',
+      },
+    ],
+    accepts: ['context', 'decision', 'evidence', 'change-receipt'],
+    produces: ['message'],
+    readyWhen:
+      'Documented rationale is cited, inferences are labeled and unanswered questions remain explicit.',
+  },
+  teach: {
+    context: [
+      {
+        key: 'subject',
+        importance: 'required',
+        description: 'Existing change or subsystem and the question the reader wants answered.',
+      },
+      {
+        key: 'reader',
+        importance: 'recommended',
+        description: 'Reader goal and prior knowledge from the conversation.',
+      },
+    ],
+    accepts: ['context', 'evidence', 'decision', 'change-receipt', 'message'],
+    produces: ['message'],
+    readyWhen:
+      'One paced explanation answers the learning question, preserves source qualifications and builds any complex visual incrementally.',
+  },
+  unslop: {
+    context: [
+      {
+        key: 'prose',
+        importance: 'required',
+        description: 'Text to revise, including any fixed wording, citations or formatting constraints.',
+      },
+      { key: 'voice', importance: 'recommended', description: 'Intended audience, tone and language.' },
+    ],
+    accepts: ['message', 'document'],
+    produces: ['message', 'document'],
+    readyWhen:
+      'The revised prose removes identified patterns while preserving source meaning, evidence and intended tone.',
+  },
   'align-loop': {
     context: [{ key: 'target', importance: 'required', description: 'Requested outcome, target project and available approved decisions or evidence.' }],
     accepts: ["context","requirements","decision","evidence"],

@@ -9,6 +9,53 @@ export type SkillRoutingHint = {
 }
 
 export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
+  'blast-radius': {
+    useWhen: [
+      'What could this change break outside the diff? Verify the safety fact.',
+      'Kiểm tra phạm vi ảnh hưởng, thay đổi này có thể làm hỏng gì?',
+    ],
+    avoidWhen:
+      'Use code-review for Standards, Spec and Simplify review, and qa for functional acceptance. Blast-radius is read-only by default.',
+    relatedSkills: ['code-review', 'dev', 'qa', 'how', 'why', 'unslop'],
+    starter: 'entry',
+  },
+  how: {
+    useWhen: [
+      'Explain how existing code works, its architecture, runtime flow or ownership',
+      'Code này chạy thế nào, luồng đi qua đâu, module nào phụ trách?',
+    ],
+    avoidWhen:
+      'Use why for historical rationale, arch for new seam design and docs for standalone documentation.',
+    relatedSkills: ['why', 'teach', 'arch', 'docs'],
+    starter: 'entry',
+  },
+  why: {
+    useWhen: [
+      'Explain why an existing decision or change was made using the historical record',
+      'Vì sao chọn cách này, vì sao đổi đoạn code này?',
+    ],
+    avoidWhen: 'Use how to trace current behavior and review to critique a proposal or decision artifact.',
+    relatedSkills: ['how', 'teach', 'docs', 'review'],
+    starter: 'entry',
+  },
+  teach: {
+    useWhen: [
+      'Teach me this change or subsystem in conversation',
+      'Chỉ mình hiểu thay đổi này, giải thích để mình nắm cả cách chạy và lý do',
+    ],
+    avoidWhen: 'Use how or why for a focused question, and docs for a standalone guide.',
+    relatedSkills: ['how', 'why', 'unslop', 'docs'],
+    starter: 'entry',
+  },
+  unslop: {
+    useWhen: [
+      'Edit supplied prose to remove formulaic AI writing while preserving meaning and tone',
+      'Sửa văn cho tự nhiên, bớt giống AI trong bài viết',
+    ],
+    avoidWhen: 'Use polish for visual or UI unslop and comms to draft a new stakeholder message.',
+    relatedSkills: ['docs', 'comms', 'teach'],
+    starter: 'entry',
+  },
   'align-loop': {
     useWhen: ["Stress-test a plan one decision at a time; resolve decision branches","Grill, làm rõ từng quyết định"],
     avoidWhen: "Do not run full alignment or write glossary/ADR unless needed; use domain-modeling for active model changes.",
@@ -41,8 +88,8 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
   },
   'code-review': {
     useWhen: ['Review source code, a commit, PR or diff for Standards, Spec and Simplify', 'Review PR, rà soát mã nguồn, kiểm tra diff trước merge', 'Review and fix until ready, tự review và sửa đến khi đạt gate'],
-    avoidWhen: 'Review of requirements, proposals, business documents or plans belongs to review. Do not implement fixes or merge unless separately authorized.',
-    relatedSkills: ['dev', 'arch', 'reqs', 'qa'],
+    avoidWhen: 'Review of requirements, proposals, business documents or plans belongs to review. Use blast-radius for breakage outside the diff. Do not implement fixes or merge unless separately authorized.',
+    relatedSkills: ['dev', 'arch', 'reqs', 'qa', 'blast-radius'],
     starter: 'entry',
   },
   'align': {
@@ -53,8 +100,8 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
   },
   'arch': {
     useWhen: ["Design module interfaces, seams, depth, locality or testability","Thiết kế module, seam, interface"],
-    avoidWhen: "Use arch-refactor for architecture scanning and candidate reports; code-review for diff review.",
-    relatedSkills: ["arch-refactor","domain-modeling","dev"],
+    avoidWhen: "Use arch-refactor for architecture scanning and candidate reports, code-review for diff review and how to explain existing architecture.",
+    relatedSkills: ["arch-refactor","domain-modeling","dev","how"],
     starter: 'entry',
   },
   'dev': {
@@ -108,13 +155,13 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
   polish: {
     useWhen: [
       'Implement scoped visual refinement of existing UI, or audit/propose only when requested, without a new feature spec',
-      'Chỉnh giao diện hiện có cho đẹp hơn, bớt AI, tinh chỉnh UI, unslop',
+      'Chỉnh giao diện hiện có cho đẹp hơn, bớt AI, tinh chỉnh UI, visual unslop',
       'Giao diện nhìn chưa đẹp, chỉnh spacing/layout/hierarchy, lam dep UI, chinh giao dien',
       'Establish or update scoped visual preferences, aesthetic references and art direction for a product',
       'Xây dựng hoặc cập nhật visual preferences, gu thiết kế và reference cho sản phẩm',
     ],
-    avoidWhen: 'Use design for new screen specs, formal redesign specs or a general UI score; dev for functional bugs; review for non-UI artifacts.',
-    relatedSkills: ['design', 'dev', 'code-review', 'qa'],
+    avoidWhen: 'Use design for new screen specs, formal redesign specs or a general UI score, dev for functional bugs, review for non-UI artifact critique and unslop for prose editing.',
+    relatedSkills: ['design', 'dev', 'code-review', 'qa', 'unslop'],
     starter: 'primary',
   },
   research: {
@@ -143,8 +190,8 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Viết tài liệu, biên bản, bàn giao',
       "Soạn hướng dẫn, biên bản, tài liệu bàn giao; viet tai lieu",
     ],
-    avoidWhen: 'Use comms for short replies and reqs for requirements. Không dùng cho comment ngắn hoặc đặc tả yêu cầu.',
-    relatedSkills: ['research', 'reqs', 'review', 'comms'],
+    avoidWhen: 'Use comms for short replies and reqs for requirements. Use how, why or teach for conversational code explanations. Không dùng cho comment ngắn hoặc đặc tả yêu cầu.',
+    relatedSkills: ['research', 'reqs', 'review', 'comms', 'how', 'why', 'teach'],
     starter: 'entry',
   },
   task: {
@@ -200,7 +247,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       "Soạn cmt trả lời KH, viết mail; soan cmt tra loi KH",
     ],
     avoidWhen: 'Use docs for standalone documents and track for ticket metadata changes. Không dùng để đổi metadata ticket hoặc viết tài liệu dài.',
-    relatedSkills: ['track', 'business', 'docs'],
+    relatedSkills: ['track', 'business', 'docs', 'unslop'],
     starter: 'primary',
   },
   review: {
