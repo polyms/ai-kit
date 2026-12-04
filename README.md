@@ -192,20 +192,35 @@ first; the Codex/Copilot installer uses Node.js and the repo's YAML parser.
 
 | Tool            | Agents                                                   | Skills                                  |
 | --------------- | -------------------------------------------------------- | --------------------------------------- |
-| **Cursor**      | `~/.cursor/agents` (dir → repo)                          | `~/.cursor/skills` (dir → repo)         |
+| **Cursor**      | `~/.cursor/agents` (per-file)                            | `~/.cursor/skills` (per-skill symlinks) |
 | **Claude Code** | `~/.claude/agents` (per-file)                            | `~/.claude/skills` (per-skill symlinks) |
 | **Codex**       | `~/.codex/agents/*.toml` (generated role pointers)       | `~/.agents/skills` (per-skill symlinks) |
 | **Copilot**     | `~/.copilot/agents/*.agent.md` (generated role pointers) | `~/.agents/skills` (shared with Codex)  |
 
 Codex respects `CODEX_HOME` for its agent directory; user skills remain under
-`~/.agents/skills`. Skill edits and agent body edits are read from this checkout.
-Rerun bootstrap after adding skills/roles or changing role names/descriptions.
-Existing Codex entries are backed up as `.bak`, `.bak.1`, etc. before replacement
-under `~/.agents/ai-kit-backups/skills` and `$CODEX_HOME/ai-kit-backups/agents`
-(`CODEX_HOME` defaults to `~/.codex`), outside skill/agent discovery folders.
-Copilot role backups live under `~/.copilot/ai-kit-backups/agents`.
-Unrelated entries are preserved. The installer does not change global MCP settings
-or VS Code user settings. The `codex`/`copilot` targets do not modify Cursor/Claude installs.
+`~/.agents/skills`. Cursor also links each kit rule under `~/.cursor/rules`.
+Skill and role body edits are read from this checkout. After updating or moving the checkout,
+rerun bootstrap for the clients you use, then start new sessions.
+
+All targets preserve unrelated personal entries. A conflicting entry with the same name as a kit
+skill, role or rule is backed up before replacement under the client root's
+`ai-kit-backups/skills`, `ai-kit-backups/agents` or `ai-kit-backups/rules`.
+Shared skill backups use `~/.agents/ai-kit-backups/skills`; Codex role backups use
+`$CODEX_HOME/ai-kit-backups/agents` (default `~/.codex`); Copilot role backups use
+`~/.copilot/ai-kit-backups/agents`. Earlier backups are never overwritten.
+
+Legacy Cursor whole-directory links to this checkout and dangling discovery-root links are
+backed up under `ai-kit-backups/roots` and replaced by real discovery directories with individual
+links. A live root symlink to a different directory, or a non-directory root, stops installation
+rather than writing through it. Inspect the path and preserve/migrate its contents before rerunning.
+Old whole-directory `.bak` backups are left untouched; inspect them for personal entries from
+earlier installations. A moved checkout repairs current named entries; links to removed skills
+in unknown old checkouts and unrecognized stale generated roles require manual inspection.
+
+Bootstrap is safe to rerun after an interrupted install; do not run concurrent installers.
+Inspect backups before restoring an entry to its original path (relative links are stored as-is).
+The installer does not change global MCP settings or VS Code user settings.
+The `codex`/`copilot` targets do not modify Cursor/Claude installs.
 
 Manual-only skills retain `disable-model-invocation: true` for Cursor/Claude/Copilot
 and add `agents/openai.yaml` policy for Codex. Kit `/name` examples remain valid for
@@ -229,19 +244,12 @@ Restart your editor or start a new chat session after bootstrap. For `polish`, v
 `/skills` and try an ordinary existing-UI refinement request without a skill name. Explicit
 `$polish` is a separate activation check; neither installation nor a green CI proves host routing.
 
-### Manual setup
+### Install or update a single client
 
-```bash
-ln -sfn ~/src/ai-kit/skills/reqs ~/.cursor/skills/reqs
-ln -sfn ~/src/ai-kit/agents/pm.md ~/.cursor/agents/pm.md
-ln -sfn ~/src/ai-kit/agents/designer.md ~/.cursor/agents/designer.md
-ln -sfn ~/src/ai-kit/agents/developer.md ~/.cursor/agents/developer.md
-ln -sfn ~/src/ai-kit/agents/tester.md ~/.cursor/agents/tester.md
-ln -sfn ~/src/ai-kit/agents/techlead.md ~/.cursor/agents/techlead.md
-# Claude Code (if ~/.claude/agents exists):
-ln -sfn ~/src/ai-kit/agents/pm.md ~/.claude/agents/pm.md
-# …same pattern for designer, developer, tester, techlead
-```
+Use `bash bootstrap.sh cursor` or `bash bootstrap.sh claude` for a Bash-only install.
+Use `pnpm bootstrap codex` or `pnpm bootstrap copilot` after installing dependencies.
+Prefer bootstrap over manual force-link commands: it checks discovery roots, preserves collisions
+and retires stale links owned by this checkout.
 
 ## Usage
 

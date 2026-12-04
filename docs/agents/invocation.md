@@ -13,7 +13,8 @@ Codex and GitHub Copilot also apply [client compatibility](client-compatibility.
 Keep existing frontmatter for Cursor/Claude and Copilot; manual-only skills additionally
 declare `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex.
 `/name` below is kit notation; use `$name` or `/skills` in Codex CLI/IDE and the current
-client's skill picker elsewhere. Selecting a workflow and reading its reference files
+client's skill picker elsewhere. Put native real-source path guidance before the first kit-relative
+reference in every skill entry. Selecting a workflow and reading its reference files
 are different operations. Principal agents may read their explicitly delegated playbooks.
 
 Every `skills/<name>/SKILL.md` is a skill. The axis that splits them is **invocation** — who can reach it:

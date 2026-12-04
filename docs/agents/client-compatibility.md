@@ -1,7 +1,8 @@
 # Client compatibility
 
-Apply these adaptations only in **Codex** or **GitHub Copilot in VS Code**. Cursor and
-Claude Code retain their existing paths, invocation flags, and tool instructions. Identify
+Apply the invocation and runtime adaptations in **Codex** or **GitHub Copilot in VS Code**.
+Native reference resolution and safe installation guidance apply to all four clients; Cursor and
+Claude Code retain their invocation flags and tool instructions. Identify
 the active agent harness from session capabilities, not from the selected model name.
 
 ## Skills and explicit invocation
@@ -38,10 +39,12 @@ Codex and Copilot discover project skills in `.agents/skills/` and personal skil
 Generated principal adapters live in `$CODEX_HOME/agents/*.toml` (default `~/.codex`)
 and `~/.copilot/agents/*.agent.md`. Adapters point back to `agents/*.md` in this checkout.
 Do not copy a second role body or force a model/tool allowlist in the adapter.
+Cursor and Claude use individual skill/role links; Cursor rules are linked individually too.
+See the repository README quick start for backups and migration.
 
-For symlinked kit skills, resolve the real `SKILL.md` path (for example `realpath` or the host's
+For all native clients with symlinked kit skills, resolve the real `SKILL.md` path (for example `realpath` or the host's
 equivalent) before resolving relative Markdown links. Resolve `../../docs/agents/` against that
-real skill directory, not the consumer repo or `~/.agents`. If the link is stale, report it and
+real skill directory, not the consumer repo or a lexical discovery path. If the link is stale, report it and
 request the canonical source; never silently skip a required protocol. A model-invoked skill like
 `polish` can be selected on relevant natural-language intent; `$polish` remains an explicit choice.
 

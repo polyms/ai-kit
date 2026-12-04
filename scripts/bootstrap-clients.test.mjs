@@ -19,7 +19,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
 
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const repo = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'))
 
 test('checkout includes the compatibility guide and production MCP configurations advertised by the site', () => {
   assert.ok(existsSync(join(repo, 'docs/agents/client-compatibility.md')))
@@ -177,9 +177,9 @@ test('all target also preserves Cursor and Claude installation paths', t => {
   const { home, run } = fixture(t)
   const result = run('all')
   assert.equal(result.status, 0, result.stderr)
-  assert.equal(readlinkSync(join(home, '.cursor/skills')), join(repo, 'skills'))
-  assert.equal(readlinkSync(join(home, '.cursor/agents')), join(repo, 'agents'))
-  assert.equal(readlinkSync(join(home, '.claude/skills/dev')), `${join(repo, 'skills/dev')}/`)
+  assert.equal(readlinkSync(join(home, '.cursor/skills/dev')), join(repo, 'skills/dev'))
+  assert.equal(readlinkSync(join(home, '.cursor/agents/pm.md')), join(repo, 'agents/pm.md'))
+  assert.equal(readlinkSync(join(home, '.claude/skills/dev')), join(repo, 'skills/dev'))
   assert.equal(readlinkSync(join(home, '.claude/agents/pm.md')), join(repo, 'agents/pm.md'))
   assert.ok(existsSync(join(home, '.copilot/agents/pm.agent.md')))
 })
@@ -244,7 +244,7 @@ for (const client of ['cursor', 'claude']) {
     assert.equal(existsSync(join(home, '.copilot')), false)
     assert.equal(existsSync(codexHome), false)
     if (client === 'cursor') {
-      assert.equal(readlinkSync(join(home, '.cursor/rules')), join(repo, '.cursor/rules'))
+      assert.equal(readlinkSync(join(home, '.cursor/rules/skill-invocation.mdc')), join(repo, '.cursor/rules/skill-invocation.mdc'))
       assert.equal(existsSync(join(home, '.claude')), false)
     } else {
       assert.equal(readlinkSync(join(home, '.claude/agents/pm.md')), join(repo, 'agents/pm.md'))
@@ -539,4 +539,124 @@ test('review and fix activates before the first review, without bypassing small-
   assert.match(review, /actionable in-scope suggestions also enter the authorized fix loop/)
   assert.match(read('skills/setup/SKILL.md'), /Review-Fix Protocol from the installed/)
   assert.match(read('scripts/bootstrap-clients.mjs'), /Resolve relative kit links from the real source file/)
+})
+
+for (const [client, root] of [['cursor', '.cursor'], ['claude', '.claude']]) {
+  test(`${client} backs up only conflicting entries and keeps custom entries discoverable`, t => {
+    const { home, run } = fixture(t)
+    const config = join(home, root)
+    const skills = join(config, 'skills')
+    const agents = join(config, 'agents')
+    const backups = join(config, 'ai-kit-backups/skills')
+    mkdirSync(join(skills, 'personal'), { recursive: true })
+    mkdirSync(join(skills, 'dev'))
+    mkdirSync(agents)
+    mkdirSync(join(backups, 'dev.bak'), { recursive: true })
+    writeFileSync(join(skills, 'personal/SKILL.md'), 'personal skill')
+    writeFileSync(join(skills, 'dev/SKILL.md'), 'conflicting skill')
+    writeFileSync(join(backups, 'dev.bak/keep'), 'previous backup')
+    writeFileSync(join(agents, 'personal.md'), 'personal role')
+    writeFileSync(join(agents, 'pm.md'), 'conflicting role')
+    symlinkSync('/missing/foreign', join(skills, 'foreign'))
+    symlinkSync(join(repo, 'skills', 'removed-skill'), join(skills, 'removed-skill'))
+    symlinkSync(join(repo, 'skills', 'to-prd'), join(skills, 'to-prd'))
+    if (client === 'cursor') {
+      mkdirSync(join(config, 'rules'))
+      writeFileSync(join(config, 'rules/personal.mdc'), 'personal rule')
+      writeFileSync(join(config, 'rules/skill-invocation.mdc'), 'conflicting rule')
+    }
+    const first = run(client)
+    assert.equal(first.status, 0, first.stderr)
+    assert.equal(readFileSync(join(skills, 'personal/SKILL.md'), 'utf8'), 'personal skill')
+    assert.equal(readFileSync(join(agents, 'personal.md'), 'utf8'), 'personal role')
+    assert.equal(readFileSync(join(backups, 'dev.bak/keep'), 'utf8'), 'previous backup')
+    assert.equal(readFileSync(join(backups, 'dev.bak.1/SKILL.md'), 'utf8'), 'conflicting skill')
+    assert.equal(readFileSync(join(config, 'ai-kit-backups/agents/pm.md.bak'), 'utf8'), 'conflicting role')
+    assert.equal(realpathSync(join(skills, 'dev')), realpathSync(join(repo, 'skills/dev')))
+    assert.equal(realpathSync(join(agents, 'pm.md')), realpathSync(join(repo, 'agents/pm.md')))
+    assert.equal(readlinkSync(join(skills, 'foreign')), '/missing/foreign')
+    for (const name of ['removed-skill', 'to-prd']) {
+      assert.equal(lstatSync(join(skills, name), { throwIfNoEntry: false }), undefined)
+      assert.ok(lstatSync(join(backups, name + '.bak')).isSymbolicLink())
+    }
+    if (client === 'cursor') {
+      assert.equal(readFileSync(join(config, 'rules/personal.mdc'), 'utf8'), 'personal rule')
+      assert.equal(readFileSync(join(config, 'ai-kit-backups/rules/skill-invocation.mdc.bak'), 'utf8'), 'conflicting rule')
+    }
+    const second = run(client)
+    assert.equal(second.status, 0, second.stderr)
+    assert.doesNotMatch(second.stdout, /Backup:|Linked:/)
+  })
+}
+
+test('legacy Cursor root links migrate without modifying the checkout or earlier backups', t => {
+  const { home, run } = fixture(t)
+  const config = join(home, '.cursor')
+  mkdirSync(config)
+  for (const [name, source] of [['skills', 'skills'], ['agents', 'agents'], ['rules', '.cursor/rules']]) {
+    symlinkSync(join(repo, source), join(config, name))
+  }
+  mkdirSync(join(config, 'skills.bak'))
+  writeFileSync(join(config, 'skills.bak/keep'), 'old backup')
+  const result = run('cursor')
+  assert.equal(result.status, 0, result.stderr)
+  for (const name of ['skills', 'agents', 'rules']) {
+    assert.ok(lstatSync(join(config, name)).isDirectory())
+    assert.ok(lstatSync(join(config, 'ai-kit-backups/roots', name + '.bak')).isSymbolicLink())
+  }
+  assert.equal(readFileSync(join(config, 'skills.bak/keep'), 'utf8'), 'old backup')
+  assert.equal(realpathSync(join(config, 'skills/dev/SKILL.md')), join(repo, 'skills/dev/SKILL.md'))
+  assert.equal(realpathSync(join(config, 'agents/pm.md')), join(repo, 'agents/pm.md'))
+})
+
+for (const [client, root] of [
+  ['codex', '.agents'], ['copilot', '.agents'], ['cursor', '.cursor'], ['claude', '.claude'],
+]) {
+  test(`${client} refuses foreign discovery roots without modifying their contents`, t => {
+    const { home, run } = fixture(t)
+    const config = join(home, root)
+    const foreign = join(home, 'foreign')
+    mkdirSync(config)
+    mkdirSync(foreign)
+    writeFileSync(join(foreign, 'keep'), 'personal')
+    symlinkSync(foreign, join(config, 'skills'))
+    const result = run(client)
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /Refusing to modify linked discovery directory/)
+    assert.equal(readlinkSync(join(config, 'skills')), foreign)
+    assert.deepEqual(readdirSync(foreign), ['keep'])
+    assert.equal(readFileSync(join(foreign, 'keep'), 'utf8'), 'personal')
+  })
+
+  test(`${client} repairs broken roots and stale named entries after moving a checkout`, t => {
+    const { home, run } = fixture(t)
+    const config = join(home, root)
+    mkdirSync(config)
+    symlinkSync(join(home, 'old-checkout', 'skills'), join(config, 'skills'))
+    let result = run(client)
+    assert.equal(result.status, 0, result.stderr)
+    assert.ok(lstatSync(join(config, 'ai-kit-backups/roots/skills.bak')).isSymbolicLink())
+    const entry = join(config, 'skills/dev')
+    rmSync(entry)
+    symlinkSync(join(home, 'old-checkout', 'skills/dev'), entry)
+    symlinkSync(join(repo, 'skills', 'removed-skill'), join(config, 'skills/removed-skill'))
+    result = run(client)
+    assert.equal(result.status, 0, result.stderr)
+    assert.equal(realpathSync(join(entry, 'SKILL.md')), join(repo, 'skills/dev/SKILL.md'))
+    assert.ok(lstatSync(join(config, 'ai-kit-backups/skills/dev.bak')).isSymbolicLink())
+    assert.equal(lstatSync(join(config, 'skills/removed-skill'), { throwIfNoEntry: false }), undefined)
+  })
+}
+
+test('shared skill root linked to the kit migrates instead of modifying kit source', t => {
+  const { home, run } = fixture(t)
+  const root = join(home, '.agents')
+  mkdirSync(root)
+  symlinkSync(join(repo, 'skills'), join(root, 'skills'))
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  assert.ok(lstatSync(join(root, 'skills')).isDirectory())
+  assert.ok(lstatSync(join(root, 'ai-kit-backups/roots/skills.bak')).isSymbolicLink())
+  assert.ok(lstatSync(join(repo, 'skills/dev')).isDirectory())
+  assert.equal(realpathSync(join(root, 'skills/dev/SKILL.md')), join(repo, 'skills/dev/SKILL.md'))
 })
