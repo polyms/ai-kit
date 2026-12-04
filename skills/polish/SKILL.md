@@ -31,7 +31,8 @@ update. No existing screen, UI edit, mockup or render verification is required f
 Confirm only unresolved durable choices; do not turn preference approval into UI edit authority.
 For a combined request, establish the applicable context and continue the requested polish.
 
-**References:** Apply the [portable skill standard](../../docs/agents/portable-skills.md) and execution profile;
+**References:** Apply the [portable skill standard](../../docs/agents/portable-skills.md) and
+execution profile;
 Codex/Copilot use [client compatibility](../../docs/agents/client-compatibility.md). Load
 [visual craft](visual-craft.md) for broad or repeated polish; MCP starter includes it. For systemic
 or repeated visual debt also read [art direction](art-direction.md); MCP request the exact path
