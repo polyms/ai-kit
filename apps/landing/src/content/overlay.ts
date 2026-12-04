@@ -1403,16 +1403,16 @@ export const skillOverlays: SkillOverlay[] = [
     domain: 'authoring',
     githubPath: 'skills/copyedit/',
     description: {
-      en: 'Make existing prose sound natural while preserving its meaning.',
-      vi: 'Sửa văn bản cho tự nhiên và giữ nguyên ý.',
+      en: 'Refine existing prose for clarity and flow while preserving its meaning.',
+      vi: 'Chỉnh câu chữ cho rõ ràng, mạch lạc và giữ nguyên ý.',
     },
     summary: {
-      en: 'Scan for formulaic phrasing, then revise the passages that need it.',
-      vi: 'Tìm lối diễn đạt rập khuôn rồi sửa những đoạn cần sửa.',
+      en: 'Smooth awkward wording or expand terse passages to explain ideas already present in the draft.',
+      vi: 'Chỉnh câu chưa mượt hoặc viết đầy đủ hơn để làm rõ ý đã có trong bản nháp.',
     },
     whenToUse: {
-      en: 'Use when a draft sounds generic or formulaic.',
-      vi: 'Dùng khi bản nháp nghe chung chung hoặc rập khuôn.',
+      en: 'Use when a draft needs more polished wording or clearer transitions.',
+      vi: 'Dùng khi bản nháp cần chỉn chu hơn hoặc cần nối ý rõ hơn.',
     },
     boundaries: {
       en: 'Use polish for visual refinement of a UI.',
@@ -1426,16 +1426,16 @@ export const skillOverlays: SkillOverlay[] = [
     ],
     howTo: [
       {
-        en: 'Identify formulaic patterns using the stable rules.',
-        vi: 'Dùng bộ quy tắc có mã cố định để nhận diện lối viết rập khuôn.',
+        en: 'Identify unclear references, abrupt transitions or formulaic wording.',
+        vi: 'Tìm câu thiếu rõ ràng, đoạn chuyển ý gấp hoặc cách diễn đạt rập khuôn.',
       },
       {
-        en: 'Rewrite the flagged passages in the intended voice.',
-        vi: 'Viết lại các đoạn đã xác định theo giọng văn mong muốn.',
+        en: 'Refine the passages in the intended voice and expand wording where it clarifies an existing idea.',
+        vi: 'Chỉnh theo giọng văn mong muốn và viết đầy đủ hơn ở chỗ cần làm rõ ý có sẵn.',
       },
       {
-        en: 'Compare the revision against the original claims and citations.',
-        vi: 'Đối chiếu bản sửa với các nhận định và nguồn trích dẫn ban đầu.',
+        en: 'Check the revision against the original claims, commitments and citations.',
+        vi: 'Đối chiếu bản sửa với nhận định, cam kết và nguồn trích dẫn ban đầu.',
       },
     ],
     doneWhen: {

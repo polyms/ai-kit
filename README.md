@@ -141,7 +141,7 @@ reflects the server version. Select the relevant workflow within each skill; exe
 | [`/how`](skills/how/) | Existing architecture, ownership and runtime flow |
 | [`/why`](skills/why/) | Historical rationale from commits, PRs and decision records |
 | [`/teach`](skills/teach/) | Conversational teaching for code changes and subsystems |
-| [`/copyedit`](skills/copyedit/) | Edit existing prose for natural wording and clarity |
+| [`/copyedit`](skills/copyedit/) | Refine wording and expand existing ideas for clarity |
 | [`/plan`](skills/plan/) | Effort, dependencies, capacity and delivery planning |
 | [`/qa`](skills/qa/) | Functional test design, UAT and verification |
 | [`/e2e`](skills/e2e/) | Browser automation harness, flake, journey and CI sharding |

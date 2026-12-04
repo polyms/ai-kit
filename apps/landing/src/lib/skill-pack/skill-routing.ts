@@ -50,8 +50,8 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
   },
   copyedit: {
     useWhen: [
-      'Copyedit existing text, make this draft sound natural, unslop the landing page copy',
-      'Sửa câu chữ, gọt văn cho tự nhiên, bớt giống AI trong bản nháp hoặc phần chữ trên giao diện',
+      'Make this draft sound polished or natural, expand the wording for clarity, unslop the landing page copy',
+      'Chỉnh câu chữ cho chỉn chu, viết đầy đủ hơn cho rõ ý, sửa văn cho tự nhiên hoặc bớt giống AI',
     ],
     avoidWhen:
       'Use polish for visual changes, comms for a new message and docs for authoring a guide or updating its technical content. If page copy versus visuals is unclear, ask which to edit.',

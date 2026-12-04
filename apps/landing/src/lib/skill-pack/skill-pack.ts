@@ -284,7 +284,7 @@ const PACK_DESCRIPTIONS: Record<SkillPackName, string> = {
   how: 'Source-grounded explanations of existing architecture and runtime flow',
   why: 'Cited rationale for existing decisions from commits, pull requests and linked records',
   teach: 'Paced explanations of existing code that combine behavior and recorded rationale',
-  copyedit: 'Edit existing prose for natural wording and clarity while preserving meaning and tone',
+  copyedit: 'Refine existing prose for clarity and flow, expanding the wording when needed',
 }
 
 export type SkillPackFile = {

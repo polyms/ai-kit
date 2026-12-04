@@ -143,7 +143,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     accepts: ['message', 'document'],
     produces: ['message', 'document'],
     readyWhen:
-      'The revised prose removes identified patterns while preserving source meaning, evidence and intended tone.',
+      'The revision improves wording or flow and clarifies source ideas as needed. Every added detail follows from the source, and commitments, evidence and tone are preserved.',
   },
   'align-loop': {
     context: [{ key: 'target', importance: 'required', description: 'Requested outcome, target project and available approved decisions or evidence.' }],

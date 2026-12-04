@@ -1,9 +1,9 @@
 ---
 name: copyedit
 description: >-
-  Copyedit existing prose for natural wording and clarity while preserving meaning and tone.
-  Use for "unslop this text", "make this draft sound natural", "sửa câu chữ cho bớt giống AI",
-  or sua van cho tu nhien. Use polish for visual UI refinement and comms for drafting a new message.
+  Refine existing prose for natural wording, clarity and flow while preserving meaning and tone.
+  Use for "make this sound polished", "expand this paragraph for clarity", "unslop this text",
+  "viết đầy đủ hơn cho rõ ý", or chinh cau chu cho chi chu. Use polish for visuals and comms for a new message.
 ---
 
 # Copyedit
@@ -18,12 +18,20 @@ For a request like "unslop the landing page" that leaves the target ambiguous, c
 the user means wording, visuals or both. Use docs for writing a new guide or verifying and
 updating factual documentation.
 
-1. **Scan.** Read the supplied prose and identify patterns by rule ID. Use the intended reader,
-   tone and format already given. Treat citations, exact quotes, technical names and evidence-bearing
-   qualifications as constraints.
-2. **Rewrite.** Edit the flagged passages in the user's language. Preserve claims, meaning, intent and
-   tone. Check the revision against the source so it adds no unsupported facts and keeps necessary
-   uncertainty. Return the revised prose. Include rule IDs if the user asks for an audit.
+1. **Scan.** Read the supplied prose for unclear references, abrupt transitions and formulaic
+   phrasing. Use the rule IDs where they apply. Treat the intended reader, tone, format, citations,
+   exact quotes, technical names and evidence-bearing qualifications as constraints.
+2. **Revise.** Improve wording, flow and sentence structure in the user's language. Expand terse
+   wording when it helps the reader follow an idea already in the draft. Spell out a reference or
+   condition when its meaning is clear from the source, and add transitions when the relationship
+   is already established. If the source is ambiguous, preserve the ambiguity or flag what needs
+   confirmation before making the wording more specific.
+3. **Check.** Compare the revision with the source. Keep the original claims, commitments, tone and
+   uncertainty, and check that every new detail follows from the supplied material. Return the
+   revised prose. Include rule IDs if the user asks for an audit.
+
+For example, "Export ready Thursday. We'll send after QA sign-off." can become "The export will be
+ready on Thursday. We'll send it once QA has signed off."
 
 ## Rule catalog
 

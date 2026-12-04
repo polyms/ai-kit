@@ -984,6 +984,20 @@
     "avoid": ["copyedit", "polish"]
   },
   {
+    "id": "RT-COPYEDIT-09",
+    "kind": "Route",
+    "prompt": "Chỉnh mail nháp này cho chỉn chu và viết đầy đủ hơn để khách hiểu điều kiện gửi: Bản xuất có thứ Năm. Bên em gửi sau khi QA duyệt.",
+    "expected": ["copyedit"],
+    "avoid": ["comms", "docs"]
+  },
+  {
+    "id": "RT-COPYEDIT-10",
+    "kind": "Route",
+    "prompt": "Expand the README to document the new export settings. Read the config schema for supported values and add examples.",
+    "expected": ["docs"],
+    "avoid": ["copyedit", "polish"]
+  },
+  {
     "id": "RT-HOW-02",
     "kind": "Route",
     "prompt": "Why does this endpoint return 429 once the request limit is reached? Trace the current request path.",
