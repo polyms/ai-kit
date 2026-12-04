@@ -28,7 +28,10 @@ Harness: see `Harness` in `docs/agents/feature-map.md`. `none` means drive by se
 action. Do not invent a driver.
 
 Use the area's `Driving it` selector table: resolve the recorded scope before the CTA and
-check that the combined selector matches exactly one target in the intended state. For
+check that the combined selector matches exactly one target in the intended state.
+Prefer a stable, unique `id`, then a stable native `name` within scope, especially for form fields.
+Reserve `data-testid` for hard-to-name or reused controls without a suitable `id` or `name` that
+role and accessible name cannot identify reliably. Scope repeated instances by entity. For
 unresolved or unverified selectors, inspect the surface and report the gap before acting;
 never choose the first of several matches. Keep this table current when a UI change touches
 the area, including when labels or repeated-action scopes change.

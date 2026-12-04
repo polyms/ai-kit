@@ -55,9 +55,10 @@ Long sessions: **`tester`**. This skill does not write product code or seam test
 
 For every area created or refreshed, fill the **Selectors** table under `Driving it` using
 [feature-file-template.md](feature-file-template.md). Apply its selector rules to all mapped
-CTAs, including repeated actions visible together. Preserve the four H2s; selectors and actions
-are H3s. Completion requires each CTA to have an explicit scope and selector, with uniqueness
-verified in the relevant state or an unresolved/unverified gap recorded in `Gotchas`.
+CTAs, including repeated actions visible together, and to mapped form fields. Preserve the four H2s;
+selectors and actions are H3s. Completion requires each mapped target to have an explicit scope and
+selector, with uniqueness verified in the relevant state or an unresolved/unverified gap recorded
+in `Gotchas`.
 
 ## Soft setup dependency
 

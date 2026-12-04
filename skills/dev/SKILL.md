@@ -38,6 +38,27 @@ Ship production code from specs. Read `CONTEXT.md` and relevant ADRs before touc
   reference: [debug-loop.md](debug-loop.md)
 - Branch / PR review → **`code-review`** (pre-merge gate, not red-green loop)
 
+## UI locators
+
+When implementing or fixing an in-scope control or form field, give it a stable locator in the
+same code change, even if the repo has no feature map yet. Reuse existing locator contracts.
+Prefer a stable `id` unique in the document, then a stable native `name` within scope, especially
+for form fields. Preserve the field names used for form submission. Use role and accessible name
+when they reliably identify the target.
+
+- Add `data-testid` when a hard-to-name or reused control has no reliable locator by those means.
+  Follow the repo's naming convention. By default, use kebab-case based on the feature or surface
+  and the action, for example `items-row-delete` and `items-bulk-delete`. Keep the value independent
+  of translated labels, CSS classes, generated IDs, and list positions.
+- Attach the attribute to the rendered element that receives the action, such as the button that
+  opens a menu. With a shared component, use its existing attribute or slot API to reach that
+  element. For repeated rows, reuse the same test ID for the same action and scope it by a stable
+  row key, for example `[data-item-key="item-42"] [data-testid="items-row-delete"]`.
+- Use the existing harness or rendered DOM to verify each changed locator reaches exactly one
+  intended element in scope, including when similar controls are visible. Record rendered uniqueness
+  as unverified if only source inspection was possible. Update `Driving it` if an existing feature-map
+  area covers the change.
+
 ## Implement Workflow
 
 **Goal:** Vertical slice shipped with tests at the locked seam.
@@ -163,7 +184,8 @@ explicit skip (new seam / covered already) recorded.
 One vertical slice at a time — see [tdd-guide.md](tdd-guide.md):
 
 1. Write failing test at confirmed seam (desired behavior — after 3b when it fired)
-2. Minimal code to pass **at the rung chosen in step 3**
+2. Minimal code to pass **at the rung chosen in step 3**. Apply [UI locators](#ui-locators)
+   when the slice adds or changes controls or form fields.
 3. Repeat for next slice
 4. Refactor only after green (not during the loop)
 
@@ -206,9 +228,10 @@ prerequisite still blocks the affected action.
       checks with matching rendered or static evidence as appropriate. Missing required rendered
       evidence blocks readiness. Record an authorized, policy-permitted exception separately;
       never mark an unverified check as passed
+- [ ] **UI locators:** verify changed locators as described in [UI locators](#ui-locators).
 - [ ] **Feature map:** when the index already has an area this diff touches, update that one
-      `references/features/` file in this PR. Do not start a seed. Do not run
-      `/build-feature-map`
+      `references/features/` file in this PR, including changed scopes and selectors in `Driving it`.
+      Do not start a seed or run `/build-feature-map`.
 
 **Completion criterion:** Every required ship gate verified; a policy-permitted exception to a
 nonmandatory check is recorded separately from a pass. Disk gate exit code recorded
@@ -250,7 +273,8 @@ genuinely apply (each with when). When blocked: single escalate to the owner of 
 3. Reproduce and minimise
 4. Hypothesise (3–5 ranked, falsifiable)
 5. Instrument one variable at a time
-6. Fix + regression test at correct seam
+6. Fix + regression test at correct seam. Apply [UI locators](#ui-locators) when the fix adds
+   or changes controls or form fields.
 7. Cleanup debug logs; state hypothesis in commit message
 8. **Disk gate** — run the gate-deciding command in the matching workspace or verify authorized matching CI evidence (same rule as Implement ship)
 9. Run [scope-self-check.md](scope-self-check.md) — bug-fix diffs stay minimal; list

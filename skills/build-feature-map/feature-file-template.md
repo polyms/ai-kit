@@ -16,7 +16,7 @@
 
 ### Selectors
 
-{Define each mapped CTA using selectors supported by the recorded harness. When Harness is
+{Define each mapped CTA and form field using selectors supported by the recorded harness. When Harness is
 none, describe the accessible role/name and visible scope. Replace the examples below with
 selectors verified against this repo; do not assume these names or test ids exist.}
 
@@ -29,19 +29,23 @@ selectors verified against this repo; do not assume these names or test ids exis
 
 Selector rules:
 
-- Prefer role + accessible name within a stable container. Record the container selector as
-  well as the CTA selector; together they must identify exactly one target in the intended state.
+- Prefer a stable `id` unique in the document (for example, `#sign-in-forgot-password`). Next,
+  use a stable native `name` within scope, especially for fields such as `input[name="email"]`
+  inside `form[name="sign-in"]`. If neither is suitable, use role + accessible name within a
+  stable container when it reliably distinguishes the target. Record the container selector as
+  well as the target selector; together they must identify exactly one target in the intended state.
 - For repeated rows/cards, scope by the intended entity's stable key or unique visible name.
   Distinguish row actions, bulk actions, menu items, and dialog confirmation even when their
   labels match. Record any menu/dialog opening step before using its selector.
-- If semantic selectors cannot distinguish targets, record an existing stable test id with
+- When `id`, `name`, and role + accessible name cannot reliably distinguish a hard-to-name
+  control or a reused component, record an existing stable `data-testid` with
   feature/action scope (for example, `items-row-delete` versus `items-bulk-delete`), plus the
   entity scope for repeated instances. Do not use array position, `.first()`, or `.nth()` to
   hide ambiguity, or rely on styling classes or DOM order.
 - Check uniqueness with competing CTAs visible, including an open confirmation dialog when
   applicable. A zero-match or multi-match selector is unresolved: record the gap in Gotchas
-  and the required accessible-name/test-id change; do not invent a selector or edit product
-  code in this workflow. Mark selectors not exercised in the harness as unverified.
+  and the required selector change for `dev`; do not invent a selector or edit product code in
+  this workflow. Mark selectors not exercised in the harness as unverified.
 
 ### Actions
 
