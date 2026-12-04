@@ -5,6 +5,7 @@ import {
   readFileSync,
   readdirSync,
   readlinkSync,
+  realpathSync,
   renameSync,
   symlinkSync,
   writeFileSync,
@@ -14,7 +15,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'yaml'
 
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const repo = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'))
 const skills = join(homedir(), '.agents', 'skills')
 const target = process.argv[2] || 'codex'
 if (!['all', 'codex', 'copilot'].includes(target)) {
@@ -23,10 +24,9 @@ if (!['all', 'codex', 'copilot'].includes(target)) {
 const clients = target === 'all' ? ['codex', 'copilot'] : [target]
 
 // Keep every replaced entry, including broken symlinks and earlier backups.
-function backup(target) {
-  if (!existsSync(target) && !lstatSync(target, { throwIfNoEntry: false })) return
+function backup(target, backupDirectory = join(dirname(dirname(target)), 'ai-kit-backups', basename(dirname(target)))) {
+  if (!lstatSync(target, { throwIfNoEntry: false })) return
   // Backups must stay outside discovery folders, or Codex also loads old skills.
-  const backupDirectory = join(dirname(dirname(target)), 'ai-kit-backups', basename(dirname(target)))
   mkdirSync(backupDirectory, { recursive: true })
   const base = join(backupDirectory, `${basename(target)}.bak`)
   let destination = base
@@ -72,32 +72,56 @@ const roles = readdirSync(join(repo, 'agents'))
     return { name: role.name, toml, copilot }
   })
 
-mkdirSync(skills, { recursive: true })
+const skillSource = join(repo, 'skills')
+const agentDirectories = clients.map(client => ({
+  client,
+  agents: join(client === 'codex' ? process.env.CODEX_HOME || join(homedir(), '.codex') : join(homedir(), '.copilot'), 'agents'),
+}))
 
-// Retire only old symlinks owned by this exact kit checkout; preserve user-installed skills.
-for (const name of ['to-prd', 'to-issues', 'triage']) {
-  const target = join(skills, name)
-  const current = lstatSync(target, { throwIfNoEntry: false })
-  if (current?.isSymbolicLink() && resolve(dirname(target), readlinkSync(target)) === join(repo, 'skills', name)) backup(target)
+function checkRoot(directory, source) {
+  const current = lstatSync(directory, { throwIfNoEntry: false })
+  if (current?.isSymbolicLink()) {
+    if (existsSync(directory) && (!source || realpathSync(directory) !== source)) {
+      throw new Error(`Refusing to modify linked discovery directory: ${directory}. Inspect it and migrate its entries first.`)
+    }
+  } else if (current && !current.isDirectory()) {
+    throw new Error(`Discovery path is not a directory: ${directory}. Preserve it and repair the path before rerunning.`)
+  }
 }
 
-for (const entry of readdirSync(join(repo, 'skills'), { withFileTypes: true })) {
+function prepareRoot(directory) {
+  if (lstatSync(directory, { throwIfNoEntry: false })?.isSymbolicLink()) {
+    backup(directory, join(dirname(directory), 'ai-kit-backups', 'roots'))
+  }
+  mkdirSync(directory, { recursive: true })
+}
+
+checkRoot(skills, skillSource)
+for (const { agents } of agentDirectories) checkRoot(agents)
+prepareRoot(skills)
+
+// Retire links owned by this exact checkout whose source is no longer a discoverable skill.
+for (const name of readdirSync(skills)) {
+  const destination = join(skills, name)
+  if (!lstatSync(destination, { throwIfNoEntry: false })?.isSymbolicLink()) continue
+  const linked = resolve(realpathSync(skills), readlinkSync(destination))
+  const source = join(skillSource, name)
+  if (linked === source && !existsSync(join(source, 'SKILL.md'))) backup(destination)
+}
+
+for (const entry of readdirSync(skillSource, { withFileTypes: true })) {
   const source = join(repo, 'skills', entry.name)
   if (!entry.isDirectory() || !existsSync(join(source, 'SKILL.md'))) continue
   const target = join(skills, entry.name)
   const current = lstatSync(target, { throwIfNoEntry: false })
-  if (current?.isSymbolicLink() && resolve(dirname(target), readlinkSync(target)) === source) continue
+  if (current?.isSymbolicLink() && existsSync(target) && realpathSync(target) === realpathSync(source)) continue
   backup(target)
   symlinkSync(source, target, 'dir')
   console.log(`Linked: ${target} -> ${source}`)
 }
 
-for (const client of clients) {
-  const agents = join(
-    client === 'codex' ? process.env.CODEX_HOME || join(homedir(), '.codex') : join(homedir(), '.copilot'),
-    'agents'
-  )
-  mkdirSync(agents, { recursive: true })
+for (const { client, agents } of agentDirectories) {
+  prepareRoot(agents)
   for (const role of roles) {
     const content = client === 'codex' ? role.toml : role.copilot
     const target = join(agents, `${role.name}.${client === 'codex' ? 'toml' : 'agent.md'}`)
