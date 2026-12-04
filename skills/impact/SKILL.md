@@ -54,6 +54,8 @@ Report the strongest level reached for each load-bearing claim.
 - **Before you merge.** Give the smallest remaining authorized verification step and any safe check
   already created. Keep private evidence out of any public draft.
 
+Use `copyedit` when the user asks for a separate edit of the written report.
+
 ## Next Step
 
 Use /qa when a remaining downstream risk needs functional verification.

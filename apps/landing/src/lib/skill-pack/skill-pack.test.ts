@@ -503,6 +503,13 @@ describe('portable engineering packs', () => {
     }
   })
 
+  it('routes visual-only changes from dev to polish while preserving their functional boundary', () => {
+    const catalog = listSkillPacks()
+    expect(catalog.find(pack => pack.name === 'dev')?.avoidWhen).toContain('polish for visual-only')
+    expect(catalog.find(pack => pack.name === 'dev')?.relatedSkills).toContain('polish')
+    expect(catalog.find(pack => pack.name === 'polish')?.avoidWhen).toContain('dev for functional bugs')
+  })
+
   it('separates native invocation from conversational selection for every canonical pack', async () => {
     const manualEngineering = ['setup', 'craft', 'build-feature-map', 'align', 'arch-refactor', 'e2e']
     const nativeManual = [...manualEngineering, 'reqs', 'design', 'docs']

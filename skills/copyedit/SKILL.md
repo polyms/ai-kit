@@ -3,7 +3,8 @@ name: copyedit
 description: >-
   Refine existing prose for natural wording, clarity and flow while preserving meaning and tone.
   Use for "make this sound polished", "expand this paragraph for clarity", "unslop this text",
-  "viết đầy đủ hơn cho rõ ý", or chinh cau chu cho chi chu. Use polish for visuals and comms for a new message.
+  "viết đầy đủ hơn cho rõ ý", or chinh cau chu cho chi chu. Use polish for visuals and comms
+  for a new message.
 ---
 
 # Copyedit
@@ -50,7 +51,8 @@ Rule numbers are stable IDs. Leave a gap when removing a rule.
 - **13.** Use a period or comma instead of a dash used as a sentence break. Avoid substituting parentheses.
 - **14.** Reserve explanatory colons for introducing lists or examples. Split connected sentences.
 - **15.** Bold sparingly. Proper nouns and acronyms rarely need emphasis.
-- **16.** Remove bold labels that restate the sentence after a colon. Keep a lead sentence when it adds detail.
+- **16.** Remove bold labels that restate the sentence after a colon. Keep a lead sentence when it
+  adds detail.
 - **17.** Write headings in sentence case.
 - **18.** Remove decorative emoji.
 - **19.** Use straight quotes where the language and destination permit. Preserve exact quotations.

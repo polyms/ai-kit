@@ -42,7 +42,7 @@ Preserve that attribution when revising the methodology. The original AI Kit inv
 [invocation guide at 6e178c6](https://github.com/mattpocock/skills/blob/6e178c6826d7a06fa21c1ae1c85a3c3c32b1f63b/.agents/invocation.md)
 from 2026-07-01; the exact historical checkout was not recorded. The historical setup-dependency
 ADR is also available at that revision. Both pinned upstream revisions carry the MIT license
-reproduced below. No new upstream material is imported by this revision.
+reproduced below.
 
 ## Research, adaptation and ownership
 

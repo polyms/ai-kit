@@ -3,7 +3,8 @@ name: how
 description: >-
   Explain existing code, architecture and runtime flow to an engineer new to the area. Use for
   "how does this work?", code walkthroughs, current ownership or layering, "đoạn code này chạy
-  thế nào?", or code nay chay the nao. Use why for historical rationale and arch for seam design.
+  thế nào?", or code nay chay the nao. Use why for historical rationale, arch for seam design,
+  and docs for standalone guides.
 ---
 
 # How

@@ -4,7 +4,7 @@ description: >-
   Explain the rationale for an existing change or decision from commits, pull requests and
   related records. Use for "why did we choose this?", design rationale, original regression
   fixes, "vì sao chọn cách này?", or vi sao doi code. Use how for expected runtime behavior
-  and dev to diagnose a reported defect.
+  and dev to diagnose a reported defect. Use docs for a standalone guide.
 ---
 
 # Why

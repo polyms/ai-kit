@@ -1384,7 +1384,10 @@ export const skillOverlays: SkillOverlay[] = [
         en: 'Identify what the reader wants to understand first.',
         vi: 'Xác định điều người đọc cần hiểu trước.',
       },
-      { en: 'Gather relevant findings from how and why.', vi: 'Dùng how và why để lấy thông tin liên quan.' },
+      {
+        en: 'Use how for the mechanism and why for the rationale as needed.',
+        vi: 'Dùng how để tìm hiểu cơ chế và why để tìm lý do, tùy câu hỏi.',
+      },
       {
         en: 'Start with a short explanation and build up with examples.',
         vi: 'Mở đầu bằng giải thích ngắn rồi mở rộng bằng ví dụ.',

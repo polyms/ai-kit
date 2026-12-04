@@ -16,7 +16,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
     ],
     avoidWhen:
       'Use code-review for Standards, Spec and Simplify review, and qa for functional acceptance. Impact is read-only by default.',
-    relatedSkills: ['code-review', 'dev', 'qa', 'how', 'why'],
+    relatedSkills: ['code-review', 'dev', 'qa', 'how', 'why', 'copyedit'],
     starter: 'entry',
   },
   how: {
@@ -35,7 +35,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Vì sao chọn cách này, vì sao đổi đoạn code này?',
     ],
     avoidWhen:
-      'A question starting with why may ask about current behavior. Use how to trace intended behavior, dev for a reported defect and review to critique a proposal.',
+      'Use how for current behavior, dev to diagnose a reported defect, review to critique a proposal and docs for a standalone guide.',
     relatedSkills: ['how', 'teach', 'docs', 'review'],
     starter: 'entry',
   },
@@ -107,9 +107,10 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
     starter: 'entry',
   },
   'dev': {
-    useWhen: ["Implement approved specs or debug/fix a product bug","Triển khai theo spec, sửa lỗi"],
-    avoidWhen: "Use collab for new features lacking a spec packet, e2e for suite/harness work and devops for standalone infra incidents.",
-    relatedSkills: ["collab","arch","qa","e2e","code-review","devops"],
+    useWhen: ['Implement approved specs or debug and fix a product bug', 'Triển khai theo spec, sửa lỗi chức năng'],
+    avoidWhen:
+      'Use polish for visual-only refinement of existing UI, collab for new features lacking a spec packet, e2e for harness work and devops for standalone infrastructure incidents. Honor an explicit dev assignment.',
+    relatedSkills: ['collab', 'arch', 'qa', 'e2e', 'code-review', 'devops', 'polish'],
     starter: 'entry',
   },
   'craft': {

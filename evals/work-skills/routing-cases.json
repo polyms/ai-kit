@@ -798,7 +798,8 @@
     "avoid": [
       "reqs",
       "design",
-      "collab"
+      "collab",
+      "dev"
     ],
     "notes": "Direct existing-UI refinement; no new spec or workflow chain."
   },

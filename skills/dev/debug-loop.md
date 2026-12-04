@@ -19,7 +19,8 @@ Try in order:
 1. Failing test at the seam that reaches the bug
 2. Curl / HTTP script against dev server
 3. CLI with fixture input, diff stdout
-4. Headless browser (Playwright) — DOM/console/network assertions
+4. Project-permitted [browser route](visual-ship.md#evidence-required-for-ui-slices) — DOM, console
+   or network assertions in the host browser or matching harness evidence
 5. Replay captured trace (HAR, payload, event log)
 6. Throwaway harness — minimal subset, one function call
 7. Property / fuzz — 1000 random inputs
@@ -39,14 +40,14 @@ Raise reproduction rate until debuggable. 50% flake is workable; 1% is not.
 
 ### Completion criterion
 
-One command you've already run that is:
+A check you've already run or observed on a matching build that is:
 
 - [ ] **Red-capable** — drives bug path, asserts user's exact symptom
 - [ ] **Deterministic** — same verdict every run
 - [ ] **Fast** — seconds, not minutes
-- [ ] **Agent-runnable** — unattended
+- [ ] **Runnable** — uses a permitted route, including explicit human interaction when needed
 
-No red-capable command → no Phase 2. Stop hypothesising.
+No red-capable check → no Phase 2. Stop hypothesising.
 
 ## Phase 2 — Reproduce + minimise
 

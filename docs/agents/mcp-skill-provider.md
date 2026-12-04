@@ -264,8 +264,8 @@ pnpm build
 
 After merge and Vercel deployment, smoke-test with an authenticated MCP client:
 
-- Discover the actual packCount (32 after deployment of this catalog); fetch each and verify every expected file is
-  populated. Independently verify the immutable 0.3.5 catalog still has 13 packs.
+- Discover the actual packCount (32 after deployment of this catalog). Fetch each pack and verify
+  every expected file is populated. Independently verify the immutable 0.3.5 catalog still has 13 packs.
 - Confirm unknown pack handling; verify design still includes uiKit and no raw-URL follow-up is needed.
 - Draft a task, bug and BRD using their templates; check standalone context, testable criteria and unknowns.
 - Test at least two client implementations that support the endpoint's transport and OAuth.
