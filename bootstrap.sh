@@ -28,6 +28,10 @@ backup_entry() {
 # Never follow a foreign discovery-root symlink into another checkout or user directory.
 check_root() {
   local source="$1" target="$2"
+  if [ ! -d "$source" ]; then
+    echo "Missing AI Kit source directory: $source. Repair the checkout before rerunning." >&2
+    return 1
+  fi
   if [ -L "$target" ]; then
     if [ -e "$target" ] && ! [ "$target" -ef "$source" ]; then
       echo "Refusing to modify linked discovery directory: $target. Inspect it and migrate its entries first." >&2
@@ -35,6 +39,9 @@ check_root() {
     fi
   elif [ -e "$target" ] && [ ! -d "$target" ]; then
     echo "Discovery path is not a directory: $target. Preserve it and repair the path before rerunning." >&2
+    return 1
+  elif [ -d "$target" ] && [ "$target" -ef "$source" ]; then
+    echo "Discovery directory resolves to the kit source: $target. Inspect parent directory links." >&2
     return 1
   fi
 }

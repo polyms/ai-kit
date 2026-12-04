@@ -10,6 +10,9 @@ description: >-
 
 # Polish
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 Make the interface visibly better, not merely cleaner in code. For broad requests, **design
 before building; judge the rendered design before accepting it**. For a narrow fix, skip
 unnecessary exploration. Preserve the design system, not a weak page composition.
@@ -28,8 +31,7 @@ update. No existing screen, UI edit, mockup or render verification is required f
 Confirm only unresolved durable choices; do not turn preference approval into UI edit authority.
 For a combined request, establish the applicable context and continue the requested polish.
 
-**References:** Native hosts resolve the real installed SKILL.md path before resolving kit links.
-Apply the [portable skill standard](../../docs/agents/portable-skills.md) and execution profile;
+**References:** Apply the [portable skill standard](../../docs/agents/portable-skills.md) and execution profile;
 Codex/Copilot use [client compatibility](../../docs/agents/client-compatibility.md). Load
 [visual craft](visual-craft.md) for broad or repeated polish; MCP starter includes it. For systemic
 or repeated visual debt also read [art direction](art-direction.md); MCP request the exact path

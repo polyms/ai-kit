@@ -500,7 +500,7 @@ for (const [client, root] of [
       assert.equal(canonical, realpathSync(join(repo, 'skills', name, 'SKILL.md')))
       const body = readFileSync(entry, 'utf8')
       const firstRelativeLink = body.indexOf('../../docs/agents/')
-      const nativeGuidance = body.search(/(?:\*\*Native:\*\* resolve the installed|Native hosts resolve the real installed)/)
+      const nativeGuidance = body.indexOf('**Native:** resolve the installed')
       assert.ok(nativeGuidance >= 0 && firstRelativeLink > nativeGuidance, name)
       for (const [, relative] of body.matchAll(/\]\(([^)\s#]+\.md)(?:#[^)]*)?\)/g)) {
         if (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(relative)) continue
@@ -667,4 +667,16 @@ test('shared skill root linked to the kit migrates instead of modifying kit sour
   assert.ok(lstatSync(join(root, 'ai-kit-backups/roots/skills.bak')).isSymbolicLink())
   assert.ok(lstatSync(join(repo, 'skills/dev')).isDirectory())
   assert.equal(realpathSync(join(root, 'skills/dev/SKILL.md')), join(repo, 'skills/dev/SKILL.md'))
+})
+
+test('discovery paths that reach kit source through a parent link are rejected', t => {
+  const { home, run } = fixture(t)
+  for (const [client, root] of [['cursor', '.cursor'], ['codex', '.agents']]) {
+    symlinkSync(repo, join(home, root))
+    const result = run(client)
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /Discovery directory resolves to the kit source/)
+    assert.ok(lstatSync(join(repo, 'skills/dev')).isDirectory())
+    rmSync(join(home, root))
+  }
 })

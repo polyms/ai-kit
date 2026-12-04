@@ -42,7 +42,8 @@ Do not copy a second role body or force a model/tool allowlist in the adapter.
 Cursor and Claude use individual skill/role links; Cursor rules are linked individually too.
 See the repository README quick start for backups and migration.
 
-For all native clients with symlinked kit skills, resolve the real `SKILL.md` path (for example `realpath` or the host's
+For native clients with symlinked kit skills, resolve the real `SKILL.md` path (for example
+`realpath` or the host's
 equivalent) before resolving relative Markdown links. Resolve `../../docs/agents/` against that
 real skill directory, not the consumer repo or a lexical discovery path. If the link is stale, report it and
 request the canonical source; never silently skip a required protocol. A model-invoked skill like

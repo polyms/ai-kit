@@ -73,19 +73,24 @@ const roles = readdirSync(join(repo, 'agents'))
   })
 
 const skillSource = join(repo, 'skills')
+const skillEntries = readdirSync(skillSource, { withFileTypes: true })
+  .filter(entry => entry.isDirectory() && existsSync(join(skillSource, entry.name, 'SKILL.md')))
+if (!skillEntries.length || !roles.length) throw new Error('AI Kit skill or role sources are missing. Repair the checkout before rerunning.')
 const agentDirectories = clients.map(client => ({
   client,
   agents: join(client === 'codex' ? process.env.CODEX_HOME || join(homedir(), '.codex') : join(homedir(), '.copilot'), 'agents'),
 }))
 
-function checkRoot(directory, source) {
+function checkRoot(directory, source, allowSourceLink = false) {
   const current = lstatSync(directory, { throwIfNoEntry: false })
   if (current?.isSymbolicLink()) {
-    if (existsSync(directory) && (!source || realpathSync(directory) !== source)) {
+    if (existsSync(directory) && (!allowSourceLink || realpathSync(directory) !== source)) {
       throw new Error(`Refusing to modify linked discovery directory: ${directory}. Inspect it and migrate its entries first.`)
     }
   } else if (current && !current.isDirectory()) {
     throw new Error(`Discovery path is not a directory: ${directory}. Preserve it and repair the path before rerunning.`)
+  } else if (current?.isDirectory() && realpathSync(directory) === source) {
+    throw new Error(`Discovery directory resolves to the kit source: ${directory}. Inspect parent directory links.`)
   }
 }
 
@@ -96,22 +101,22 @@ function prepareRoot(directory) {
   mkdirSync(directory, { recursive: true })
 }
 
-checkRoot(skills, skillSource)
-for (const { agents } of agentDirectories) checkRoot(agents)
+checkRoot(skills, skillSource, true)
+for (const { agents } of agentDirectories) checkRoot(agents, join(repo, 'agents'))
 prepareRoot(skills)
 
 // Retire links owned by this exact checkout whose source is no longer a discoverable skill.
+const skillDirectory = realpathSync(skills)
 for (const name of readdirSync(skills)) {
   const destination = join(skills, name)
   if (!lstatSync(destination, { throwIfNoEntry: false })?.isSymbolicLink()) continue
-  const linked = resolve(realpathSync(skills), readlinkSync(destination))
+  const linked = resolve(skillDirectory, readlinkSync(destination))
   const source = join(skillSource, name)
   if (linked === source && !existsSync(join(source, 'SKILL.md'))) backup(destination)
 }
 
-for (const entry of readdirSync(skillSource, { withFileTypes: true })) {
-  const source = join(repo, 'skills', entry.name)
-  if (!entry.isDirectory() || !existsSync(join(source, 'SKILL.md'))) continue
+for (const entry of skillEntries) {
+  const source = join(skillSource, entry.name)
   const target = join(skills, entry.name)
   const current = lstatSync(target, { throwIfNoEntry: false })
   if (current?.isSymbolicLink() && existsSync(target) && realpathSync(target) === realpathSync(source)) continue
