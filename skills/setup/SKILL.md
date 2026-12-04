@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Setup — Configure Repo for ai-kit
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
 
 Scaffold or incrementally update per-project configuration that `/reqs`, `/align`, `/design`, `/track`,

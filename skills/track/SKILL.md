@@ -6,6 +6,9 @@ description: Inspect, summarize and update existing work items across issue trac
 
 # Track
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md) and the target execution profile.

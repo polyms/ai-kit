@@ -8,6 +8,9 @@ disable-model-invocation: true
 
 # Docs — Technical Writing
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
 
 Write business-facing or developer-facing docs according to the requested audience. Not PRDs or UI specs.
