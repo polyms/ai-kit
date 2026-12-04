@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Craft — Writing Great Skills
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
 
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md). Use the target project execution profile for read/write/test routes. For delegated hosts, return a proposed patch or branch/PR when authorized; do not claim unrun checks.

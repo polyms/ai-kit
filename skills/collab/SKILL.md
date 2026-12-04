@@ -10,6 +10,9 @@ description: >-
 
 # Collab
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md). Resolve the target project's execution profile and actual authorized tools. A local CLI, workspace or delegation is not mandatory to read methodology; use verified equivalent evidence, or report unavailable operations. Do not infer approval or claim unperformed writes/tests.
 
 **Codex / GitHub Copilot:** Apply

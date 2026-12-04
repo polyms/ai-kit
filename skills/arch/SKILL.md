@@ -5,6 +5,9 @@ description: Architecture vocabulary for deep modules — seam, depth, leverage,
 
 # Arch
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md) and the target execution profile. Use actual authorized tools and verified target revision. If a gate cannot be performed, report it as blocked; do not invent execution, approval or delegation.
 
 Use `arch-refactor` for an evidence-led codebase scan, candidate report and refactor selection. This skill owns deep-module vocabulary and interface/seam design. Do not treat design guidance as permission to edit.

@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Align — Align Before You Build
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **All hosts:** Read [portable skill standard](../../docs/agents/portable-skills.md) and the target execution profile. Use actual authorized tools and verified target revision. If a gate cannot be performed, report it as blocked; do not invent execution, approval or delegation.
 
 Use `/align` for the combined alignment session only. For decision-tree questioning alone use `align-loop`; for glossary or ADR changes alone use `domain-modeling`. Do not repeat approved decisions.
