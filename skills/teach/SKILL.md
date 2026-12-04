@@ -2,8 +2,9 @@
 name: teach
 description: >-
   Teach an existing change or subsystem in conversation by combining current behavior and recorded
-  rationale. Use for "teach me this change", "help me understand this subsystem", "giải thích để
-  mình hiểu cách nó chạy", or chi minh hieu thay doi nay. Use docs for a standalone guide.
+  rationale. Use for "teach me this change step by step", "dạy mình từng bước", or
+  day minh tung buoc. Use how for one mechanism, why for a historical choice and docs for a
+  standalone guide.
 ---
 
 # Teach
@@ -29,9 +30,9 @@ Help the reader build a mental model at their pace. Keep exploration read-only.
    and redraw it with one additional part at a time. For spatial ideas, an approved image tool may
    help. If that tool is unavailable when a visual would help, say so briefly and use Mermaid or a
    short verbal walkthrough. Each diagram should answer the question at that step.
-5. **Edit for spoken clarity.** Use `unslop` to remove filler, framing and needless variation in
-   names. Use short sentences and concrete mechanisms. Preserve technical terms and all
-   evidence-bearing qualifications. Deliver the explanation itself.
+5. **Edit for spoken clarity.** Remove filler and needless variation in names. Use short sentences
+   and concrete mechanisms. Preserve technical terms and evidence-bearing qualifications. Use
+   `copyedit` for a distinct requested prose revision. Deliver the explanation itself.
 
 Follow the reader's lead for more depth. For an asynchronous handoff, deliver a self-contained
 answer at the requested depth.

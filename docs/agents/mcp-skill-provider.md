@@ -69,7 +69,7 @@ MCP endpoint. No new service, database, cache, dependency or MCP tool is introdu
 | how | Source-grounded walkthrough of existing code | Entry only |
 | why | Cited rationale for an existing decision or change | Entry only |
 | teach | Paced explanation of a change or subsystem | Entry only |
-| unslop | Revised prose with meaning and tone preserved | Entry only |
+| copyedit | Revised prose with meaning and tone preserved | Entry only |
 | devops | Deploy/build/infra incident diagnosis | incident-templates.md, Knowledge and Ops CMS guides |
 | setup | Project configuration and execution profile | execution-profile.md and setup templates |
 | craft | Skill authoring and audit | glossary.md, invocation guide |
@@ -169,8 +169,9 @@ QA owns functional verification; e2e owns automation. Review critiques artifacts
 assesses source changes. These skills keep independent invocation, contract and gates.
 Impact traces downstream regressions beyond the diff. For conversational code explanations,
 how traces the current mechanism, why reads the historical record and teach combines their findings
-at the reader's pace. Docs produces standalone documentation. Unslop edits prose, comms drafts
-messages and polish refines visual UI.
+at the reader's pace. Docs authors and maintains standalone documentation. Copyedit revises existing
+wording, comms drafts messages and polish refines visual UI. When a page request leaves the edit
+target unclear, clarify whether the user means wording, visuals or both.
 Setup, devops, craft and build-feature-map retain distinct responsibilities.
 
 Legacy names are not listed as competing skills. The list exposes legacyWorkflows metadata; get returns

@@ -1,17 +1,22 @@
 ---
-name: unslop
+name: copyedit
 description: >-
-  Edit prose to remove formulaic AI writing while preserving meaning and tone. Use for "unslop
-  this text", "make this sound natural", "sửa văn cho bớt giống AI", or bot giong AI trong bai viet.
-  Use polish for visual or UI refinement.
+  Copyedit existing prose for natural wording and clarity while preserving meaning and tone.
+  Use for "unslop this text", "make this draft sound natural", "sửa câu chữ cho bớt giống AI",
+  or sua van cho tu nhien. Use polish for visual UI refinement and comms for drafting a new message.
 ---
 
-# Unslop
+# Copyedit
 
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md).
 
 Adapted from [pstack 0.15.51 unslop](https://github.com/cursor/plugins/tree/main/pstack) by
 Lauren Tan (MIT).
+
+Identify the existing text to edit. Page copy, a README paragraph and a draft email qualify.
+For a request like "unslop the landing page" that leaves the target ambiguous, clarify whether
+the user means wording, visuals or both. Use docs for writing a new guide or verifying and
+updating factual documentation.
 
 1. **Scan.** Read the supplied prose and identify patterns by rule ID. Use the intended reader,
    tone and format already given. Treat citations, exact quotes, technical names and evidence-bearing

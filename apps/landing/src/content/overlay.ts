@@ -1396,12 +1396,12 @@ export const skillOverlays: SkillOverlay[] = [
     },
   },
   {
-    name: 'unslop',
-    invoke: '/unslop',
-    slug: 'unslop',
+    name: 'copyedit',
+    invoke: '/copyedit',
+    slug: 'copyedit',
     invocation: 'model',
     domain: 'authoring',
-    githubPath: 'skills/unslop/',
+    githubPath: 'skills/copyedit/',
     description: {
       en: 'Make existing prose sound natural while preserving its meaning.',
       vi: 'Sửa văn bản cho tự nhiên và giữ nguyên ý.',

@@ -95,7 +95,7 @@ describe('skill pack manifest', () => {
       'how',
       'why',
       'teach',
-      'unslop',
+      'copyedit',
     ])
     for (const pack of packs) {
       expect(pack.skillRawUrl).toBe(skillPackRawUrl(`skills/${pack.name}/SKILL.md`))
@@ -475,7 +475,7 @@ describe('portable engineering packs', () => {
       how: ['arch', 'docs'],
       why: ['docs'],
       teach: ['docs'],
-      unslop: ['polish'],
+      copyedit: ['polish', 'docs', 'comms'],
     } as const
     const catalog = listSkillPacks()
     for (const [name, neighbors] of Object.entries(boundaries)) {

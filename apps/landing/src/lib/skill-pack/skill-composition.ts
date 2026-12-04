@@ -131,7 +131,7 @@ export const SKILL_CONTRACTS: Record<SkillPackName, SkillContract> = {
     readyWhen:
       'One paced explanation answers the learning question, preserves source qualifications and builds any complex visual incrementally.',
   },
-  unslop: {
+  copyedit: {
     context: [
       {
         key: 'prose',

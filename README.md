@@ -141,7 +141,7 @@ reflects the server version. Select the relevant workflow within each skill; exe
 | [`/how`](skills/how/) | Existing architecture, ownership and runtime flow |
 | [`/why`](skills/why/) | Historical rationale from commits, PRs and decision records |
 | [`/teach`](skills/teach/) | Conversational teaching for code changes and subsystems |
-| [`/unslop`](skills/unslop/) | Prose editing to remove formulaic writing patterns |
+| [`/copyedit`](skills/copyedit/) | Edit existing prose for natural wording and clarity |
 | [`/plan`](skills/plan/) | Effort, dependencies, capacity and delivery planning |
 | [`/qa`](skills/qa/) | Functional test design, UAT and verification |
 | [`/e2e`](skills/e2e/) | Browser automation harness, flake, journey and CI sharding |
@@ -158,7 +158,7 @@ Principal agents (`pm`, `designer`, `developer`, `tester`, `techlead`) map to **
 skills per agent OK. Use `/craft` when writing or editing any skill.
 
 **Descriptions:** WHAT in English; invoke triggers in **English + Vietnamese** — bilingual recall for you, auto-discovery
-for model-invoked skills such as `dev`, `code-review`, `impact`, `how`, `why`, `teach` and `unslop`.
+for model-invoked skills such as `dev`, `code-review`, `impact`, `how`, `why`, `teach` and `copyedit`.
 
 ## Remote skill provider (MCP)
 

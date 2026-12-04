@@ -30,7 +30,7 @@ individual pack downloads carry the notice.
 | [How](../../skills/how/SKILL.md) | `skills/how/SKILL.md` | Read-only architecture exploration and mental-model brief |
 | [Why](../../skills/why/SKILL.md) | `skills/why/SKILL.md` | Commit and PR evidence, labeled inferences and gaps |
 | [Teach](../../skills/teach/SKILL.md) | `skills/teach/SKILL.md` | How and why composition, pacing and progressive diagrams |
-| [Unslop](../../skills/unslop/SKILL.md) | `skills/unslop/SKILL.md` | Stable rule IDs and scan-then-rewrite prose editing |
+| [Copyedit](../../skills/copyedit/SKILL.md) | `skills/unslop/SKILL.md` | Stable rule IDs and scan-then-rewrite prose editing |
 
 The adaptations use the project's authorized routes, portable host capabilities and AI Kit
 invocation metadata in place of pstack's client-specific instructions.

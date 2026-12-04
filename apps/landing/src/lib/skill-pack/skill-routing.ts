@@ -16,7 +16,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
     ],
     avoidWhen:
       'Use code-review for Standards, Spec and Simplify review, and qa for functional acceptance. Impact is read-only by default.',
-    relatedSkills: ['code-review', 'dev', 'qa', 'how', 'why', 'unslop'],
+    relatedSkills: ['code-review', 'dev', 'qa', 'how', 'why'],
     starter: 'entry',
   },
   how: {
@@ -25,7 +25,7 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Code này chạy thế nào, luồng đi qua đâu, module nào phụ trách?',
     ],
     avoidWhen:
-      'Use why for historical rationale, arch for new seam design and docs for standalone documentation.',
+      'Use why for historical choices, dev for diagnosing unexpected behavior, arch for new seams and docs for standalone guides.',
     relatedSkills: ['why', 'teach', 'arch', 'docs'],
     starter: 'entry',
   },
@@ -34,25 +34,27 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Explain why an existing decision or change was made using the historical record',
       'Vì sao chọn cách này, vì sao đổi đoạn code này?',
     ],
-    avoidWhen: 'Use how to trace current behavior and review to critique a proposal or decision artifact.',
+    avoidWhen:
+      'A question starting with why may ask about current behavior. Use how to trace intended behavior, dev for a reported defect and review to critique a proposal.',
     relatedSkills: ['how', 'teach', 'docs', 'review'],
     starter: 'entry',
   },
   teach: {
     useWhen: [
-      'Teach me this change or subsystem in conversation',
-      'Chỉ mình hiểu thay đổi này, giải thích để mình nắm cả cách chạy và lý do',
+      'Teach me this subsystem step by step, at my pace, or help me understand both how it works and why it was built this way',
+      'Dạy mình từng bước, giải thích để mình nắm cả cách chạy và lý do',
     ],
     avoidWhen: 'Use how or why for a focused question, and docs for a standalone guide.',
-    relatedSkills: ['how', 'why', 'unslop', 'docs'],
+    relatedSkills: ['how', 'why', 'copyedit', 'docs'],
     starter: 'entry',
   },
-  unslop: {
+  copyedit: {
     useWhen: [
-      'Edit supplied prose to remove formulaic AI writing while preserving meaning and tone',
-      'Sửa văn cho tự nhiên, bớt giống AI trong bài viết',
+      'Copyedit existing text, make this draft sound natural, unslop the landing page copy',
+      'Sửa câu chữ, gọt văn cho tự nhiên, bớt giống AI trong bản nháp hoặc phần chữ trên giao diện',
     ],
-    avoidWhen: 'Use polish for visual or UI unslop and comms to draft a new stakeholder message.',
+    avoidWhen:
+      'Use polish for visual changes, comms for a new message and docs for authoring a guide or updating its technical content. If page copy versus visuals is unclear, ask which to edit.',
     relatedSkills: ['docs', 'comms', 'teach'],
     starter: 'entry',
   },
@@ -160,8 +162,9 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Establish or update scoped visual preferences, aesthetic references and art direction for a product',
       'Xây dựng hoặc cập nhật visual preferences, gu thiết kế và reference cho sản phẩm',
     ],
-    avoidWhen: 'Use design for new screen specs, formal redesign specs or a general UI score, dev for functional bugs, review for non-UI artifact critique and unslop for prose editing.',
-    relatedSkills: ['design', 'dev', 'code-review', 'qa', 'unslop'],
+    avoidWhen:
+      'Use copyedit for wording alone, design for new screen specs or general UI audits, dev for functional bugs and review for non-UI artifact critique. If page copy versus visuals is unclear, ask which to edit.',
+    relatedSkills: ['design', 'dev', 'code-review', 'qa', 'copyedit'],
     starter: 'primary',
   },
   research: {
@@ -190,8 +193,9 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Viết tài liệu, biên bản, bàn giao',
       "Soạn hướng dẫn, biên bản, tài liệu bàn giao; viet tai lieu",
     ],
-    avoidWhen: 'Use comms for short replies and reqs for requirements. Use how, why or teach for conversational code explanations. Không dùng cho comment ngắn hoặc đặc tả yêu cầu.',
-    relatedSkills: ['research', 'reqs', 'review', 'comms', 'how', 'why', 'teach'],
+    avoidWhen:
+      'Use copyedit for wording-only edits to existing text, comms for short replies, reqs for requirements, and how, why or teach for conversational code explanations.',
+    relatedSkills: ['research', 'reqs', 'review', 'comms', 'how', 'why', 'teach', 'copyedit'],
     starter: 'entry',
   },
   task: {
@@ -246,8 +250,9 @@ export const SKILL_ROUTING: Record<SkillPackName, SkillRoutingHint> = {
       'Trả lời khách hàng, viết comment, phản hồi song ngữ',
       "Soạn cmt trả lời KH, viết mail; soan cmt tra loi KH",
     ],
-    avoidWhen: 'Use docs for standalone documents and track for ticket metadata changes. Không dùng để đổi metadata ticket hoặc viết tài liệu dài.',
-    relatedSkills: ['track', 'business', 'docs', 'unslop'],
+    avoidWhen:
+      'Use copyedit for wording-only edits to an existing draft, docs for standalone documents and track for ticket metadata changes.',
+    relatedSkills: ['track', 'business', 'docs', 'copyedit'],
     starter: 'primary',
   },
   review: {

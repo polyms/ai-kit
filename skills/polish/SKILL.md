@@ -5,7 +5,8 @@ description: >-
   language. Use for UI polish, visual unslop, generic or poor-looking UI, hierarchy, layout, color,
   typography, spacing, làm đẹp giao diện, chỉnh UI, bớt giống AI, chinh giao dien, lam dep UI.
   Also help establish or update scoped visual preferences. Select by intent or explicit invocation.
-  Use unslop for prose editing. New feature specs, functional bugs and rebrands have separate workflows.
+  Use copyedit for wording. Clarify whether "unslop this page" means copy or visuals if unclear.
+  New feature specs, functional bugs and rebrands have separate workflows.
 ---
 
 # Polish

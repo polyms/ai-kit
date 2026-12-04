@@ -101,7 +101,7 @@ export const ENGINEERING_SKILL_PATHS = {
   how: ['skills/how/SKILL.md'],
   why: ['skills/why/SKILL.md'],
   teach: ['skills/teach/SKILL.md'],
-  unslop: ['skills/unslop/SKILL.md'],
+  copyedit: ['skills/copyedit/SKILL.md'],
   'align-loop': [
     'skills/align-loop/SKILL.md',
     'skills/align-loop/GRILL-FORMAT.md',
@@ -284,7 +284,7 @@ const PACK_DESCRIPTIONS: Record<SkillPackName, string> = {
   how: 'Source-grounded explanations of existing architecture and runtime flow',
   why: 'Cited rationale for existing decisions from commits, pull requests and linked records',
   teach: 'Paced explanations of existing code that combine behavior and recorded rationale',
-  unslop: 'Prose editing that removes formulaic AI patterns and preserves meaning and tone',
+  copyedit: 'Edit existing prose for natural wording and clarity while preserving meaning and tone',
 }
 
 export type SkillPackFile = {

@@ -156,7 +156,7 @@ describe('home catalog metadata', () => {
       ['how', 'FLOW', 'How'],
       ['why', 'RATIONALE', 'Why'],
       ['teach', 'TEACH', 'Teach'],
-      ['unslop', 'EDIT', 'Unslop'],
+      ['copyedit', 'EDIT', 'Copyedit'],
     ] as const
     for (const [slug, category, label] of restored) {
       expect(catalogCategory(slug)).toBe(category)
