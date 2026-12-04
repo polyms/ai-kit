@@ -13,6 +13,9 @@ kit references.
 
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md) before this workflow.
 
+**All hosts:** Apply the [portable skill standard](../../docs/agents/portable-skills.md) and the target
+project execution profile. Preserve draft/write authority and verify actual publication or file changes.
+
 Write business-facing or developer-facing docs according to the requested audience. Not PRDs or UI specs.
 
 For meeting minutes, knowledge capture, session handover and data analysis briefs, select the relevant
