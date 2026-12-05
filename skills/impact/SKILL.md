@@ -8,7 +8,13 @@ description: >-
 
 # Impact
 
+**Native:** resolve the installed `SKILL.md` to its real source path before resolving relative
+kit references.
+
 **Codex / GitHub Copilot:** Apply [client compatibility](../../docs/agents/client-compatibility.md).
+
+**All hosts:** Apply the [portable skill standard](../../docs/agents/portable-skills.md) and the target
+project execution profile. Preserve the requested draft/read-only or authorized write scope.
 
 Adapted from [pstack 0.15.51 blast-radius](https://github.com/cursor/plugins/tree/main/pstack) by
 Lauren Tan (MIT).
