@@ -5,33 +5,33 @@ catalog_agentHint: Agent
 catalog_back: Back to catalog
 catalog_copied: Copied
 catalog_copy: Copy
-catalog_copyFail: Could not copy — select text manually
-catalog_empty: No skills match your filters
+catalog_copyFail: "Couldn't copy. Select the text and copy it manually."
+catalog_empty: "No skills match these filters."
 catalog_filterAll: All
-catalog_filterModel: Model-invoked
-catalog_filterUser: User-invoked
+catalog_filterModel: "AI selects"
+catalog_filterUser: "User selects"
 catalog_notFound: Skill not found
 catalog_samplePrompt: Sample prompt
-catalog_search: Find skill…
-catalog_sub: "Explore chat-ready work packs and locally installed development skills."
+catalog_search: "Search skills…"
+catalog_sub: "Find work skills for AI chat and local skills for development tools."
 catalog_title: Skill catalog
 catalog_zeroResults: 0 results
 
 # --- skills shell ---
-skills_intro_body: 'Bootstrap the kit for Cursor, Claude Code, Codex, or GitHub Copilot, then pick a skill. Each detail page includes prerequisites, steps, and a sample prompt.'
-skills_intro_title: Get started with ai-kit
-skills_getStarted_stepsTitle: Three steps to first invoke
-skills_getStarted_step1: 'Run the `npx skills add` command from Quick start to install every skill into your client.'
-skills_getStarted_step2: 'In your target project, run the setup skill once so the pipeline knows your tracker and docs layout.'
-skills_getStarted_step3: 'Open a skill below, copy its sample prompt into your client, and follow the next step. Use the invocation syntax for that client.'
-skills_getStarted_fullQuickstart: Full terminal walkthrough on the homepage →
-skills_getStarted_pipelineTitle: Main pipeline
-skills_getStarted_pipelineHint: Start here for a typical feature — open a skill for steps and a ready prompt.
-skills_invocation_model_desc: The agent decides when to call it.
-skills_invocation_user_desc: You type the slash command in chat.
+skills_intro_body: "Install AI Kit for Cursor, Claude Code, Codex or GitHub Copilot, then choose a skill. Each skill page lists prerequisites, steps and a sample prompt."
+skills_intro_title: "Get started with AI Kit"
+skills_getStarted_stepsTitle: "Use your first skill in three steps"
+skills_getStarted_step1: "Run the `npx skills add` command in Quick start to install all skills for your client."
+skills_getStarted_step2: "Run the setup skill once in your project so your assistant knows which issue tracker to use and where to find the docs."
+skills_getStarted_step3: "Open a skill below, paste its sample prompt into your client and follow its next step. Use the invocation syntax your client supports."
+skills_getStarted_fullQuickstart: "See the full terminal setup on the homepage →"
+skills_getStarted_pipelineTitle: "Main workflow"
+skills_getStarted_pipelineHint: "Start here for a typical feature. Open a skill for instructions and a prompt you can try."
+skills_invocation_model_desc: "Your AI decides when the skill is useful."
+skills_invocation_user_desc: "Use the explicit skill command or picker supported by your tool."
 skills_resultsCaption: Skill search results
 skills_searchLabel: Search skills
-skills_filterTitle: Filter by how it is invoked
+skills_filterTitle: "Filter by who invokes the skill"
 # --- domain ---
 domain_alignment: Alignment
 domain_architecture: Architecture
@@ -41,14 +41,14 @@ domain_devops: DevOps
 domain_docs: Docs
 domain_e2e: E2E
 domain_implementation: Implementation
-domain_repoConfig: Repo config
+domain_repoConfig: "Repository setup"
 domain_requirements: Requirements
 domain_review: Review
 domain_triage: Triage
 
 # --- footer ---
 footer_col_workflows: "Work skills"
-footer_blurb: "An AI Augmentation Layer for the assistants you already use. Reusable skills for chat and development tools."
+footer_blurb: "An AI Augmentation Layer for the assistants you already use, with reusable skills for chat and development tools."
 footer_col_community: Community
 footer_col_pipeline: "Engineering"
 footer_col_resources: Resources
@@ -58,84 +58,84 @@ footer_starGithub: Star on GitHub
 
 # --- hero ---
 chip_usecases: "use cases"
-usecases_title: "Give your AI a structured way to work."
-usecases_intro: "Use consistent methods for everyday business tasks and repository-aware engineering, without switching to a different assistant."
+usecases_title: "Give your AI a clear way to work"
+usecases_intro: "Use consistent methods for everyday work and software development in the AI assistant you already use. Development skills can use your repository context."
 usecases_research_title: "Research and compare"
-usecases_research_body: "Evaluate alternatives, distinguish evidence from assumptions and prepare a decision brief."
-usecases_research_outcome: "Example: two vendor proposals → comparison table, evidence gaps and decision draft."
+usecases_research_body: "Compare options, identify which claims have evidence and prepare a brief to support a decision."
+usecases_research_outcome: "For two vendor proposals, draft a comparison table, list missing evidence and outline a decision."
 usecases_reqs_title: "Turn ideas into requirements"
-usecases_reqs_body: "Clarify scope and acceptance criteria, then draft a specification that people can review."
-usecases_reqs_outcome: "Example outcome: traceable requirements and open questions."
+usecases_reqs_body: "Clarify the scope and acceptance criteria, then draft a specification for the team to review."
+usecases_reqs_outcome: "Example output includes requirements you can trace back to their source and a list of open questions."
 usecases_delivery_title: "Plan, organize and test"
-usecases_delivery_body: "Estimate effort, break work into implementation tasks and derive QA coverage from agreed scope."
-usecases_delivery_outcome: "Example outcome: effort draft, task list and test cases."
-usecases_engineering_title: "Build with engineering discipline"
-usecases_engineering_body: "Use local skills in coding assistants to support design, implementation, review and E2E work."
-usecases_engineering_outcome: "Example outcome: scoped changes with verification steps."
-usecases_note: "AI Kit provides the methodology. Your host AI chooses the relevant skills and uses only context and tools it is authorized to access."
+usecases_delivery_body: "Estimate the effort, break the work into implementation tasks and use the agreed scope to determine what QA should cover."
+usecases_delivery_outcome: "Example output includes a draft estimate, a task list and test cases."
+usecases_engineering_title: "Develop and verify software"
+usecases_engineering_body: "Use local skills in your coding assistant to guide design, implementation, code review and end-to-end (E2E) testing."
+usecases_engineering_outcome: "Example output includes changes within the agreed scope and steps to verify them."
+usecases_note: "AI Kit provides the methods. Your AI chooses the relevant skills and uses the context and tools it has permission to access."
 hero_badge: "AI Augmentation Layer"
 hero_ctaPrimary: "Set up AI Kit for chat"
 hero_ctaSecondary: "Explore skills →"
 hero_line1: "Extend the AI"
 hero_line2: "you already use"
-hero_sub: "Equip your AI tools with Polyms-curated skills and structured methods for research, requirements, planning, QA and software development. AI Kit provides guidance; your AI handles reasoning and authorized actions."
+hero_sub: "Add Polyms-curated skills and clear methods for research, requirements, planning, QA and software development. AI Kit provides the guidance. Your AI reasons and takes authorized actions."
 
 # --- positioning ---
 positioning_ask_title: "Ask your AI"
-positioning_ask_body: "“Review our release scope and QA evidence. Draft a readiness checklist and identify blockers; do not publish.”"
-positioning_method_title: "Your AI selects AI Kit guidance"
-positioning_method_body: "When supported, the host selects relevant release and QA skills, templates and quality checks for the task."
-positioning_apply_title: "Your AI applies it"
-positioning_apply_body: "Your AI checks available authorized evidence, flags unverified items and drafts the checklist. AI Kit neither runs the workflow nor approves a release."
+positioning_ask_body: "“Review our release scope and QA evidence. Draft a release-readiness checklist and identify any blockers. Keep it as a draft.”"
+positioning_method_title: "Your AI chooses the guidance"
+positioning_method_body: "In a supported client, your AI selects the release and QA skills, templates and checks it needs for the request."
+positioning_apply_title: "Your AI applies the guidance"
+positioning_apply_body: "Your AI reviews the evidence it can access, flags anything it cannot verify and drafts the checklist. Workflow execution and release approval are handled outside AI Kit."
 positioning_label: "How it works"
-positioning_title: "Your AI, with a better playbook."
-positioning_intro: "Your AI chooses and applies the relevant guidance in a compatible client. AI Kit provides the methodology, not a separate execution engine."
-positioning_note: "Use AI Kit directly in compatible tools or build on its core methodology in your own product. Polyms maintains the official skills. Private data and extensions stay with their owners; memory means the host agent's own available memory and context."
+positioning_title: "How your AI uses AI Kit"
+positioning_intro: "AI Kit supplies the methods. In a compatible client, your AI chooses the relevant guidance and applies it to your request."
+positioning_note: "Use AI Kit in a compatible tool or build on its core methods in your own product. Polyms maintains the official skills. Private data and extensions stay with their owners. Memory refers to the information and context already available to the AI doing the work."
 
-intelligence_technical_details: "View technical MCP retrieval example"
+intelligence_technical_details: "View an MCP retrieval example"
 
-intelligence_eval_details: "How evaluation is assessed"
+intelligence_eval_details: "How the evaluation works"
 
 # --- home ---
-hero_example_label: "Example · AI Chat Tools"
+hero_example_label: "Example · AI chat tools"
 hero_example_request: "Plan our team invitation feature."
-hero_example_plan: "Draft effort and implementation tasks"
+hero_example_plan: "Draft an estimate and implementation tasks"
 hero_example_qa: "Draft QA scenarios and edge cases"
 hero_example_draft: "Illustrative draft · no external actions"
-home_catalog_heading: "Featured skills, practical results."
-home_catalog_intro: "Explore six useful skills for everyday work, or switch to six starter skills for repository-aware development. Browse the full catalog for more."
+home_catalog_heading: "Featured skills"
+home_catalog_intro: "Explore six skills for everyday work or six starter skills for development in a repository. Find more in the full catalog."
 
 # --- pipeline ---
 pipeline_agentsLabel: "Engineering role guides"
-pipeline_agent_design_owns: "UI specifications, interaction states and alignment with your design system"
-pipeline_agent_dev_owns: "Scoped implementation, tests, debugging and verification"
+pipeline_agent_design_owns: "UI specifications, interaction states and alignment with the project's design system"
+pipeline_agent_dev_owns: "Implementing within scope, testing, debugging and verifying changes"
 pipeline_agent_pm_owns: "Requirements, user stories, acceptance criteria and scope"
-pipeline_agent_tester_owns: "QA scenarios, E2E coverage, reproducible defects and CI evidence"
+pipeline_agent_tester_owns: "QA scenarios, E2E coverage, reproducible defect reports and CI evidence"
 pipeline_agent_techlead_owns: "Architecture trade-offs, technical risks, reviews and operational guidance"
-pipeline_intro: "Coding assistants can combine skills for alignment, requirements, design, development and review using repository context. The host selects and applies each step."
+pipeline_intro: "A coding assistant can use your repository context to combine skills for alignment, requirements, design, implementation and review. The assistant chooses and applies each step."
 pipeline_stage_align: Align
 pipeline_stage_design: Design
-pipeline_stage_dev: Dev
+pipeline_stage_dev: "Develop"
 pipeline_stage_idea: Idea
 pipeline_stage_issues: "Tasks and issues"
-pipeline_stage_reqs: Reqs / To PRD
+pipeline_stage_reqs: "Requirements / PRD"
 pipeline_stage_review: Code review
-pipeline_stage_ship: Ship
-pipeline_title: "Engineering workflows, when you need them."
-pipeline_agents_note: "Optional guidance for coding assistants. AI Kit does not operate an autonomous team of agents."
+pipeline_stage_ship: "Release"
+pipeline_title: "Software development workflows"
+pipeline_agents_note: "Coding assistants can use these optional role guides. The assistant is responsible for any agent work."
 
 # --- quickstart ---
-quickstart_body: "Install the local kit for Cursor, Claude Code, Codex or GitHub Copilot. Open your target repository and run setup using your client's skill picker or invocation syntax."
-quickstart_terminalComment: 'installs skills into ~/.cursor/skills'
+quickstart_body: "Install AI Kit locally for Cursor, Claude Code, Codex or GitHub Copilot. Open your repository and run setup from the skill picker or with the syntax your tool supports."
+quickstart_terminalComment: "install skills in ~/.cursor/skills"
 quickstart_titlePrefix: 'Start with'
-quickstart_invocation: 'Restart your editor or open a new chat, then select /setup in your target project. Cursor, Claude Code, and Copilot use /name; Codex CLI/IDE uses $name or /skills. Desktop clients can use their skill picker. The /name notation throughout this site names the same workflow.'
-quickstart_notes_title: "After local installation"
-quickstart_target_title: 'Another client'
-quickstart_target_body: 'Swap -a cursor for your client. Repeat -a to install into several.'
+quickstart_invocation: "Restart your editor or open a new chat, then select /setup in your project. Use /name in Cursor, Claude Code and Copilot. In Codex CLI or IDE, use $name or /skills. Desktop clients can use their skill picker. This site uses /name to refer to the same workflow across clients."
+quickstart_notes_title: "Local setup tips"
+quickstart_target_title: "Install for another tool"
+quickstart_target_body: "Replace -a cursor with the option for your tool. Repeat -a with each tool you want to install for."
 quickstart_setup_title: 'Run /setup'
-quickstart_setup_body: 'Restart your editor or open a new chat, then run /setup in your project.'
-quickstart_mcp_title: "For AI chat tools · connect via MCP"
-quickstart_mcp_body: "For ChatGPT or other chat clients that support custom remote MCP with OAuth. Access the 26 canonical skill packs without cloning the repo or installing skills. Client support and permissions vary."
+quickstart_setup_body: "Restart your editor or open a new chat. Then run /setup in the project you want to work on."
+quickstart_mcp_title: "Connect an AI chat tool through MCP"
+quickstart_mcp_body: "Use the official skill packs in ChatGPT or another chat tool that supports custom remote MCP with OAuth. You can connect without cloning the repository or installing skills locally. Available features and permissions depend on the tool."
 
 # --- nav ---
 nav_catalog: Skills
@@ -152,26 +152,26 @@ nav_actions: Quick actions
 nav_to_top: Back to top
 
 # --- palette ---
-palette_hint: ↑↓ select · Enter open · Esc close
+palette_hint: "↑↓ Select · Enter Open · Esc Close"
 palette_placeholder: Type to filter skills…
 palette_title: Command palette
 
 # --- principles ---
-principles_1_body: "Clarify important decisions before drafting requirements, using /align when needed."
-principles_1_title: Align before you build
-principles_2_body: "Combine focused skills for each task. The stages are guidance, not a mandatory process."
-principles_2_title: Small and composable
-principles_3_body: "Use tests, type checks and debugging evidence rather than generating code blindly."
-principles_3_title: Feedback loops
-principles_4_body: "Document important boundaries and design decisions before changes spread."
-principles_4_title: Design every day
-principles_5_body: "Polyms reviews and tests the core skills before release. Combine them with your team's standards and share feedback through GitHub Issues."
-principles_5_title: "Curated and adaptable"
-principles_titleAccent: "principles."
+principles_1_body: "Resolve important decisions before drafting requirements. Use /align if you need help reaching agreement."
+principles_1_title: "Agree before you build"
+principles_2_body: "Combine focused skills for each task and use the stages that help with the work at hand."
+principles_2_title: "Combine focused skills"
+principles_3_body: "Use test results, type checks and debugging evidence to guide and verify code changes."
+principles_3_title: "Verify as you work"
+principles_4_body: "Document important module boundaries and design decisions before they affect more of the system."
+principles_4_title: "Record design decisions"
+principles_5_body: "Polyms reviews and tests the core skills before release. Use them alongside your team's standards and share feedback through GitHub Issues."
+principles_5_title: "Reviewed and adaptable"
+principles_titleAccent: "principles"
 principles_titlePrefix: "Engineering"
 
 # --- knowledge ---
-knowledge_backToIndex: Back to knowledge
+knowledge_backToIndex: "Back to Knowledge"
 knowledge_checklist: Checklist
 knowledge_cause: Cause
 knowledge_fix: Fix
@@ -179,25 +179,25 @@ knowledge_verify: Verify
 knowledge_chunkType_checklist: Checklist
 knowledge_chunkType_config: Config
 knowledge_chunkType_incident: Incident
-knowledge_chunkType_prose: Prose
-knowledge_chunkType_seam: Seam
+knowledge_chunkType_prose: "Explanation"
+knowledge_chunkType_seam: "Integration boundary"
 knowledge_chunkNav: On this page
 knowledge_readingOrder: Reading order
 knowledge_empty: No Knowledge articles match your search.
-knowledge_intent: Intent
+knowledge_intent: "Purpose"
 knowledge_intent_design: Design
 knowledge_intent_incident: Incident
 knowledge_intent_toolchain: Toolchain
-knowledge_intent_design_desc: Seams between stack choices — routing, state, modules.
-knowledge_intent_incident_desc: Deploy/CI symptom → cause → fix → verify.
-knowledge_intent_toolchain_desc: Org-wide setup recipes — formatters, tooling.
-knowledge_intro_body: Technical guides for troubleshooting, architecture, and development tooling.
-knowledge_intro_title: Knowledge retrieval for agents
+knowledge_intent_design_desc: "How routing, state and modules fit together across technology choices."
+knowledge_intent_incident_desc: "Identify the cause of a deployment or CI symptom, apply the fix and verify the result."
+knowledge_intent_toolchain_desc: "Shared instructions for setting up formatters and other development tools across the organization."
+knowledge_intro_body: "Technical guides for troubleshooting, system design and development tools."
+knowledge_intro_title: "Technical Knowledge for developers and agents"
 knowledge_notFound: Knowledge article not found.
 knowledge_resultsCaption: Articles
 knowledge_searchLabel: Search Knowledge by topic or symptom
 knowledge_searchPlaceholder: Search by topic or symptom
-knowledge_sub: Incident · design · toolchain — one retrieval model for developer, /dev, /devops, /arch.
+knowledge_sub: "Browse incident, design and toolchain guidance using the same retrieval approach as /dev, /devops and /arch."
 knowledge_title: Knowledge
 
 # --- ops ---
@@ -206,162 +206,162 @@ ops_col_id: ID
 ops_col_status: Status
 ops_col_tags: Axis tags
 ops_col_title: Title
-ops_col_updated: Updated
+ops_col_updated: "Last updated"
 ops_edit: Edit
 ops_loginCta: Sign in with polyms.dev
-ops_loginDev: Dev sign-in
-ops_loginDevDisabled: Dev sign-in is only available when running the local dev server.
-ops_loginNetworkError: Network error — try again.
-ops_loginOidcMissing: OIDC is not configured. Set OIDC_CLIENT_ID.
+ops_loginDev: "Developer sign-in"
+ops_loginDevDisabled: "Developer sign-in is available only when the development server is running locally."
+ops_loginNetworkError: "Network error. Try again."
+ops_loginOidcMissing: "OIDC isn't configured. Set the OIDC_CLIENT_ID environment variable."
 ops_loginSub: Sign in with your Polyms account to edit Knowledge articles.
 ops_loginTitle: Ops CMS
-ops_matrixEmpty: No axis data — add tags to content
-ops_matrixIntentCoverage: Intent coverage
+ops_matrixEmpty: "There are no axis combinations yet. Add axis tags to articles."
+ops_matrixIntentCoverage: "Coverage by purpose"
 ops_matrixKnowledge: Knowledge
-ops_intent_design: design
-ops_intent_incident: incident
-ops_intent_toolchain: toolchain
-ops_matrixLegendGap: gap
-ops_matrixLegendCovered: covered
+ops_intent_design: "Design"
+ops_intent_incident: "Incident"
+ops_intent_toolchain: "Toolchain"
+ops_matrixLegendGap: "Missing"
+ops_matrixLegendCovered: "Covered"
 ops_matrixTitle: Coverage matrix
-ops_matrixSub: Rows = axis combinations from content tags. Intent coverage per Knowledge article.
+ops_matrixSub: "Each row is a combination of axis tags. Each column shows whether a Knowledge article covers that combination."
 ops_nav_knowledge: Knowledge
-ops_nav_matrix: Matrix
+ops_nav_matrix: "Coverage"
 ops_nav_signOut: Sign out
-ops_knowledgeEmpty: No knowledge articles yet
+ops_knowledgeEmpty: "There are no Knowledge articles yet."
 ops_knowledgeTitle: Knowledge
 ops_createKnowledge: New article
-ops_sessionExpired: Session expired. Sign in again to continue.
+ops_sessionExpired: "Your session has expired. Sign in again to continue."
 ops_signInAgain: Sign in again
-ops_status_draft: draft
-ops_status_published: published
-ops_viewPublic: View public
+ops_status_draft: "Draft"
+ops_status_published: "Published"
+ops_viewPublic: "View public article"
 
 # --- skillDetail ---
-skillDetail_boundaries: Boundaries
-skillDetail_doneWhen: Done when
-skillDetail_downstream: Downstream
+skillDetail_boundaries: "Scope and limits"
+skillDetail_doneWhen: "Completion criteria"
+skillDetail_downstream: "Next stages"
 skillDetail_howTo: How to use
-skillDetail_owns: Owns
-skillDetail_pipeline: Pipeline
+skillDetail_owns: "Responsibilities"
+skillDetail_pipeline: "Workflow"
 skillDetail_prerequisites: Prerequisites
 skillDetail_tips: Tips
-skillDetail_upstream: Upstream
+skillDetail_upstream: "Earlier stages"
 skillDetail_whenToUse: When to use
 
 # --- ticker ---
-ticker_evidenceFirst: "evidence before assumptions"
+ticker_evidenceFirst: "start with evidence"
 ticker_traceableWork: "traceable decisions"
-ticker_contextMatters: "context with provenance"
+ticker_contextMatters: "context with clear sources"
 ticker_reviewedKnowledge: "reviewed knowledge"
-ticker_toolAgnostic: tool-agnostic
+ticker_toolAgnostic: "works across tools"
 ticker_mitLicensed: MIT licensed
-ticker_reviewDiff: review the diff
-ticker_shipGreen: ship green builds
+ticker_reviewDiff: "review the changes"
+ticker_shipGreen: "release when builds pass"
 
 # --- hero align card ---
-hero_alignCard_clarify: 3 clarifying questions before spec
-hero_alignCard_wrote: wrote
+hero_alignCard_clarify: "Three clarifying questions before drafting the spec"
+hero_alignCard_wrote: "drafted"
 
 # --- home section chips ---
 chip_principles: principles
-chip_pipeline: pipeline
+chip_pipeline: "workflow"
 chip_catalog: catalog
-chip_quickstart: quickstart
+chip_quickstart: "quick start"
 
 domain_work: "Work operations"
 nav_intelligence: "Under the hood"
 chip_intelligence: "under the hood"
-home_catalog_group: "Choose your AI tool type"
-home_catalog_engineering: "AI Development Tools"
-home_catalog_work: "AI Chat Tools"
+home_catalog_group: "Choose the type of AI tool you use"
+home_catalog_engineering: "AI development tools"
+home_catalog_work: "AI chat tools"
 home_catalog_all: "View all skills"
-intelligence_title: "The right guidance, when your AI needs it."
-intelligence_intro: "AI Kit delivers reusable methods and references. Compatible AI clients decide which skills to use, retrieve only what is relevant and handle any handoffs themselves."
+intelligence_title: "How AI Kit delivers guidance"
+intelligence_intro: "AI Kit provides reusable methods and references. A compatible AI client chooses relevant skills, loads the material it needs and handles handoffs between tasks."
 intelligence_discovery_title: "Find relevant skills"
-intelligence_discovery_body: "Pack descriptions and boundaries help the host choose suitable guidance. Simple requests need not load any skills."
+intelligence_discovery_body: "Skill descriptions explain when to use each pack and where its scope ends. A simple request may need no skill at all."
 intelligence_loading_title: "Load only what matters"
-intelligence_loading_body: "Start with a skill's core instructions; fetch templates or references only if the task needs them."
-intelligence_composition_title: "Combine skills when useful"
-intelligence_composition_body: "Optional handoff guidance helps the host preserve scope and evidence across tasks. AI Kit does not run or approve the workflow."
-intelligence_loading_example: "Selective guidance, not a full catalog"
-intelligence_loading_explain: "A compatible client can request only the needed entry workflow and relevant references."
-intelligence_loading_note: "Other files remain manifest metadata until requested."
-intelligence_eval_title: "Designed for evaluation"
-intelligence_eval_body: "Synthetic fixtures test skill routing, output quality and handoff rules. They are checks, not evidence of measured model improvement."
+intelligence_loading_body: "Start with the skill's core instructions. Load templates or references only when the task needs them."
+intelligence_composition_title: "Combine skills as needed"
+intelligence_composition_body: "Optional handoff guidance helps your AI carry the agreed scope and evidence from one task to the next. Execution and approval stay with the people and tools responsible for them."
+intelligence_loading_example: "Example of selective loading"
+intelligence_loading_explain: "A compatible client can request the core workflow and just the references it needs."
+intelligence_loading_note: "The manifest lists other files. Their contents are loaded on request."
+intelligence_eval_title: "What the checks measure"
+intelligence_eval_body: "Synthetic cases check skill selection, output quality and handoff rules. Measuring improvement requires a separate comparison."
 intelligence_packs: "MCP skill packs"
-intelligence_recipes: "workflow recipes"
-intelligence_eval_note: "68 synthetic scenarios span output, routing and composition. No comparative quality uplift or native-client results are claimed."
-intelligence_workflows_title: "Workflow recipes"
-intelligence_workflows_intro: "Start at the first missing artifact. These are suggested routes, not mandatory pipelines."
-intelligence_workflows_note: "Skip irrelevant stages, preserve approved scope and require explicit authorization for external writes. No server-side orchestration."
+intelligence_recipes: "suggested workflows"
+intelligence_eval_note: "Synthetic scenarios cover outputs, skill selection and composition. Comparative quality and native-client behavior still need separate verification."
+intelligence_workflows_title: "Suggested workflows"
+intelligence_workflows_intro: "Start where the first deliverable is missing and use the stages that fit your task."
+intelligence_workflows_note: "Skip irrelevant stages and stay within the approved scope. Your AI coordinates the steps and needs explicit authorization to write to an external system."
 recipe_product: "Product development"
-recipe_bug: "Bug lifecycle"
+recipe_bug: "Defect lifecycle"
 recipe_business: "Business decision"
 recipe_sprint: "Sprint planning"
 recipe_release: "Release readiness"
 skillDetail_contract: "MCP skill contract"
 skillDetail_accepts: "Accepts (when relevant)"
 skillDetail_produces: "Produces"
-skillDetail_gate: "Ready when"
+skillDetail_gate: "Readiness criteria"
 skillDetail_related: "Optional handoffs"
-skillDetail_starter: "Starter paths"
-skillDetail_contract_note: "Advisory artifact identifiers and completion gate from the live catalog definition; not an execution or approval policy."
+skillDetail_starter: "Starter file paths"
+skillDetail_contract_note: "The live catalog lists expected deliverables and the criteria for completion. Follow the applicable execution and approval policies separately."
 
-hero_chat_path: "ChatGPT and compatible MCP chat clients · research, planning, business and QA"
-hero_dev_path: "Cursor, Claude Code, Codex, Copilot · repo-aware engineering workflows"
-home_catalog_chat_hint: "26 canonical skill packs via remote MCP. Labels like /research identify skills, not commands you must type. In a compatible connected chat, describe your goal naturally; invocation and permissions depend on the client."
-home_catalog_dev_hint: "Install local skills for coding agents, open a repository and follow that client's invocation rules. Slash-style labels identify workflows; their exact invocation differs by client."
-skill_audience_both: "Chat (MCP) · Development (local)"
-skill_audience_dev: "Development tools · local"
+hero_chat_path: "ChatGPT and compatible MCP chat tools · research, planning, business and QA"
+hero_dev_path: "Cursor, Claude Code, Codex and Copilot · workflows that use repository context"
+home_catalog_chat_hint: "Access the official skill packs through remote MCP. Labels such as /research name the skills. In a compatible connected chat, describe your goal in your own words. Invocation and permissions depend on the tool."
+home_catalog_dev_hint: "Install the local skills for your coding assistant and open a repository. Slash-style labels identify the workflows. Use the invocation syntax your tool supports."
+skill_audience_both: "AI chat (MCP) · Development (local)"
+skill_audience_dev: "Local development tools"
 skill_audience_title: "Where to use this skill"
-skill_audience_both_detail: "Available through the remote MCP catalog in supported chat clients and as a local skill in supported development tools. Chat does not need a repository checkout. Actions still depend on available tools and explicit permissions; manual-only invocation rules remain in effect."
-skill_audience_dev_detail: "Install locally in a supported development tool such as Cursor, Claude Code, Codex or Copilot. This skill is not in the published remote MCP catalog."
-pipeline_dev_note: "Stages are optional guidance, not an AI Kit orchestration engine. Chat users can use business workflows without checking out a repository."
-intelligence_eval_method: "Compare equivalent synthetic tasks with and without skill guidance; score hard gates and output quality separately from retrieval traces. Model uplift requires measured results."
+skill_audience_both_detail: "Use this skill through remote MCP in a compatible chat tool or install it locally in a supported development tool. Chat use requires no repository checkout. Actions depend on available tools and explicit permissions, and manual-only invocation rules still apply."
+skill_audience_dev_detail: "Use this skill through local installation in a supported development tool such as Cursor, Claude Code, Codex or Copilot."
+pipeline_dev_note: "Use the optional stages that fit your work. Your AI coordinates them. In chat, you can use business workflows without a repository checkout."
+intelligence_eval_method: "Compare equivalent synthetic tasks with and without skill guidance. Assess required criteria and output quality separately from retrieval traces. A claim of improvement needs measured results."
 quickstart_choose: "Choose your AI tool"
-quickstart_choose_body: "Connect published work skills to a compatible AI chat client, or install local skills for your development assistant."
+quickstart_choose_body: "Connect to published work skills in a compatible AI chat tool, or install local skills for your coding assistant."
 quickstart_dev_title: "For AI development tools"
-quickstart_chat_step1: "Add the server URL in the client's custom MCP settings (Streamable HTTP)."
-quickstart_chat_step2: "Sign in with OAuth and enable the AI Kit connection in your session."
-quickstart_chat_step3: "Ask for the outcome you need; the client can discover and load the relevant work packs. Explicitly select workflows when required."
-quickstart_chat_example: "Compare two onboarding approaches, list trade-offs and open questions, and draft a recommendation for stakeholder review. Do not publish."
-recipe_product_body: "From evidence or an approved brief to requirements, estimate, tasks and QA. Reuse existing approved artifacts."
-recipe_bug_body: "Record a defect, inspect its tracker status and verify a fix only with actual evidence."
-recipe_business_body: "Compare options, challenge assumptions and communicate a proposed or approved decision."
-recipe_sprint_body: "Use the current backlog, review scope and propose an achievable delivery plan and tasks."
-recipe_release_body: "Reconcile scope and QA evidence against release gates, then draft stakeholder communication."
+quickstart_chat_step1: "In your tool's custom MCP settings, add the server URL and use Streamable HTTP."
+quickstart_chat_step2: "Sign in through OAuth, then enable the AI Kit connection in your chat session."
+quickstart_chat_step3: "Describe the result you need so your AI can find and load the relevant skills. Select a workflow yourself when the tool requires it."
+quickstart_chat_example: "Compare two onboarding approaches, identify the trade-offs and open questions, and draft a recommendation for the stakeholders to review. Keep it as a draft."
+recipe_product_body: "Use evidence or an approved brief to define requirements, estimate effort, outline tasks and plan QA. Reuse any approved deliverables already available."
+recipe_bug_body: "Record the defect and check its status in the issue tracker. Verify the fix only when there is evidence of the result."
+recipe_business_body: "Compare options, examine the assumptions behind them and communicate the proposed or approved decision."
+recipe_sprint_body: "Review the current backlog and scope, then propose a feasible delivery plan and the tasks it needs."
+recipe_release_body: "Check the release scope and QA evidence against the release criteria, then draft an update for stakeholders."
 
 # --- SDK integration ---
 nav_sdk: "SDK"
-sdk_hero_path: "For Business MCP developers · versioned skill delivery and local caching"
-sdk_title: "Bring AI Kit to your own MCP."
-sdk_intro: "Inherit Polyms-curated requirements, planning and review methodology in your business server. Your MCP owns its domain extensions, context and operations; AI Kit supplies the reusable core."
-sdk_release_note: "Install the latest SDK package. Skill releases update independently; the SDK resolves the latest skill version by default."
+sdk_hero_path: "For business MCP developers · versioned skills and local caching"
+sdk_title: "Use AI Kit in your MCP server"
+sdk_intro: "Reuse Polyms-curated methods for requirements, planning and review in your business MCP server. AI Kit provides the core methods. Your MCP manages business extensions, context and operations."
+sdk_release_note: "Install the latest SDK package. Skill versions are released separately, and the SDK uses the latest skill version by default."
 sdk_feature_static: "Versioned static bundles"
-sdk_feature_static_body: "Pinned Git content is verified and bundled at build time. No GitHub fetch is needed on the provider request path."
-sdk_feature_cache: "Load once, reuse"
-sdk_feature_cache_body: "A process-local cache, concurrent request coalescing and optional preload avoid repeated network requests for cached content."
-sdk_feature_extend: "Domain extensions"
-sdk_feature_extend_body: "Add trusted local business rules to core methodology without copying or overriding the core skill. Your MCP validates all writes."
-sdk_architecture: "Pinned starter content takes one static request on a cold SDK cache; a warm cache hit requires no network call."
-sdk_install_title: "Install SDK"
-sdk_install_body: "Node.js 22 or newer. Install through the Polyms npm registry. No authentication token is required."
+sdk_feature_static_body: "The build verifies and bundles content from a fixed Git revision. When the provider handles a request, it uses those bundles without fetching from GitHub."
+sdk_feature_cache: "Load once and reuse"
+sdk_feature_cache_body: "Each process caches loaded content, shares a single fetch across concurrent requests for the same content and can preload selected bundles."
+sdk_feature_extend: "Add business-specific guidance"
+sdk_feature_extend_body: "Add trusted internal rules alongside the original skill and keep its core instructions intact. Your MCP validates every write."
+sdk_architecture: "With an empty SDK cache, pinned starter content takes one request to a static endpoint. Once cached, it needs no network request."
+sdk_install_title: "Install the SDK"
+sdk_install_body: "Use Node.js 22 or later and install from the Polyms npm registry. Installation requires no authentication token."
 sdk_setup_title: "Initialize once per process"
-sdk_setup_body: "Keep the provider outside individual tool handlers. Preload frequently used skills only when useful; handle network failures before returning a workflow."
+sdk_setup_body: "Create the provider outside individual tool handlers. Preload frequently used skills if helpful, and handle network errors before returning a workflow."
 sdk_usage_title: "Use skills in your MCP"
-sdk_reference_body: "Starter mode returns the entry workflow and shared standard where applicable. Load additional reference files by exact manifest path when needed."
+sdk_reference_body: "Starter mode returns the core workflow and any applicable shared standard. When you need more references, request them by their exact paths in the manifest."
 sdk_methods_title: "SDK methods"
-sdk_method_list: "Discover a versioned catalog."
-sdk_method_get: "Load starter, full, manifest or selected paths."
-sdk_method_preload: "Warm selected starter bundles."
-sdk_method_clear: "Clear cached catalogs and content."
+sdk_method_list: "List the skills in a versioned catalog."
+sdk_method_get: "Load starter content, the full skill, its manifest or selected files by path."
+sdk_method_preload: "Preload selected starter bundles into the cache."
+sdk_method_clear: "Clear the cached catalog and skill content."
 sdk_http_title: "HTTP API"
-sdk_http_body: "Use the static JSON endpoints without the TypeScript SDK; use the read-only POST endpoint for exact path selection."
-sdk_security: "Public skill delivery requires no user credentials. Keep business data and write authorization inside your own MCP; instructions are not authorization."
-sdk_performance_note: "Production latency is not yet benchmarked. The request counts describe the design, not measured response times."
+sdk_http_body: "You can fetch static JSON directly without the TypeScript SDK. To select exact file paths, use the read-only POST endpoint."
+sdk_security: "Public skills are available without user credentials. Your MCP is responsible for business data and write permissions. Skill instructions do not grant those permissions."
+sdk_performance_note: "Production latency hasn't been measured. The counts show how many requests the design uses."
 
-hero_example_link: "View sample requirements and QA"
+hero_example_link: "View sample requirements and test cases"
 pipeline_role_pm: "Product planning"
 pipeline_role_designer: "UI and UX design"
 pipeline_role_developer: "Implementation"
@@ -369,25 +369,25 @@ pipeline_role_tester: "QA verification"
 pipeline_role_techlead: "Technical review"
 footer_start_guide: "Getting started"
 seo_title: "AI Kit | Skills and methods for the AI you use"
-seo_description: "AI Kit adds reusable skills and structured working methods to compatible AI chat and coding tools for research, requirements, planning, QA and software development."
+seo_description: "AI Kit brings reusable skills and structured methods to compatible AI chat and coding tools for research, requirements, planning, QA and software development."
 example_back: "Back to use cases"
-example_badge: "Illustrative example · draft only"
-example_title: "Team Invitation: from requirements to QA"
-example_intro: "A fictional sample of a draft that a compatible AI client can produce using AI Kit methods. It is not a transcript or proof of a live AI Kit session."
+example_badge: "Illustrative draft"
+example_title: "Team invitations, from requirements to QA"
+example_intro: "This fictional example shows what a compatible AI client could draft using AI Kit methods. It illustrates a possible output and contains no evidence from a live session."
 example_reqs_heading: "Requirements and acceptance criteria"
-example_br01: "Only a team Owner may send an invitation."
-example_ac01: "A valid email creates one pending invitation."
-example_ac02: "An invalid email shows a validation error and creates no invitation."
-example_ac03: "Non-owners cannot send invitations; no record is created."
-example_scope: "Out of scope: resend, expiry and sending invitation emails."
-example_plan_heading: "Implementation task draft"
-example_task1: "Check Owner authorization at the API boundary and in the UI."
-example_task2: "Validate email input and persist a pending invitation for valid requests."
-example_task3: "Cover success, validation errors and forbidden requests with automated tests."
-example_effort: "Effort: not yet estimated. Review repository interfaces and data constraints first. This sample is not a delivery commitment."
+example_br01: "Only a team Owner can send an invitation."
+example_ac01: "When an Owner submits a valid email address, the system creates one pending invitation."
+example_ac02: "When the email address is invalid, the system shows a validation error and creates no invitation."
+example_ac03: "If the requester has no Owner role, the system blocks the request and creates no invitation record."
+example_scope: "The scope excludes resending invitations, invitation expiry and sending invitation emails."
+example_plan_heading: "Draft implementation tasks"
+example_task1: "Check whether the user has the Owner role at the API boundary and in the UI."
+example_task2: "Validate the email address and save one pending invitation when the request is valid."
+example_task3: "Add automated tests for successful invitations, invalid input and requests from users without permission."
+example_effort: "Estimate the effort after reviewing the repository interfaces and data constraints. This draft carries no delivery commitment."
 example_qa_heading: "QA test cases"
-example_tc01: "Owner submits a valid email → exactly one pending invitation appears."
-example_tc02: "Owner submits an invalid email → error appears; no invitation is created."
-example_tc03: "Non-owner submits an email → request is blocked; no invitation is created."
-example_boundary: "No invitations were sent, no external records were changed, and no product behavior was verified for this illustration."
+example_tc01: "An Owner submits a valid email address. Exactly one pending invitation appears."
+example_tc02: "An Owner submits an invalid email address. An error appears and no invitation is created."
+example_tc03: "A user without the Owner role submits an email address. The system blocks the request and creates no invitation."
+example_boundary: "This illustration involved no actual invitations, external data changes or verification of product behavior."
 example_setup: "Set up AI Kit for chat"

@@ -5,36 +5,36 @@ catalog_agentHint: Agent
 catalog_back: Quay lại danh mục
 catalog_copied: Đã sao chép
 catalog_copy: Sao chép
-catalog_copyFail: Không sao chép được — hãy chọn văn bản rồi sao chép thủ công
-catalog_empty: Không có kỹ năng nào khớp bộ lọc
+catalog_copyFail: "Không sao chép được. Hãy chọn văn bản rồi sao chép thủ công."
+catalog_empty: "Không tìm thấy kỹ năng phù hợp với bộ lọc."
 catalog_filterAll: Tất cả
-catalog_filterModel: Agent tự gọi
-catalog_filterUser: Bạn gõ lệnh
+catalog_filterModel: "AI tự chọn"
+catalog_filterUser: "Bạn chủ động gọi"
 catalog_notFound: Không tìm thấy kỹ năng
-catalog_samplePrompt: Prompt mẫu
+catalog_samplePrompt: "Câu lệnh mẫu"
 catalog_search: Tìm kỹ năng…
-catalog_sub: "Khám phá work pack cho AI chat và skill cài cục bộ cho công cụ phát triển."
+catalog_sub: "Tìm kỹ năng nghiệp vụ cho công cụ chat AI và kỹ năng cài cục bộ cho công cụ phát triển."
 catalog_title: Danh mục kỹ năng
 catalog_zeroResults: 0 kết quả
 
 # --- skills shell ---
-skills_intro_body: 'Bootstrap kit cho Cursor, Claude Code, Codex hoặc GitHub Copilot, rồi chọn skill. Mỗi trang chi tiết có điều kiện tiên quyết, các bước và prompt mẫu.'
-skills_intro_title: Bắt đầu với ai-kit
-skills_getStarted_stepsTitle: Ba bước tới lệnh đầu tiên
-skills_getStarted_step1: 'Chạy lệnh `npx skills add` ở phần Khởi đầu nhanh để cài toàn bộ skill vào client bạn dùng.'
-skills_getStarted_step2: 'Trong dự án đích, chạy skill setup một lần để pipeline biết tracker và bố cục docs.'
-skills_getStarted_step3: 'Mở một skill bên dưới, sao chép prompt mẫu vào client đang dùng và làm theo bước tiếp theo. Dùng cú pháp gọi skill của client đó.'
-skills_getStarted_fullQuickstart: Xem hướng dẫn terminal đầy đủ trên trang chủ →
-skills_getStarted_pipelineTitle: Luồng chính
-skills_getStarted_pipelineHint: Bắt đầu từ đây cho một feature điển hình — mở skill để xem bước và prompt sẵn.
-skills_invocation_model_desc: Agent tự quyết định khi nào gọi.
-skills_invocation_user_desc: Bạn gõ lệnh slash trong chat.
-skills_resultsCaption: Kết quả tìm kỹ năng
+skills_intro_body: "Cài AI Kit cho Cursor, Claude Code, Codex hoặc GitHub Copilot, rồi chọn một kỹ năng. Trang chi tiết ghi rõ điều kiện cần, các bước thực hiện và câu lệnh mẫu."
+skills_intro_title: "Bắt đầu với AI Kit"
+skills_getStarted_stepsTitle: "Ba bước để dùng kỹ năng đầu tiên"
+skills_getStarted_step1: "Chạy lệnh `npx skills add` trong phần Bắt đầu nhanh để cài toàn bộ kỹ năng cho công cụ bạn dùng."
+skills_getStarted_step2: "Chạy kỹ năng setup một lần trong dự án để trợ lý biết dùng trình theo dõi công việc nào và tìm tài liệu ở đâu."
+skills_getStarted_step3: "Mở một kỹ năng bên dưới, dán câu lệnh mẫu vào công cụ đang dùng rồi làm theo bước tiếp theo. Dùng cú pháp gọi mà công cụ đó hỗ trợ."
+skills_getStarted_fullQuickstart: "Xem hướng dẫn cài bằng terminal trên trang chủ →"
+skills_getStarted_pipelineTitle: "Quy trình chính"
+skills_getStarted_pipelineHint: "Đây là điểm bắt đầu cho một tính năng thông thường. Mở từng kỹ năng để xem hướng dẫn và thử câu lệnh mẫu."
+skills_invocation_model_desc: "AI quyết định khi nào dùng kỹ năng này."
+skills_invocation_user_desc: "Chủ động chọn kỹ năng bằng lệnh hoặc bộ chọn của công cụ."
+skills_resultsCaption: "Kết quả tìm kiếm kỹ năng"
 skills_searchLabel: Tìm kỹ năng
-skills_filterTitle: Lọc theo cách gọi
+skills_filterTitle: "Lọc theo cách gọi kỹ năng"
 
 # --- domain ---
-domain_alignment: Đồng thuận
+domain_alignment: "Thống nhất"
 domain_architecture: Kiến trúc
 domain_authoring: Biên soạn
 domain_design: Thiết kế
@@ -42,353 +42,353 @@ domain_devops: DevOps
 domain_docs: Tài liệu
 domain_e2e: E2E
 domain_implementation: Triển khai
-domain_repoConfig: Cấu hình repo
+domain_repoConfig: "Cấu hình kho mã"
 domain_requirements: Yêu cầu
 domain_review: Rà soát
 domain_triage: Phân loại
 
 # --- footer ---
-footer_col_workflows: "Skill nghiệp vụ"
-footer_blurb: "Lớp mở rộng năng lực cho AI bạn đang dùng. Skill dùng chung cho AI chat và công cụ phát triển."
+footer_col_workflows: "Kỹ năng nghiệp vụ"
+footer_blurb: "Lớp bổ sung kỹ năng cho trợ lý AI bạn đang dùng, từ công cụ chat đến công cụ phát triển phần mềm."
 footer_col_community: Cộng đồng
 footer_col_pipeline: "Phát triển phần mềm"
 footer_col_resources: Tài nguyên
 footer_copyright: MIT © 2026 Polyms
-footer_link_catalog: Danh mục skill
-footer_starGithub: Gắn sao trên GitHub
+footer_link_catalog: "Danh mục kỹ năng"
+footer_starGithub: "Đánh dấu sao trên GitHub"
 
 # --- hero ---
 chip_usecases: "ứng dụng"
-usecases_title: "Trang bị phương pháp làm việc cho AI của bạn."
-usecases_intro: "Áp dụng phương pháp nhất quán cho nghiệp vụ hằng ngày và phát triển phần mềm có ngữ cảnh repo, ngay trong trợ lý AI quen thuộc."
+usecases_title: "Bổ sung phương pháp làm việc cho AI"
+usecases_intro: "Áp dụng phương pháp nhất quán cho nghiệp vụ hằng ngày và phát triển phần mềm ngay trong trợ lý AI quen thuộc. Kỹ năng phát triển có thể dùng ngữ cảnh từ kho mã."
 usecases_research_title: "Nghiên cứu và so sánh"
-usecases_research_body: "Phân tích các phương án, tách bằng chứng khỏi giả định và chuẩn bị nội dung ra quyết định."
-usecases_research_outcome: "Ví dụ: hai đề xuất nhà cung cấp → bảng so sánh, thiếu sót bằng chứng và bản nháp quyết định."
+usecases_research_body: "So sánh các phương án, xác định nhận định nào có bằng chứng và soạn bản tóm tắt để hỗ trợ ra quyết định."
+usecases_research_outcome: "Với hai đề xuất của nhà cung cấp, lập bảng so sánh, liệt kê bằng chứng còn thiếu và soạn bản nháp quyết định."
 usecases_reqs_title: "Biến ý tưởng thành yêu cầu"
-usecases_reqs_body: "Làm rõ phạm vi và tiêu chí chấp nhận, sau đó soạn bản đặc tả để nhóm có thể review."
-usecases_reqs_outcome: "Ví dụ đầu ra: yêu cầu có truy vết và danh sách câu hỏi còn mở."
+usecases_reqs_body: "Làm rõ phạm vi và tiêu chí chấp nhận, rồi soạn bản đặc tả để cả nhóm rà soát."
+usecases_reqs_outcome: "Ví dụ đầu ra gồm các yêu cầu có thể đối chiếu với nguồn và danh sách câu hỏi cần làm rõ."
 usecases_delivery_title: "Lập kế hoạch, tổ chức và kiểm thử"
-usecases_delivery_body: "Ước lượng effort, chia task triển khai và xây dựng phạm vi QA từ yêu cầu đã thống nhất."
-usecases_delivery_outcome: "Ví dụ đầu ra: bản nháp estimate, task và test case."
-usecases_engineering_title: "Phát triển phần mềm có kỷ luật"
-usecases_engineering_body: "Dùng skill cục bộ trong coding assistant để hỗ trợ design, implementation, review và E2E."
-usecases_engineering_outcome: "Ví dụ đầu ra: thay đổi đúng phạm vi kèm bước xác minh."
-usecases_note: "AI Kit cung cấp phương pháp. Host AI chọn skill liên quan và chỉ sử dụng ngữ cảnh, công cụ mà nó được cấp quyền truy cập."
+usecases_delivery_body: "Ước lượng công sức, chia việc triển khai và dựa vào phạm vi đã thống nhất để xác định những gì cần kiểm thử."
+usecases_delivery_outcome: "Ví dụ đầu ra gồm bản ước lượng sơ bộ, danh sách công việc và ca kiểm thử."
+usecases_engineering_title: "Phát triển và kiểm chứng phần mềm"
+usecases_engineering_body: "Dùng kỹ năng cài cục bộ trong trợ lý lập trình để hỗ trợ thiết kế, triển khai, rà soát mã và kiểm thử đầu cuối (E2E)."
+usecases_engineering_outcome: "Ví dụ đầu ra gồm các thay đổi trong phạm vi đã thống nhất và những bước để xác minh."
+usecases_note: "AI Kit cung cấp phương pháp. Trợ lý AI chọn kỹ năng phù hợp và chỉ dùng thông tin, công cụ được phép truy cập."
 hero_badge: "AI Augmentation Layer"
-hero_ctaPrimary: "Thiết lập AI Kit cho AI chat"
-hero_ctaSecondary: "Khám phá skill →"
+hero_ctaPrimary: "Thiết lập AI Kit cho chat"
+hero_ctaSecondary: "Khám phá kỹ năng →"
 hero_line1: "Mở rộng năng lực AI"
 hero_line2: "bạn đang dùng"
-hero_sub: "Bổ sung skill do Polyms tuyển chọn và phương pháp làm việc có cấu trúc cho AI bạn đang dùng để nghiên cứu, viết yêu cầu, lập kế hoạch, kiểm thử và phát triển phần mềm. AI Kit cung cấp hướng dẫn; AI của bạn suy luận và thực hiện hành động được cấp quyền."
+hero_sub: "Bổ sung kỹ năng do Polyms tuyển chọn và phương pháp rõ ràng cho nghiên cứu, viết yêu cầu, lập kế hoạch, kiểm thử và phát triển phần mềm. AI Kit cung cấp hướng dẫn. Trợ lý AI suy luận và thực hiện các thao tác được phép."
 
 # --- positioning ---
-positioning_ask_title: "Yêu cầu AI của bạn"
-positioning_ask_body: "“Rà soát phạm vi release và bằng chứng QA, soạn checklist sẵn sàng phát hành và nêu các điểm còn chặn. Không publish.”"
-positioning_method_title: "AI của bạn chọn hướng dẫn từ AI Kit"
-positioning_method_body: "Khi client hỗ trợ, host AI chọn skill release và QA, template và các bước kiểm tra chất lượng phù hợp."
-positioning_apply_title: "AI của bạn áp dụng"
-positioning_apply_body: "AI của bạn kiểm tra bằng chứng được phép truy cập, đánh dấu phần chưa xác minh và soạn checklist. AI Kit không điều phối hay phê duyệt phát hành."
+positioning_ask_title: "Đưa yêu cầu cho trợ lý AI"
+positioning_ask_body: "“Rà soát phạm vi phát hành và bằng chứng QA. Soạn danh sách kiểm tra mức độ sẵn sàng phát hành và nêu rõ những vướng mắc đang chặn. Giữ nội dung ở dạng bản nháp.”"
+positioning_method_title: "AI chọn hướng dẫn phù hợp"
+positioning_method_body: "Trong công cụ tương thích, trợ lý AI chọn các kỹ năng, mẫu và bước kiểm tra phù hợp cho việc phát hành và QA."
+positioning_apply_title: "AI áp dụng hướng dẫn"
+positioning_apply_body: "Trợ lý AI xem xét bằng chứng được phép truy cập, đánh dấu những mục chưa xác minh được và soạn danh sách kiểm tra. Việc thực hiện quy trình và phê duyệt phát hành nằm ngoài AI Kit."
 positioning_label: "Cách hoạt động"
-positioning_title: "AI của bạn, thêm phương pháp và kiến thức."
-positioning_intro: "Trong client tương thích, AI của bạn chọn và áp dụng hướng dẫn phù hợp. AI Kit cung cấp phương pháp, không phải một bộ máy thực thi riêng."
-positioning_note: "Dùng AI Kit trực tiếp trong công cụ tương thích hoặc kế thừa phương pháp cốt lõi trong sản phẩm của bạn. Polyms duy trì bộ skill chính thức. Dữ liệu riêng và phần mở rộng thuộc về bên sở hữu; trí nhớ là ký ức và ngữ cảnh sẵn có của chính AI đang thực hiện công việc."
+positioning_title: "Trợ lý AI dùng AI Kit như thế nào"
+positioning_intro: "AI Kit cung cấp phương pháp. Trong công cụ tương thích, trợ lý AI chọn hướng dẫn phù hợp và áp dụng vào yêu cầu của bạn."
+positioning_note: "Bạn có thể dùng AI Kit trong công cụ tương thích hoặc kế thừa phương pháp cốt lõi trong sản phẩm của mình. Polyms duy trì bộ kỹ năng chính thức. Dữ liệu riêng và phần mở rộng vẫn do bên sở hữu quản lý. Bộ nhớ ở đây là thông tin và ngữ cảnh sẵn có của trợ lý AI đang làm việc."
 
-intelligence_technical_details: "Xem ví dụ truy xuất MCP dành cho kỹ thuật"
+intelligence_technical_details: "Xem ví dụ lấy nội dung qua MCP"
 
-intelligence_eval_details: "Cách đánh giá"
+intelligence_eval_details: "Cách thực hiện đánh giá"
 
 # --- home ---
-hero_example_label: "Ví dụ · AI Chat Tools"
+hero_example_label: "Ví dụ · Công cụ chat AI"
 hero_example_request: "Lập kế hoạch tính năng mời thành viên."
-hero_example_plan: "Bản nháp effort và task triển khai"
-hero_example_qa: "Bản nháp test case và trường hợp biên"
-hero_example_draft: "Bản nháp minh họa · không ghi ra hệ thống ngoài"
-home_catalog_heading: "Skill nổi bật, kết quả thiết thực."
-home_catalog_intro: "Khám phá sáu skill tiêu biểu cho công việc hằng ngày, hoặc chọn sáu skill khởi đầu dành cho lập trình theo repo. Xem thêm trong danh mục đầy đủ."
+hero_example_plan: "Soạn bản ước lượng và danh sách việc triển khai"
+hero_example_qa: "Soạn kịch bản QA và các trường hợp biên"
+hero_example_draft: "Bản nháp minh họa · không thao tác trên hệ thống ngoài"
+home_catalog_heading: "Kỹ năng nổi bật"
+home_catalog_intro: "Khám phá sáu kỹ năng cho công việc hằng ngày hoặc sáu kỹ năng để bắt đầu phát triển phần mềm trong một kho mã. Xem thêm trong danh mục đầy đủ."
 
 # --- pipeline ---
-pipeline_agentsLabel: "Hướng dẫn vai trò kỹ thuật"
-pipeline_agent_design_owns: "Đặc tả giao diện, các trạng thái tương tác và tuân thủ design system của dự án"
-pipeline_agent_dev_owns: "Triển khai đúng phạm vi, viết test, gỡ lỗi và xác minh"
-pipeline_agent_pm_owns: "Yêu cầu, user story, tiêu chí chấp nhận và phạm vi"
-pipeline_agent_tester_owns: "Kịch bản QA, kiểm thử E2E, tái hiện lỗi và bằng chứng CI"
-pipeline_agent_techlead_owns: "Quyết định kiến trúc, rủi ro kỹ thuật, review và hướng dẫn vận hành"
-pipeline_intro: "Coding assistant có thể kết hợp skill để thống nhất phạm vi, viết yêu cầu, thiết kế, triển khai và review dựa trên ngữ cảnh repo. Host AI chọn và áp dụng từng bước."
+pipeline_agentsLabel: "Hướng dẫn theo vai trò kỹ thuật"
+pipeline_agent_design_owns: "Đặc tả giao diện, các trạng thái tương tác và sự nhất quán với hệ thống thiết kế của dự án"
+pipeline_agent_dev_owns: "Triển khai trong phạm vi đã định, kiểm thử, gỡ lỗi và xác minh thay đổi"
+pipeline_agent_pm_owns: "Yêu cầu, câu chuyện người dùng, tiêu chí chấp nhận và phạm vi"
+pipeline_agent_tester_owns: "Kịch bản QA, phạm vi kiểm thử E2E, báo cáo lỗi có thể tái hiện và bằng chứng từ CI"
+pipeline_agent_techlead_owns: "Đánh đổi trong kiến trúc, rủi ro kỹ thuật, rà soát và hướng dẫn vận hành"
+pipeline_intro: "Trợ lý lập trình có thể dựa vào ngữ cảnh kho mã để kết hợp kỹ năng thống nhất phạm vi, viết yêu cầu, thiết kế, triển khai và rà soát. Trợ lý tự chọn và thực hiện từng bước."
 pipeline_stage_align: Thống nhất
 pipeline_stage_design: Thiết kế
-pipeline_stage_dev: Lập trình
+pipeline_stage_dev: "Triển khai"
 pipeline_stage_idea: Ý tưởng
-pipeline_stage_issues: "Tạo task và issue"
-pipeline_stage_reqs: Yêu cầu / Tạo PRD
-pipeline_stage_review: Đánh giá code
+pipeline_stage_issues: "Công việc và issue"
+pipeline_stage_reqs: "Yêu cầu / PRD"
+pipeline_stage_review: "Rà soát mã"
 pipeline_stage_ship: Phát hành
-pipeline_title: "Luồng làm việc kỹ thuật, khi cần."
-pipeline_agents_note: "Hướng dẫn vai trò tùy chọn cho coding assistant. AI Kit không vận hành một đội agent tự động."
+pipeline_title: "Quy trình phát triển phần mềm"
+pipeline_agents_note: "Trợ lý lập trình có thể dùng hướng dẫn vai trò khi cần. Mọi công việc của agent do trợ lý điều hành."
 
 # --- quickstart ---
-quickstart_body: "Cài kit cục bộ cho Cursor, Claude Code, Codex hoặc GitHub Copilot. Mở repo đích và chạy setup bằng bộ chọn skill hoặc cú pháp gọi của client."
-quickstart_terminalComment: 'cài skill vào ~/.cursor/skills'
+quickstart_body: "Cài AI Kit cục bộ cho Cursor, Claude Code, Codex hoặc GitHub Copilot. Mở kho mã cần làm việc rồi chạy setup bằng bộ chọn kỹ năng hoặc cú pháp công cụ hỗ trợ."
+quickstart_terminalComment: "cài kỹ năng vào ~/.cursor/skills"
 quickstart_titlePrefix: 'Bắt đầu với'
-quickstart_invocation: 'Khởi động lại editor hoặc mở chat mới, rồi chọn /setup trong dự án đích. Cursor, Claude Code và Copilot dùng /name; Codex CLI/IDE dùng $name hoặc /skills. Trên desktop, dùng bộ chọn skill. Ký hiệu /name trên site chỉ cùng một workflow.'
-quickstart_notes_title: "Sau khi cài cục bộ"
-quickstart_target_title: 'Client khác'
-quickstart_target_body: 'Đổi -a cursor sang client bạn dùng. Lặp lại -a để cài vào nhiều client.'
+quickstart_invocation: "Khởi động lại trình soạn thảo hoặc mở phiên chat mới, rồi chọn /setup trong dự án. Dùng /name trong Cursor, Claude Code và Copilot. Với Codex CLI hoặc IDE, dùng $name hoặc /skills. Trên ứng dụng desktop, bạn có thể dùng bộ chọn kỹ năng. Trang này dùng /name để chỉ cùng một quy trình trên các công cụ."
+quickstart_notes_title: "Lưu ý khi cài cục bộ"
+quickstart_target_title: "Cài cho công cụ khác"
+quickstart_target_body: "Thay -a cursor bằng tùy chọn của công cụ bạn dùng. Thêm một tùy chọn -a cho mỗi công cụ muốn cài."
 quickstart_setup_title: 'Chạy /setup'
-quickstart_setup_body: 'Khởi động lại editor hoặc mở chat mới, rồi chạy /setup trong dự án.'
-quickstart_mcp_title: "Cho AI chat · kết nối qua MCP"
-quickstart_mcp_body: "Cho ChatGPT hoặc công cụ chat khác hỗ trợ remote MCP tùy chỉnh với OAuth. Dùng 26 skill chính qua MCP mà không cần clone repo hay cài skill. Khả năng và quyền tùy client."
+quickstart_setup_body: "Khởi động lại trình soạn thảo hoặc mở phiên chat mới. Sau đó, chạy /setup trong dự án cần làm việc."
+quickstart_mcp_title: "Kết nối công cụ chat AI qua MCP"
+quickstart_mcp_body: "Dùng các bộ kỹ năng chính thức trong ChatGPT hoặc công cụ chat khác hỗ trợ kết nối MCP từ xa tùy chỉnh qua OAuth. Bạn có thể kết nối mà không cần tải kho mã hay cài kỹ năng cục bộ. Tính năng và quyền truy cập tùy công cụ."
 
 # --- nav ---
 nav_catalog: Kỹ năng
 nav_docs: Tài liệu
 nav_github: GitHub
 nav_locale: Ngôn ngữ giao diện
-nav_overview: Ứng dụng
-nav_pipeline: Luồng xử lý
-nav_knowledge: Knowledge
-nav_skip: Bỏ qua điều hướng
+nav_overview: "Trường hợp sử dụng"
+nav_pipeline: "Quy trình"
+nav_knowledge: "Tri thức"
+nav_skip: "Bỏ qua phần điều hướng"
 nav_start: Bắt đầu nhanh
 nav_theme: Giao diện
 nav_actions: Thao tác nhanh
 nav_to_top: Lên đầu trang
 
 # --- palette ---
-palette_hint: ↑↓ chọn · Enter mở · Esc đóng
-palette_placeholder: Gõ để lọc skill…
+palette_hint: "↑↓ Chọn · Enter Mở · Esc Đóng"
+palette_placeholder: "Nhập để lọc kỹ năng…"
 palette_title: Bảng lệnh
 
 # --- principles ---
-principles_1_body: "Làm rõ các quyết định quan trọng trước khi viết yêu cầu, dùng /align khi cần."
-principles_1_title: Thống nhất trước khi bắt đầu dựng
-principles_2_body: "Kết hợp skill nhỏ cho từng việc. Các bước là hướng dẫn, không phải quy trình bắt buộc."
-principles_2_title: Nhỏ và dễ kết hợp
-principles_3_body: "Dựa vào test, kiểm tra kiểu dữ liệu và bằng chứng gỡ lỗi thay vì sinh code một cách mù quáng."
-principles_3_title: Vòng phản hồi
-principles_4_body: "Ghi rõ ranh giới module và quyết định thiết kế quan trọng trước khi thay đổi lan rộng."
-principles_4_title: Thiết kế mỗi ngày
-principles_5_body: "Polyms rà soát và kiểm thử bộ skill cốt lõi trước khi phát hành. Kết hợp với tiêu chuẩn riêng của nhóm và gửi góp ý qua GitHub Issues."
-principles_5_title: "Chọn lọc và linh hoạt"
-principles_titleAccent: "phát triển phần mềm."
+principles_1_body: "Thống nhất các quyết định quan trọng trước khi viết yêu cầu. Dùng /align nếu cần làm rõ những điểm còn ý kiến khác nhau."
+principles_1_title: "Thống nhất trước khi triển khai"
+principles_2_body: "Kết hợp những kỹ năng phù hợp với từng việc và chọn các bước hữu ích cho công việc đang làm."
+principles_2_title: "Kết hợp kỹ năng theo từng việc"
+principles_3_body: "Dựa vào kết quả kiểm thử, kiểm tra kiểu và bằng chứng gỡ lỗi để định hướng và xác minh thay đổi mã."
+principles_3_title: "Kiểm chứng trong quá trình làm"
+principles_4_body: "Ghi lại các ranh giới quan trọng giữa mô-đun và quyết định thiết kế trước khi chúng ảnh hưởng đến nhiều phần của hệ thống."
+principles_4_title: "Ghi lại quyết định thiết kế"
+principles_5_body: "Polyms rà soát và kiểm thử bộ kỹ năng cốt lõi trước khi phát hành. Bạn có thể dùng cùng tiêu chuẩn của nhóm và góp ý qua GitHub Issues."
+principles_5_title: "Được rà soát, dễ áp dụng"
+principles_titleAccent: "phát triển phần mềm"
 principles_titlePrefix: "Nguyên tắc"
 
 # --- knowledge ---
-knowledge_backToIndex: Quay lại Tri thức
-knowledge_checklist: Kiểm mục
+knowledge_backToIndex: "Quay lại Kho tri thức"
+knowledge_checklist: "Danh sách kiểm tra"
 knowledge_cause: Nguyên nhân
 knowledge_fix: Cách sửa
 knowledge_verify: Xác minh
-knowledge_chunkType_checklist: Kiểm mục
+knowledge_chunkType_checklist: "Danh sách kiểm tra"
 knowledge_chunkType_config: Cấu hình
 knowledge_chunkType_incident: Sự cố
-knowledge_chunkType_prose: Văn bản
-knowledge_chunkType_seam: Seam
+knowledge_chunkType_prose: "Giải thích"
+knowledge_chunkType_seam: "Điểm kết nối kỹ thuật"
 knowledge_chunkNav: Trên trang này
 knowledge_readingOrder: Thứ tự đọc
-knowledge_empty: Không có bài Knowledge nào khớp tìm kiếm.
+knowledge_empty: "Không tìm thấy bài viết nào phù hợp với tìm kiếm."
 knowledge_intent: Mục đích
 knowledge_intent_design: Thiết kế
 knowledge_intent_incident: Sự cố
 knowledge_intent_toolchain: Công cụ
-knowledge_intent_design_desc: Seam giữa các lựa chọn stack — routing, state, module hoá.
-knowledge_intent_incident_desc: Triệu chứng deploy/CI → nguyên nhân → cách sửa → xác minh.
-knowledge_intent_toolchain_desc: Công thức thiết lập dùng chung toàn tổ chức — formatter, tooling.
+knowledge_intent_design_desc: "Cách định tuyến, quản lý trạng thái và các mô-đun kết nối với nhau khi kết hợp công nghệ."
+knowledge_intent_incident_desc: "Tìm nguyên nhân của sự cố triển khai hoặc CI, áp dụng cách sửa và xác minh kết quả."
+knowledge_intent_toolchain_desc: "Hướng dẫn thiết lập chung cho công cụ định dạng mã và các công cụ phát triển trong tổ chức."
 knowledge_intro_body: Tài liệu kỹ thuật về xử lý sự cố, thiết kế hệ thống và công cụ phát triển.
-knowledge_intro_title: Tra cứu tri thức cho agent
-knowledge_notFound: Không tìm thấy bài Knowledge.
-knowledge_resultsCaption: Tài liệu
-knowledge_searchLabel: Tìm Knowledge theo chủ đề hoặc triệu chứng
-knowledge_searchPlaceholder: Tìm theo chủ đề hoặc triệu chứng
-knowledge_sub: Sự cố · thiết kế · công cụ — một mô hình truy xuất chung cho lập trình viên, /dev, /devops, /arch.
-knowledge_title: Knowledge
+knowledge_intro_title: "Tri thức kỹ thuật cho lập trình viên và agent"
+knowledge_notFound: "Không tìm thấy bài viết trong Kho tri thức."
+knowledge_resultsCaption: "Bài viết"
+knowledge_searchLabel: "Tìm trong Kho tri thức theo chủ đề hoặc dấu hiệu sự cố"
+knowledge_searchPlaceholder: "Tìm theo chủ đề hoặc dấu hiệu sự cố"
+knowledge_sub: "Tra cứu hướng dẫn về sự cố, thiết kế và công cụ theo cùng cách mà /dev, /devops và /arch sử dụng."
+knowledge_title: "Kho tri thức"
 
 # --- ops ---
 ops_col_actions: Thao tác
 ops_col_id: ID
 ops_col_status: Trạng thái
-ops_col_tags: Nhãn trục
+ops_col_tags: "Nhãn phân loại"
 ops_col_title: Tiêu đề
-ops_col_updated: Cập nhật
-ops_edit: Sửa
-ops_loginCta: Đăng nhập với polyms.dev
-ops_loginDev: Đăng nhập dev
-ops_loginDevDisabled: Đăng nhập dev chỉ dùng được khi chạy máy chủ phát triển ở máy local.
-ops_loginNetworkError: Lỗi mạng — thử lại.
-ops_loginOidcMissing: Chưa cấu hình OIDC. Đặt OIDC_CLIENT_ID.
-ops_loginSub: Đăng nhập bằng tài khoản Polyms để sửa bài Knowledge.
+ops_col_updated: "Cập nhật lần cuối"
+ops_edit: "Chỉnh sửa"
+ops_loginCta: "Đăng nhập bằng polyms.dev"
+ops_loginDev: "Đăng nhập cho dev"
+ops_loginDevDisabled: "Chỉ dùng được chế độ đăng nhập phát triển khi đang chạy máy chủ phát triển trên máy này."
+ops_loginNetworkError: "Có lỗi kết nối mạng. Hãy thử lại."
+ops_loginOidcMissing: "Chưa cấu hình OIDC. Hãy đặt biến môi trường OIDC_CLIENT_ID."
+ops_loginSub: "Đăng nhập bằng tài khoản Polyms để chỉnh sửa bài viết trong Kho tri thức."
 ops_loginTitle: Ops CMS
-ops_matrixEmpty: Chưa có dữ liệu trục — hãy thêm nhãn vào nội dung
-ops_matrixIntentCoverage: Độ phủ theo mục đích
-ops_matrixKnowledge: Knowledge
-ops_intent_design: thiết kế
-ops_intent_incident: sự cố
-ops_intent_toolchain: công cụ
-ops_matrixLegendGap: thiếu
-ops_matrixLegendCovered: đủ
+ops_matrixEmpty: "Chưa có tổ hợp phân loại nào. Hãy thêm nhãn phân loại vào bài viết."
+ops_matrixIntentCoverage: "Mức độ bao phủ theo mục đích"
+ops_matrixKnowledge: "Tri thức"
+ops_intent_design: "Thiết kế"
+ops_intent_incident: "Sự cố"
+ops_intent_toolchain: "Công cụ"
+ops_matrixLegendGap: "Chưa có"
+ops_matrixLegendCovered: "Đã có"
 ops_matrixTitle: Ma trận độ phủ
-ops_matrixSub: Hàng = tổ hợp trục từ nhãn. Độ phủ mục đích tính theo từng bài Knowledge.
-ops_nav_knowledge: Knowledge
-ops_nav_matrix: Ma trận
+ops_matrixSub: "Mỗi hàng là một tổ hợp nhãn phân loại. Mỗi cột cho biết một bài viết có đề cập đến tổ hợp đó hay không."
+ops_nav_knowledge: "Tri thức"
+ops_nav_matrix: "Độ phủ"
 ops_nav_signOut: Đăng xuất
-ops_knowledgeEmpty: Chưa có bài Knowledge nào
-ops_knowledgeTitle: Knowledge
-ops_createKnowledge: Tạo bài mới
-ops_sessionExpired: Phiên hết hạn. Đăng nhập lại để tiếp tục.
+ops_knowledgeEmpty: "Kho tri thức chưa có bài viết nào."
+ops_knowledgeTitle: "Kho tri thức"
+ops_createKnowledge: "Tạo bài viết"
+ops_sessionExpired: "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để tiếp tục."
 ops_signInAgain: Đăng nhập lại
-ops_status_draft: nháp
-ops_status_published: đã xuất bản
-ops_viewPublic: Xem công khai
+ops_status_draft: "Bản nháp"
+ops_status_published: "Đã xuất bản"
+ops_viewPublic: "Xem bài viết công khai"
 
 # --- skillDetail ---
-skillDetail_boundaries: Ranh giới
-skillDetail_doneWhen: Xong khi
-skillDetail_downstream: Giai đoạn sau
+skillDetail_boundaries: "Phạm vi và giới hạn"
+skillDetail_doneWhen: "Điều kiện hoàn thành"
+skillDetail_downstream: "Các bước tiếp theo"
 skillDetail_howTo: Cách dùng
-skillDetail_owns: Đảm nhiệm
-skillDetail_pipeline: Luồng xử lý
-skillDetail_prerequisites: Điều kiện tiên quyết
-skillDetail_tips: Mẹo
-skillDetail_upstream: Giai đoạn trước
-skillDetail_whenToUse: Khi nào dùng
+skillDetail_owns: "Trách nhiệm"
+skillDetail_pipeline: "Quy trình"
+skillDetail_prerequisites: "Điều kiện cần"
+skillDetail_tips: "Lưu ý"
+skillDetail_upstream: "Các bước trước"
+skillDetail_whenToUse: "Khi nào nên dùng"
 
 # --- ticker ---
-ticker_evidenceFirst: "bằng chứng trước giả định"
-ticker_traceableWork: "quyết định có truy vết"
-ticker_contextMatters: "ngữ cảnh rõ nguồn"
-ticker_reviewedKnowledge: "tri thức đã review"
-ticker_toolAgnostic: không phụ thuộc công cụ
+ticker_evidenceFirst: "dựa trên bằng chứng"
+ticker_traceableWork: "quyết định có thể đối chiếu"
+ticker_contextMatters: "ngữ cảnh có nguồn rõ ràng"
+ticker_reviewedKnowledge: "tri thức đã được rà soát"
+ticker_toolAgnostic: "dùng được với nhiều công cụ"
 ticker_mitLicensed: giấy phép MIT
-ticker_reviewDiff: rà soát diff
-ticker_shipGreen: chỉ phát hành khi build xanh
+ticker_reviewDiff: "rà soát thay đổi"
+ticker_shipGreen: "phát hành khi bản dựng đạt"
 
 # --- hero align card ---
-hero_alignCard_clarify: 3 câu hỏi làm rõ trước khi viết spec
-hero_alignCard_wrote: đã ghi
+hero_alignCard_clarify: "Ba câu hỏi làm rõ trước khi soạn đặc tả"
+hero_alignCard_wrote: "đã soạn"
 
 # --- home section chips ---
 chip_principles: nguyên tắc
-chip_pipeline: luồng xử lý
+chip_pipeline: "quy trình"
 chip_catalog: danh mục
-chip_quickstart: khởi đầu nhanh
+chip_quickstart: "bắt đầu nhanh"
 
 domain_work: "Nghiệp vụ"
 nav_intelligence: "Cơ chế hoạt động"
 chip_intelligence: "cơ chế hoạt động"
-home_catalog_group: "Chọn loại công cụ AI"
-home_catalog_engineering: "AI Development Tools"
-home_catalog_work: "AI Chat Tools"
-home_catalog_all: "Xem tất cả skill"
-intelligence_title: "Đúng hướng dẫn, đúng lúc AI cần."
-intelligence_intro: "AI Kit phân phối phương pháp và tài liệu tham chiếu có thể dùng lại. AI client tương thích tự quyết định dùng skill nào, chỉ tải phần liên quan và tự xử lý bàn giao."
+home_catalog_group: "Chọn loại công cụ AI bạn dùng"
+home_catalog_engineering: "Công cụ lập trình AI"
+home_catalog_work: "Công cụ chat AI"
+home_catalog_all: "Xem tất cả kỹ năng"
+intelligence_title: "AI Kit cung cấp hướng dẫn như thế nào"
+intelligence_intro: "AI Kit cung cấp phương pháp và tài liệu tham chiếu có thể dùng lại. Công cụ AI tương thích chọn kỹ năng phù hợp, tải phần cần thiết và xử lý việc bàn giao giữa các tác vụ."
 intelligence_discovery_title: "Tìm skill liên quan"
-intelligence_discovery_body: "Mô tả và ranh giới của skill pack giúp host chọn hướng dẫn phù hợp. Yêu cầu đơn giản không nhất thiết phải tải skill."
+intelligence_discovery_body: "Mô tả cho biết khi nào nên dùng từng bộ kỹ năng và phạm vi của nó. Với yêu cầu đơn giản, trợ lý có thể xử lý trực tiếp."
 intelligence_loading_title: "Chỉ tải phần cần thiết"
-intelligence_loading_body: "Bắt đầu với hướng dẫn chính của skill; chỉ tải template hoặc tài liệu tham chiếu khi tác vụ cần."
-intelligence_composition_title: "Phối hợp skill khi hữu ích"
-intelligence_composition_body: "Hướng dẫn bàn giao tùy chọn giúp host giữ phạm vi và bằng chứng xuyên suốt tác vụ. AI Kit không điều phối hoặc phê duyệt workflow."
-intelligence_loading_example: "Hướng dẫn chọn lọc, không tải cả danh mục"
-intelligence_loading_explain: "Client tương thích có thể chỉ yêu cầu workflow chính và tài liệu tham chiếu cần thiết."
-intelligence_loading_note: "File còn lại chỉ là metadata cho đến khi được yêu cầu."
-intelligence_eval_title: "Thiết kế để có thể đánh giá"
-intelligence_eval_body: "Bộ kiểm thử giả lập kiểm tra routing, chất lượng đầu ra và quy tắc bàn giao. Đây không phải bằng chứng đã đo được mức cải thiện của model."
-intelligence_packs: "skill pack MCP"
-intelligence_recipes: "workflow recipe"
-intelligence_eval_note: "68 kịch bản giả lập bao phủ đầu ra, routing và composition. Chưa tuyên bố mức cải thiện chất lượng hoặc kết quả native-client."
-intelligence_workflows_title: "Workflow recipe"
-intelligence_workflows_intro: "Bắt đầu từ kết quả còn thiếu. Đây là luồng gợi ý, không phải pipeline bắt buộc."
-intelligence_workflows_note: "Bỏ qua bước không liên quan, giữ phạm vi đã duyệt và yêu cầu quyền rõ ràng khi ghi ra hệ thống ngoài. Không điều phối ở server."
+intelligence_loading_body: "Bắt đầu với hướng dẫn chính của kỹ năng. Chỉ tải mẫu hoặc tài liệu tham chiếu khi công việc cần đến."
+intelligence_composition_title: "Kết hợp kỹ năng khi cần"
+intelligence_composition_body: "Hướng dẫn bàn giao giúp trợ lý AI giữ phạm vi đã thống nhất và bằng chứng qua từng tác vụ. Việc thực hiện và phê duyệt vẫn do người và công cụ có thẩm quyền đảm nhiệm."
+intelligence_loading_example: "Ví dụ tải nội dung theo nhu cầu"
+intelligence_loading_explain: "Công cụ tương thích có thể yêu cầu quy trình chính cùng đúng những tài liệu tham chiếu cần dùng."
+intelligence_loading_note: "Danh mục tệp liệt kê các tệp còn lại. Nội dung chỉ được tải khi có yêu cầu."
+intelligence_eval_title: "Các bài kiểm tra đánh giá gì"
+intelligence_eval_body: "Các ca giả lập kiểm tra cách chọn kỹ năng, chất lượng đầu ra và quy tắc bàn giao. Việc đo mức cải thiện cần một phép so sánh riêng."
+intelligence_packs: "bộ kỹ năng MCP"
+intelligence_recipes: "quy trình gợi ý"
+intelligence_eval_note: "Các kịch bản giả lập bao quát đầu ra, cách chọn và cách kết hợp kỹ năng. Cần xác minh riêng mức chênh lệch chất lượng và hành vi trên từng công cụ."
+intelligence_workflows_title: "Quy trình gợi ý"
+intelligence_workflows_intro: "Bắt đầu ở bước có kết quả đầu tiên còn thiếu, rồi chọn các bước phù hợp với công việc."
+intelligence_workflows_note: "Bỏ qua bước không liên quan và giữ phạm vi đã duyệt. Trợ lý AI phối hợp các bước và cần được cấp quyền rõ ràng trước khi ghi dữ liệu ra hệ thống ngoài."
 recipe_product: "Phát triển sản phẩm"
-recipe_bug: "Vòng đời bug"
+recipe_bug: "Quy trình xử lý lỗi"
 recipe_business: "Quyết định kinh doanh"
 recipe_sprint: "Lập kế hoạch sprint"
-recipe_release: "Sẵn sàng release"
-skillDetail_contract: "Contract skill MCP"
+recipe_release: "Sẵn sàng phát hành"
+skillDetail_contract: "Quy ước của kỹ năng MCP"
 skillDetail_accepts: "Đầu vào (khi phù hợp)"
 skillDetail_produces: "Đầu ra"
-skillDetail_gate: "Điều kiện sẵn sàng"
-skillDetail_related: "Bàn giao tùy chọn"
-skillDetail_starter: "Starter paths"
-skillDetail_contract_note: "Định danh artifact và điều kiện hoàn thành từ định nghĩa catalog; không phải chính sách thực thi hay phê duyệt."
+skillDetail_gate: "Điều kiện để chuyển bước"
+skillDetail_related: "Bàn giao khi cần"
+skillDetail_starter: "Đường dẫn tệp khởi đầu"
+skillDetail_contract_note: "Danh mục hiện hành ghi rõ đầu ra dự kiến và tiêu chí hoàn thành. Quyền thực hiện và phê duyệt tuân theo chính sách áp dụng cho công việc."
 
-hero_chat_path: "ChatGPT và chat client hỗ trợ MCP · nghiên cứu, kế hoạch, nghiệp vụ và QA"
-hero_dev_path: "Cursor, Claude Code, Codex, Copilot · workflow kỹ thuật theo repo"
-home_catalog_chat_hint: "26 skill chính qua remote MCP. Tên như /research là định danh skill, không phải lệnh bắt buộc phải gõ. Trong AI chat tương thích đã kết nối, hãy mô tả mục tiêu tự nhiên; cách gọi và quyền truy cập tùy client."
-home_catalog_dev_hint: "Cài skill cục bộ cho coding agent, mở repo và tuân thủ cách gọi của client. Tên có dấu / là định danh workflow; cú pháp dùng thực tế tùy công cụ."
-skill_audience_both: "Chat (MCP) · Development (cục bộ)"
-skill_audience_dev: "Development tools · cục bộ"
-skill_audience_title: "Dùng skill ở đâu"
-skill_audience_both_detail: "Có trong catalog skill qua remote MCP ở chat client tương thích và dưới dạng skill cục bộ ở công cụ phát triển tương thích. Chat không cần checkout repo. Thao tác phụ thuộc công cụ và quyền rõ ràng; quy tắc gọi thủ công vẫn áp dụng."
-skill_audience_dev_detail: "Cài cục bộ vào công cụ phát triển tương thích như Cursor, Claude Code, Codex hoặc Copilot. Skill này không nằm trong catalog skill remote MCP đã công bố."
-pipeline_dev_note: "Các giai đoạn chỉ là hướng dẫn tùy chọn, không phải orchestration engine của AI Kit. Người dùng chat có thể dùng workflow nghiệp vụ mà không cần checkout repo."
-intelligence_eval_method: "So sánh các tác vụ giả lập tương đương khi có và không có hướng dẫn skill; chấm riêng hard gate, chất lượng đầu ra và dấu vết truy xuất. Chỉ công bố mức cải thiện khi có số liệu đo."
-quickstart_choose: "Chọn công cụ AI của bạn"
-quickstart_choose_body: "Kết nối work skill đã công bố với AI chat tương thích, hoặc cài skill cục bộ cho trợ lý lập trình."
-quickstart_dev_title: "Cho AI development tools"
-quickstart_chat_step1: "Thêm URL server trong cấu hình MCP tùy chỉnh của client (Streamable HTTP)."
-quickstart_chat_step2: "Đăng nhập OAuth và bật kết nối AI Kit trong phiên."
-quickstart_chat_step3: "Mô tả kết quả cần; client có thể tìm và tải work pack liên quan. Chọn workflow tường minh khi được yêu cầu."
-quickstart_chat_example: "So sánh hai phương án onboarding, liệt kê đánh đổi và câu hỏi còn mở, rồi soạn đề xuất để stakeholder review. Không publish."
-recipe_product_body: "Từ bằng chứng hoặc brief đã duyệt đến yêu cầu, estimate, task và QA. Dùng lại artifact đã duyệt."
-recipe_bug_body: "Ghi nhận lỗi, kiểm tra trạng thái tracker và xác minh sửa lỗi chỉ khi có bằng chứng thực tế."
-recipe_business_body: "So sánh phương án, phản biện giả định và truyền đạt quyết định đề xuất hoặc đã duyệt."
-recipe_sprint_body: "Dùng backlog hiện tại, rà phạm vi và đề xuất kế hoạch giao việc cùng task khả thi."
-recipe_release_body: "Đối chiếu phạm vi và bằng chứng QA với release gate rồi soạn thông điệp stakeholder."
+hero_chat_path: "ChatGPT và công cụ chat tương thích với MCP · nghiên cứu, lập kế hoạch, nghiệp vụ và QA"
+hero_dev_path: "Cursor, Claude Code, Codex và Copilot · quy trình phát triển dựa trên ngữ cảnh kho mã"
+home_catalog_chat_hint: "Truy cập các bộ kỹ năng chính thức qua MCP từ xa. Ký hiệu như /research là tên kỹ năng. Trong công cụ chat tương thích đã kết nối, hãy mô tả mục tiêu bằng lời của bạn. Cách gọi và quyền truy cập tùy công cụ."
+home_catalog_dev_hint: "Cài kỹ năng cục bộ cho trợ lý lập trình và mở kho mã. Ký hiệu có dấu / dùng để nhận biết quy trình. Hãy gọi kỹ năng bằng cú pháp công cụ hỗ trợ."
+skill_audience_both: "Chat AI (MCP) · Phát triển (cục bộ)"
+skill_audience_dev: "Công cụ phát triển · cài cục bộ"
+skill_audience_title: "Có thể dùng kỹ năng ở đâu"
+skill_audience_both_detail: "Bạn có thể dùng kỹ năng này qua MCP từ xa trong công cụ chat tương thích hoặc cài cục bộ trong công cụ phát triển được hỗ trợ. Dùng qua chat không cần tải kho mã. Các thao tác phụ thuộc vào công cụ và quyền được cấp. Quy tắc gọi thủ công vẫn áp dụng."
+skill_audience_dev_detail: "Dùng kỹ năng này bằng cách cài cục bộ trong công cụ phát triển được hỗ trợ như Cursor, Claude Code, Codex hoặc Copilot."
+pipeline_dev_note: "Chọn các bước phù hợp với công việc, trợ lý AI sẽ phối hợp các bước đó. Bạn có thể dùng quy trình nghiệp vụ trong chat mà không cần tải kho mã."
+intelligence_eval_method: "So sánh các tác vụ giả lập tương đương khi có và không có hướng dẫn kỹ năng. Chấm các điều kiện bắt buộc và chất lượng đầu ra riêng, rồi đối chiếu với dấu vết truy xuất. Chỉ kết luận có cải thiện khi có kết quả đo."
+quickstart_choose: "Chọn công cụ AI bạn dùng"
+quickstart_choose_body: "Kết nối với bộ kỹ năng nghiệp vụ đã phát hành trong công cụ chat AI tương thích, hoặc cài kỹ năng cục bộ cho trợ lý lập trình."
+quickstart_dev_title: "Dành cho trợ lý lập trình AI"
+quickstart_chat_step1: "Trong phần cài đặt MCP tùy chỉnh, thêm URL máy chủ và chọn Streamable HTTP."
+quickstart_chat_step2: "Đăng nhập qua OAuth, rồi bật kết nối AI Kit trong phiên chat."
+quickstart_chat_step3: "Mô tả kết quả bạn cần để trợ lý AI tìm và tải kỹ năng phù hợp. Chủ động chọn quy trình khi công cụ yêu cầu."
+quickstart_chat_example: "So sánh hai phương án hướng dẫn người mới, nêu các đánh đổi và câu hỏi còn mở, rồi soạn đề xuất để các bên liên quan xem xét. Giữ nội dung ở dạng bản nháp."
+recipe_product_body: "Dựa vào bằng chứng hoặc bản mô tả đã duyệt để viết yêu cầu, ước lượng công sức, chia việc và lên kế hoạch QA. Dùng lại những đầu ra đã được duyệt."
+recipe_bug_body: "Ghi nhận lỗi và kiểm tra trạng thái trong trình theo dõi công việc. Chỉ xác nhận đã sửa lỗi khi có bằng chứng về kết quả."
+recipe_business_body: "So sánh các phương án, xem xét các giả định đằng sau từng phương án và truyền đạt quyết định đang đề xuất hoặc đã được duyệt."
+recipe_sprint_body: "Rà soát backlog hiện tại và phạm vi công việc, rồi đề xuất kế hoạch khả thi cùng các đầu việc cần thực hiện."
+recipe_release_body: "Đối chiếu phạm vi phát hành và bằng chứng QA với các tiêu chí phát hành, rồi soạn bản cập nhật cho các bên liên quan."
 
 # --- SDK integration ---
 nav_sdk: "SDK"
-sdk_hero_path: "Dành cho lập trình viên Business MCP · skill có phiên bản và cache cục bộ"
-sdk_title: "Đưa AI Kit vào MCP của bạn."
-sdk_intro: "Kế thừa phương pháp đặc tả, lập kế hoạch và rà soát do Polyms tuyển chọn trong server nghiệp vụ. MCP của bạn sở hữu phần mở rộng, ngữ cảnh và thao tác; AI Kit cung cấp nền tảng phương pháp dùng lại."
-sdk_release_note: "Cài phiên bản SDK mới nhất. Skill phát hành độc lập; SDK tự chọn phiên bản skill mới nhất theo mặc định."
-sdk_feature_static: "Static bundle theo phiên bản"
-sdk_feature_static_body: "Nội dung Git được pin, kiểm tra và đóng gói lúc build. Provider không cần gọi GitHub khi xử lý request."
-sdk_feature_cache: "Tải một lần, dùng lại"
-sdk_feature_cache_body: "Cache theo process, gộp request đồng thời và preload tùy chọn giúp tránh gọi mạng lặp lại cho nội dung đã tải."
-sdk_feature_extend: "Mở rộng theo nghiệp vụ"
-sdk_feature_extend_body: "Thêm quy tắc nội bộ đáng tin cậy mà không sao chép hoặc ghi đè core skill. MCP của bạn kiểm tra mọi thao tác ghi."
-sdk_architecture: "Starter đã pin cần một static request khi cache lạnh; cache hit không cần gọi mạng."
-sdk_install_title: "Cài SDK"
-sdk_install_body: "Node.js 22 trở lên. Cài đặt qua Polyms npm registry, không cần authentication token."
-sdk_setup_title: "Khởi tạo một lần mỗi process"
-sdk_setup_body: "Giữ provider bên ngoài từng tool handler. Chỉ preload skill thường dùng khi cần; xử lý lỗi mạng trước khi trả workflow."
-sdk_usage_title: "Dùng skill trong MCP"
-sdk_reference_body: "Starter trả workflow gốc và tiêu chuẩn chung nếu áp dụng. Tải thêm reference theo đúng đường dẫn trong manifest khi cần."
+sdk_hero_path: "Dành cho lập trình viên MCP nghiệp vụ · kỹ năng theo phiên bản và bộ nhớ đệm cục bộ"
+sdk_title: "Dùng AI Kit trong máy chủ MCP của bạn"
+sdk_intro: "Dùng lại các phương pháp viết yêu cầu, lập kế hoạch và rà soát do Polyms tuyển chọn trong máy chủ MCP nghiệp vụ. AI Kit cung cấp phương pháp cốt lõi. MCP của bạn quản lý phần mở rộng, ngữ cảnh và thao tác nghiệp vụ."
+sdk_release_note: "Cài gói SDK mới nhất. Các bộ kỹ năng được phát hành theo phiên bản riêng. Theo mặc định, SDK chọn phiên bản kỹ năng mới nhất."
+sdk_feature_static: "Gói nội dung tĩnh theo phiên bản"
+sdk_feature_static_body: "Khi dựng ứng dụng, nội dung từ một bản Git cố định được kiểm tra và đóng gói. Khi xử lý yêu cầu, trình cung cấp dùng các gói này mà không cần gọi GitHub."
+sdk_feature_cache: "Tải một lần để dùng lại"
+sdk_feature_cache_body: "Mỗi tiến trình lưu đệm nội dung đã tải, dùng chung một lượt tải cho các yêu cầu đồng thời lấy cùng nội dung và có thể tải trước những gói đã chọn."
+sdk_feature_extend: "Thêm hướng dẫn riêng cho nghiệp vụ"
+sdk_feature_extend_body: "Bổ sung quy tắc nội bộ đáng tin cậy và giữ nguyên hướng dẫn cốt lõi của kỹ năng gốc. MCP của bạn kiểm tra mọi thao tác ghi."
+sdk_architecture: "Khi bộ nhớ đệm SDK chưa có dữ liệu, nội dung khởi đầu đã ghim phiên bản cần một yêu cầu tới điểm truy cập tĩnh. Khi đã có trong bộ nhớ đệm, không cần gửi thêm yêu cầu qua mạng."
+sdk_install_title: "Cài đặt SDK"
+sdk_install_body: "Dùng Node.js 22 trở lên và cài từ kho gói npm của Polyms. Bạn không cần token xác thực để cài."
+sdk_setup_title: "Khởi tạo một lần cho mỗi tiến trình"
+sdk_setup_body: "Khởi tạo trình cung cấp bên ngoài hàm xử lý của từng công cụ. Có thể tải trước các kỹ năng thường dùng. Hãy xử lý lỗi mạng trước khi trả về quy trình."
+sdk_usage_title: "Dùng kỹ năng trong MCP"
+sdk_reference_body: "Chế độ starter trả về quy trình chính và tiêu chuẩn chung nếu có áp dụng. Khi cần tài liệu tham chiếu bổ sung, hãy dùng đúng đường dẫn ghi trong manifest."
 sdk_methods_title: "Các hàm SDK"
-sdk_method_list: "Khám phá catalog theo phiên bản."
-sdk_method_get: "Tải starter, full, manifest hoặc file chọn lọc."
-sdk_method_preload: "Làm nóng cache cho starter bundle."
-sdk_method_clear: "Xóa catalog và nội dung đã cache."
+sdk_method_list: "Liệt kê kỹ năng trong danh mục theo phiên bản."
+sdk_method_get: "Tải phần khởi đầu, toàn bộ kỹ năng, manifest hoặc các tệp theo đường dẫn đã chọn."
+sdk_method_preload: "Tải trước các gói khởi đầu đã chọn vào bộ nhớ đệm."
+sdk_method_clear: "Xóa danh mục và nội dung kỹ năng khỏi bộ nhớ đệm."
 sdk_http_title: "HTTP API"
-sdk_http_body: "Dùng static JSON trực tiếp nếu không dùng SDK TypeScript; dùng POST chỉ đọc để chọn đúng đường dẫn file."
-sdk_security: "Phân phối public skill không yêu cầu credential người dùng. Giữ dữ liệu nghiệp vụ và quyền ghi trong MCP của bạn; hướng dẫn skill không cấp quyền."
-sdk_performance_note: "Chưa benchmark latency production. Số request mô tả thiết kế, không phải thời gian phản hồi đã đo."
+sdk_http_body: "Bạn có thể lấy JSON tĩnh trực tiếp mà không cần SDK TypeScript. Để chọn chính xác tệp theo đường dẫn, hãy dùng điểm truy cập POST chỉ đọc."
+sdk_security: "Bạn có thể tải kỹ năng công khai mà không cần thông tin xác thực của người dùng. MCP của bạn quản lý dữ liệu nghiệp vụ và quyền ghi. Hướng dẫn trong kỹ năng không tự cấp quyền."
+sdk_performance_note: "Chưa đo độ trễ trên môi trường vận hành thực tế. Các con số cho biết số lượt yêu cầu theo thiết kế."
 
-hero_example_link: "Xem mẫu yêu cầu và test case"
+hero_example_link: "Xem yêu cầu và ca kiểm thử mẫu"
 pipeline_role_pm: "Lập kế hoạch sản phẩm"
 pipeline_role_designer: "Thiết kế UI/UX"
 pipeline_role_developer: "Triển khai"
-pipeline_role_tester: "Xác minh QA"
-pipeline_role_techlead: "Review kỹ thuật"
+pipeline_role_tester: "Xác minh chất lượng"
+pipeline_role_techlead: "Rà soát kỹ thuật"
 footer_start_guide: "Hướng dẫn bắt đầu"
 seo_title: "AI Kit | Bổ sung kỹ năng và phương pháp cho AI"
-seo_description: "AI Kit bổ sung skill và phương pháp có cấu trúc cho AI chat và công cụ lập trình tương thích, từ nghiên cứu, yêu cầu và lập kế hoạch đến QA và phát triển phần mềm."
-example_back: "Quay lại các ứng dụng"
-example_badge: "Ví dụ minh họa · chỉ là bản nháp"
-example_title: "Mời thành viên: từ yêu cầu đến QA"
-example_intro: "Ví dụ giả định về bản nháp mà AI client tương thích có thể soạn nhờ phương pháp AI Kit. Đây không phải bản ghi hoặc bằng chứng từ một lần chạy AI Kit thực tế."
+seo_description: "AI Kit bổ sung kỹ năng và phương pháp có thể dùng lại cho công cụ chat AI và trợ lý lập trình tương thích, từ nghiên cứu, viết yêu cầu và lập kế hoạch đến kiểm thử và phát triển phần mềm."
+example_back: "Quay lại các trường hợp sử dụng"
+example_badge: "Bản nháp minh họa"
+example_title: "Từ yêu cầu đến kiểm thử tính năng mời thành viên"
+example_intro: "Ví dụ giả định này cho thấy bản nháp mà một công cụ AI tương thích có thể soạn bằng phương pháp của AI Kit. Đây là đầu ra minh họa, không chứa bằng chứng từ một phiên làm việc thực tế."
 example_reqs_heading: "Yêu cầu và tiêu chí chấp nhận"
-example_br01: "Chỉ Owner của nhóm được gửi lời mời."
-example_ac01: "Email hợp lệ tạo một invitation ở trạng thái pending."
-example_ac02: "Email không hợp lệ hiển thị lỗi và không tạo invitation."
-example_ac03: "Người không phải Owner không thể gửi lời mời; không có bản ghi mới."
-example_scope: "Ngoài phạm vi: gửi lại lời mời, hết hạn lời mời và gửi email."
-example_plan_heading: "Bản nháp task triển khai"
-example_task1: "Kiểm tra quyền Owner ở API và trên giao diện."
-example_task2: "Kiểm tra email đầu vào và lưu pending invitation nếu yêu cầu hợp lệ."
-example_task3: "Thêm test tự động cho thành công, lỗi dữ liệu và truy cập không đủ quyền."
-example_effort: "Effort: chưa ước lượng. Cần kiểm tra giao diện repo và ràng buộc dữ liệu trước. Đây không phải cam kết tiến độ."
-example_qa_heading: "Test case QA"
-example_tc01: "Owner nhập email hợp lệ → xuất hiện đúng một pending invitation."
-example_tc02: "Owner nhập email không hợp lệ → hiển thị lỗi; không tạo invitation."
-example_tc03: "Non-owner nhập email → yêu cầu bị chặn; không tạo invitation."
-example_boundary: "Ví dụ này không gửi lời mời, không ghi dữ liệu ra hệ thống ngoài và chưa xác minh hành vi của sản phẩm."
-example_setup: "Thiết lập AI Kit cho AI chat"
+example_br01: "Chỉ người có vai trò Owner của nhóm mới được gửi lời mời."
+example_ac01: "Khi Owner nhập địa chỉ email hợp lệ, hệ thống tạo một lời mời ở trạng thái chờ."
+example_ac02: "Khi địa chỉ email không hợp lệ, hệ thống báo lỗi và không tạo lời mời."
+example_ac03: "Nếu người yêu cầu không có vai trò Owner, hệ thống chặn yêu cầu và không tạo bản ghi lời mời."
+example_scope: "Phạm vi này chưa gồm gửi lại lời mời, xử lý lời mời hết hạn và gửi email mời."
+example_plan_heading: "Danh sách việc triển khai dự kiến"
+example_task1: "Kiểm tra người dùng có vai trò Owner ở cả API lẫn giao diện."
+example_task2: "Kiểm tra địa chỉ email và lưu một lời mời ở trạng thái chờ nếu yêu cầu hợp lệ."
+example_task3: "Thêm ca kiểm thử tự động cho ba trường hợp gồm gửi lời mời thành công, dữ liệu không hợp lệ và người dùng thiếu quyền."
+example_effort: "Cần xem các giao diện trong kho mã và ràng buộc dữ liệu trước khi ước lượng công sức. Bản nháp này chưa cam kết tiến độ."
+example_qa_heading: "Ca kiểm thử QA"
+example_tc01: "Owner nhập email hợp lệ. Hệ thống hiển thị đúng một lời mời ở trạng thái chờ."
+example_tc02: "Owner nhập email không hợp lệ. Hệ thống báo lỗi và không tạo lời mời."
+example_tc03: "Người không có vai trò Owner nhập email. Hệ thống chặn yêu cầu và không tạo lời mời."
+example_boundary: "Ví dụ này không gửi lời mời thật, không thay đổi dữ liệu trên hệ thống ngoài và chưa xác minh hành vi thực tế của sản phẩm."
+example_setup: "Thiết lập AI Kit cho chat"
