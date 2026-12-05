@@ -11,9 +11,20 @@ case "$TARGET" in
   *) echo "Usage: bash bootstrap.sh [all|codex|copilot|cursor|claude]" >&2; exit 1 ;;
 esac
 
+# Configuration and backup parents must not redirect installer writes.
+check_plain_directory() {
+  local directory="$1"
+  if [ -L "$directory" ] || { [ -e "$directory" ] && [ ! -d "$directory" ]; }; then
+    echo "Refusing redirected or non-directory configuration/backup path: $directory. Inspect it before rerunning." >&2
+    return 1
+  fi
+}
+
 backup_entry() {
   local target="$1" directory="$2" base destination i=1
   [ -e "$target" ] || [ -L "$target" ] || return 0
+  check_plain_directory "$(dirname "$directory")"
+  check_plain_directory "$directory"
   mkdir -p "$directory"
   base="$directory/$(basename "$target").bak"
   destination="$base"
@@ -27,9 +38,17 @@ backup_entry() {
 
 # Never follow a foreign discovery-root symlink into another checkout or user directory.
 check_root() {
-  local source="$1" target="$2"
+  local source="$1" target="$2" entry kind found=false
   if [ ! -d "$source" ]; then
     echo "Missing AI Kit source directory: $source. Repair the checkout before rerunning." >&2
+    return 1
+  fi
+  kind="$(basename "$target")"
+  for entry in "$source"/*; do
+    if valid_source "$kind" "$entry"; then found=true; break; fi
+  done
+  if [ "$found" = false ]; then
+    echo "No installable AI Kit $kind in $source. Repair the checkout before rerunning." >&2
     return 1
   fi
   if [ -L "$target" ]; then
@@ -44,6 +63,10 @@ check_root() {
     echo "Discovery directory resolves to the kit source: $target. Inspect parent directory links." >&2
     return 1
   fi
+  check_plain_directory "$(dirname "$target")"
+  check_plain_directory "$(dirname "$target")/ai-kit-backups"
+  check_plain_directory "$(dirname "$target")/ai-kit-backups/roots"
+  check_plain_directory "$(dirname "$target")/ai-kit-backups/$kind"
 }
 
 valid_source() {

@@ -43,10 +43,10 @@ Cursor and Claude use individual skill/role links; Cursor rules are linked indiv
 See the repository README quick start for backups and migration.
 
 For native clients with symlinked kit skills, resolve the real `SKILL.md` path (for example
-`realpath` or the host's
-equivalent) before resolving relative Markdown links. Resolve `../../docs/agents/` against that
-real skill directory, not the consumer repo or a lexical discovery path. If the link is stale, report it and
-request the canonical source; never silently skip a required protocol. A model-invoked skill like
+`realpath` or the host's equivalent) before resolving relative Markdown links.
+Resolve `../../docs/agents/` against that real skill directory, not the consumer repo or a lexical
+discovery path. If the link is stale, report it and request the canonical source; never silently
+skip a required protocol. A model-invoked skill like
 `polish` can be selected on relevant natural-language intent; `$polish` remains an explicit choice.
 
 When setup runs for Codex/Copilot, update `AGENTS.md`. If only `CLAUDE.md` exists, preserve

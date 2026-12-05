@@ -11,7 +11,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { homedir } from 'node:os'
-import { basename, dirname, join, resolve } from 'node:path'
+import { basename, dirname, isAbsolute, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'yaml'
 
@@ -23,10 +23,20 @@ if (!['all', 'codex', 'copilot'].includes(target)) {
 }
 const clients = target === 'all' ? ['codex', 'copilot'] : [target]
 
+// Do not follow redirected backup or client configuration directories.
+function checkPlainDirectory(directory) {
+  const current = lstatSync(directory, { throwIfNoEntry: false })
+  if (current && !current.isDirectory()) {
+    throw new Error(`Refusing redirected or non-directory configuration/backup path: ${directory}. Inspect it before rerunning.`)
+  }
+}
+
 // Keep every replaced entry, including broken symlinks and earlier backups.
 function backup(target, backupDirectory = join(dirname(dirname(target)), 'ai-kit-backups', basename(dirname(target)))) {
   if (!lstatSync(target, { throwIfNoEntry: false })) return
   // Backups must stay outside discovery folders, or Codex also loads old skills.
+  checkPlainDirectory(dirname(backupDirectory))
+  checkPlainDirectory(backupDirectory)
   mkdirSync(backupDirectory, { recursive: true })
   const base = join(backupDirectory, `${basename(target)}.bak`)
   let destination = base
@@ -92,6 +102,10 @@ function checkRoot(directory, source, allowSourceLink = false) {
   } else if (current?.isDirectory() && realpathSync(directory) === source) {
     throw new Error(`Discovery directory resolves to the kit source: ${directory}. Inspect parent directory links.`)
   }
+  const config = dirname(directory)
+  checkPlainDirectory(config)
+  const backups = join(config, 'ai-kit-backups')
+  for (const path of [backups, join(backups, 'roots'), join(backups, basename(directory))]) checkPlainDirectory(path)
 }
 
 function prepareRoot(directory) {
@@ -102,7 +116,16 @@ function prepareRoot(directory) {
 }
 
 checkRoot(skills, skillSource, true)
-for (const { agents } of agentDirectories) checkRoot(agents, join(repo, 'agents'))
+for (const { client, agents } of agentDirectories) {
+  if (client === 'codex') {
+    const config = dirname(resolve(agents))
+    const reserved = ['.agents', '.cursor', '.claude', '.copilot'].map(name => join(homedir(), name))
+    if (reserved.some(path => config === resolve(path) || (existsSync(path) && config === realpathSync(path)))) {
+      throw new Error(`CODEX_HOME overlaps another client configuration: ${config}. Choose a dedicated directory.`)
+    }
+  }
+  checkRoot(agents, join(repo, 'agents'))
+}
 prepareRoot(skills)
 
 // Retire links owned by this exact checkout whose source is no longer a discoverable skill.
@@ -110,9 +133,19 @@ const skillDirectory = realpathSync(skills)
 for (const name of readdirSync(skills)) {
   const destination = join(skills, name)
   if (!lstatSync(destination, { throwIfNoEntry: false })?.isSymbolicLink()) continue
-  const linked = resolve(skillDirectory, readlinkSync(destination))
+  const link = readlinkSync(destination)
+  const linked = isAbsolute(link) ? link : skillDirectory + sep + link
   const source = join(skillSource, name)
-  if (linked === source && !existsSync(join(source, 'SKILL.md'))) backup(destination)
+  if (basename(linked) !== name || existsSync(join(source, 'SKILL.md'))) continue
+  // Resolve the actual parent, not a lexical path containing symlinks and "..".
+  let parent
+  try {
+    parent = realpathSync.native(dirname(linked))
+  } catch (error) {
+    if (!['ENOENT', 'ENOTDIR', 'ELOOP'].includes(error.code)) throw error
+    continue
+  }
+  if (parent === skillSource) backup(destination)
 }
 
 for (const entry of skillEntries) {

@@ -680,3 +680,69 @@ test('discovery paths that reach kit source through a parent link are rejected',
     rmSync(join(home, root))
   }
 })
+
+for (const [client, root] of [
+  ['codex', '.agents'], ['copilot', '.agents'], ['cursor', '.cursor'], ['claude', '.claude'],
+]) {
+  test(`${client} rejects redirected backup directories before replacing any entry`, t => {
+    const { home, run } = fixture(t)
+    const config = join(home, root)
+    const skills = join(config, 'skills')
+    mkdirSync(join(skills, 'dev'), { recursive: true })
+    writeFileSync(join(skills, 'dev/SKILL.md'), 'personal')
+    const backup = join(config, 'ai-kit-backups')
+    symlinkSync(skills, backup)
+    let result = run(client)
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /Refusing redirected or non-directory configuration\/backup path/)
+    assert.deepEqual(readdirSync(skills), ['dev'])
+    assert.equal(readFileSync(join(skills, 'dev/SKILL.md'), 'utf8'), 'personal')
+    rmSync(backup)
+    mkdirSync(backup)
+    symlinkSync(skills, join(backup, 'skills'))
+    result = run(client)
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /Refusing redirected or non-directory configuration\/backup path/)
+    assert.deepEqual(readdirSync(skills), ['dev'])
+  })
+}
+
+test('linked client configuration cannot silently modify another client', t => {
+  const { home, run } = fixture(t)
+  const other = join(home, '.claude')
+  mkdirSync(other)
+  writeFileSync(join(other, 'keep'), 'personal')
+  symlinkSync(other, join(home, '.cursor'))
+  const result = run('cursor')
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /Refusing redirected or non-directory configuration\/backup path/)
+  assert.deepEqual(readdirSync(other), ['keep'])
+})
+
+test('Codex custom home cannot share another client configuration', t => {
+  const { home } = fixture(t)
+  const result = spawnSync('bash', [join(repo, 'bootstrap.sh'), 'codex'], {
+    cwd: tmpdir(), encoding: 'utf8',
+    env: { ...process.env, HOME: home, CODEX_HOME: join(home, '.cursor') },
+  })
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /CODEX_HOME overlaps another client configuration/)
+  assert.deepEqual(readdirSync(home), [])
+})
+
+test('stale native skill links resolve their physical parent before retirement', t => {
+  const { home, run } = fixture(t)
+  const skills = join(home, '.agents/skills')
+  const foreign = join(home, 'foreign')
+  mkdirSync(skills, { recursive: true })
+  mkdirSync(join(foreign, 'nested'), { recursive: true })
+  // A relative traversal through a foreign directory symlink remains foreign.
+  const alias = join(home, 'alias')
+  symlinkSync(join(foreign, 'nested'), alias)
+  symlinkSync(alias + '/../removed-skill', join(skills, 'removed-skill'))
+  symlinkSync(join(repo, 'skills', 'to-prd'), join(skills, 'to-prd'))
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  assert.ok(lstatSync(join(skills, 'removed-skill')).isSymbolicLink())
+  assert.equal(lstatSync(join(skills, 'to-prd'), { throwIfNoEntry: false }), undefined)
+})
