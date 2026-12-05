@@ -220,7 +220,9 @@ in unknown old checkouts and unrecognized stale generated roles require manual i
 Bootstrap is safe to rerun after an interrupted install; do not run concurrent installers.
 Inspect backups before restoring an entry to its original path (relative links are stored as-is).
 Configuration and backup directories must be real directories, not redirected symlinks.
-Use a dedicated `CODEX_HOME` rather than another client's configuration directory.
+Keep them outside the kit checkout; use a dedicated `CODEX_HOME` rather than another client's
+configuration directory. An incomplete checkout with missing shared references or empty source
+directories stops before installation.
 The installer does not change global MCP settings or VS Code user settings.
 The `codex`/`copilot` targets do not modify Cursor/Claude installs.
 

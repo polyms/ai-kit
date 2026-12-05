@@ -38,7 +38,7 @@ backup_entry() {
 
 # Never follow a foreign discovery-root symlink into another checkout or user directory.
 check_root() {
-  local source="$1" target="$2" entry kind found=false
+  local source="$1" target="$2" entry kind config physical found=false
   if [ ! -d "$source" ]; then
     echo "Missing AI Kit source directory: $source. Repair the checkout before rerunning." >&2
     return 1
@@ -63,10 +63,17 @@ check_root() {
     echo "Discovery directory resolves to the kit source: $target. Inspect parent directory links." >&2
     return 1
   fi
-  check_plain_directory "$(dirname "$target")"
-  check_plain_directory "$(dirname "$target")/ai-kit-backups"
-  check_plain_directory "$(dirname "$target")/ai-kit-backups/roots"
-  check_plain_directory "$(dirname "$target")/ai-kit-backups/$kind"
+  config="$(dirname "$target")"
+  check_plain_directory "$config"
+  physical="$(cd "$(dirname "$config")" && pwd -P)/$(basename "$config")"
+  case "$physical" in
+    "$REPO"|"$REPO"/*)
+      echo "Configuration directory resolves inside the kit checkout: $config. Use a separate client directory." >&2
+      return 1 ;;
+  esac
+  check_plain_directory "$config/ai-kit-backups"
+  check_plain_directory "$config/ai-kit-backups/roots"
+  check_plain_directory "$config/ai-kit-backups/$kind"
 }
 
 valid_source() {
@@ -115,6 +122,14 @@ install_entries() {
     echo "Linked: $destination -> $entry"
   done
 }
+
+# Shared native guidance must exist before changing any selected client.
+for reference in client-compatibility.md portable-skills.md; do
+  if [ ! -s "$REPO/docs/agents/$reference" ]; then
+    echo "Missing AI Kit reference: $REPO/docs/agents/$reference. Repair the checkout before rerunning." >&2
+    exit 1
+  fi
+done
 
 # Detect incompatible roots before installing any selected client.
 if [ "$TARGET" = all ] || [ "$TARGET" = cursor ]; then

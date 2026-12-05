@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import {
+  copyFileSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -740,9 +741,52 @@ test('stale native skill links resolve their physical parent before retirement',
   const alias = join(home, 'alias')
   symlinkSync(join(foreign, 'nested'), alias)
   symlinkSync(alias + '/../removed-skill', join(skills, 'removed-skill'))
-  symlinkSync(join(repo, 'skills', 'to-prd'), join(skills, 'to-prd'))
+  const kitAlias = join(home, 'kit-alias')
+  symlinkSync(join(repo, 'skills'), kitAlias)
+  symlinkSync('../../kit-alias/to-prd', join(skills, 'to-prd'))
   const result = run()
   assert.equal(result.status, 0, result.stderr)
   assert.ok(lstatSync(join(skills, 'removed-skill')).isSymbolicLink())
   assert.equal(lstatSync(join(skills, 'to-prd'), { throwIfNoEntry: false }), undefined)
+})
+
+test('Codex resolves indirect configuration aliases before writing to any client', t => {
+  const { home } = fixture(t)
+  const other = join(home, '.cursor')
+  mkdirSync(other)
+  const alias = join(home, 'parent-alias')
+  symlinkSync(home, alias)
+  const result = spawnSync('bash', [join(repo, 'bootstrap.sh'), 'codex'], {
+    cwd: tmpdir(), encoding: 'utf8',
+    env: { ...process.env, HOME: home, CODEX_HOME: join(alias, '.cursor', 'nested') },
+  })
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /CODEX_HOME overlaps another client configuration/)
+  assert.deepEqual(readdirSync(other), [])
+  assert.equal(existsSync(join(home, '.agents')), false)
+})
+
+test('bootstrap rejects missing shared references and empty source folders before modifying client files', t => {
+  const { home } = fixture(t)
+  const checkout = join(home, 'synthetic-checkout')
+  mkdirSync(join(checkout, 'skills'), { recursive: true })
+  mkdirSync(join(checkout, 'agents'))
+  mkdirSync(join(checkout, 'docs/agents'), { recursive: true })
+  mkdirSync(join(home, '.claude/skills/personal'), { recursive: true })
+  writeFileSync(join(home, '.claude/skills/personal/SKILL.md'), 'personal')
+  copyFileSync(join(repo, 'bootstrap.sh'), join(checkout, 'bootstrap.sh'))
+  const run = () => spawnSync('bash', [join(checkout, 'bootstrap.sh'), 'claude'], {
+    cwd: tmpdir(), encoding: 'utf8', env: { ...process.env, HOME: home },
+  })
+  let result = run()
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /Missing AI Kit reference/)
+  for (const name of ['client-compatibility.md', 'portable-skills.md']) {
+    writeFileSync(join(checkout, 'docs/agents', name), 'fixture reference')
+  }
+  result = run()
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /No installable AI Kit skills/)
+  assert.deepEqual(readdirSync(join(home, '.claude/skills')), ['personal'])
+  assert.equal(existsSync(join(home, '.claude/agents')), false)
 })

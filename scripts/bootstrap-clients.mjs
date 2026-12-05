@@ -23,6 +23,17 @@ if (!['all', 'codex', 'copilot'].includes(target)) {
 }
 const clients = target === 'all' ? ['codex', 'copilot'] : [target]
 
+// Resolve an intended destination even if its final directories do not exist yet.
+function physicalPath(path) {
+  const absolute = resolve(path)
+  if (lstatSync(absolute, { throwIfNoEntry: false })) return realpathSync.native(absolute)
+  return join(physicalPath(dirname(absolute)), basename(absolute))
+}
+
+function inside(path, root) {
+  return path === root || path.startsWith(root + sep)
+}
+
 // Do not follow redirected backup or client configuration directories.
 function checkPlainDirectory(directory) {
   const current = lstatSync(directory, { throwIfNoEntry: false })
@@ -104,8 +115,13 @@ function checkRoot(directory, source, allowSourceLink = false) {
   }
   const config = dirname(directory)
   checkPlainDirectory(config)
+  const physical = physicalPath(config)
+  if (inside(physical, repo)) {
+    throw new Error(`Configuration directory resolves inside the kit checkout: ${config}. Use a separate client directory.`)
+  }
   const backups = join(config, 'ai-kit-backups')
   for (const path of [backups, join(backups, 'roots'), join(backups, basename(directory))]) checkPlainDirectory(path)
+  return physical
 }
 
 function prepareRoot(directory) {
@@ -115,16 +131,22 @@ function prepareRoot(directory) {
   mkdirSync(directory, { recursive: true })
 }
 
+for (const name of ['client-compatibility.md', 'portable-skills.md']) {
+  const reference = join(repo, 'docs/agents', name)
+  if (!existsSync(reference) || !readFileSync(reference, 'utf8').trim()) {
+    throw new Error(`Missing AI Kit reference: ${reference}. Repair the checkout before rerunning.`)
+  }
+}
 checkRoot(skills, skillSource, true)
 for (const { client, agents } of agentDirectories) {
+  const config = checkRoot(agents, join(repo, 'agents'))
   if (client === 'codex') {
-    const config = dirname(resolve(agents))
-    const reserved = ['.agents', '.cursor', '.claude', '.copilot'].map(name => join(homedir(), name))
-    if (reserved.some(path => config === resolve(path) || (existsSync(path) && config === realpathSync(path)))) {
+    const home = realpathSync.native(homedir())
+    const reserved = ['.agents', '.cursor', '.claude', '.copilot'].map(name => join(home, name))
+    if (reserved.some(path => inside(config, path) || (existsSync(path) && inside(config, realpathSync.native(path))))) {
       throw new Error(`CODEX_HOME overlaps another client configuration: ${config}. Choose a dedicated directory.`)
     }
   }
-  checkRoot(agents, join(repo, 'agents'))
 }
 prepareRoot(skills)
 
