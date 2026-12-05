@@ -27,12 +27,16 @@ Match the user's session language. Prefer ambient IDE/user-rule tone. If
 
 ## Quick Router
 
-- **Feature / debug** → read the **`dev`** skill at `~/.cursor/skills/dev/SKILL.md` (or
-  `skills/dev/SKILL.md`) and follow its workflows
-- **Cold deploy / CI incident** (no `/dev` slice already in progress) → read the **`devops`** skill
-  at `~/.cursor/skills/devops/SKILL.md` (or `skills/devops/SKILL.md`) and follow its workflows
+- **Feature / debug** → open the **`dev`** skill and follow its workflows.
+- **Cold deploy / CI incident** (no `/dev` slice already in progress) → open **`devops`**.
 - Mid-slice deploy symptom while implementing → stay on deploy-aware `/dev` (see `dev` skill), do
   not abandon the feature slice
+
+Resolve the selected skill with the host's discovery mechanism. For Codex and Copilot native
+installs, discover it under `.agents/skills/` in the project or home directory and resolve the real
+entry path before following kit links. Cursor and Claude use their own installed skill directories.
+Use `skills/<name>/SKILL.md` from a verified AI Kit checkout when available. For MCP delivery, request
+the named pack's starter content and needed references through the authorized provider.
 
 ## When Invoked
 

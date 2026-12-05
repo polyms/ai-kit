@@ -54,10 +54,10 @@ when they reliably identify the target.
   opens a menu. With a shared component, use its existing attribute or slot API to reach that
   element. For repeated rows, reuse the same test ID for the same action and scope it by a stable
   row key, for example `[data-item-key="item-42"] [data-testid="items-row-delete"]`.
-- Use the existing harness or rendered DOM to verify each changed locator reaches exactly one
-  intended element in scope, including when similar controls are visible. Record rendered uniqueness
-  as unverified if only source inspection was possible. Update `Driving it` if an existing feature-map
-  area covers the change.
+- Use the [visual evidence route](visual-ship.md#evidence-required-for-ui-slices) to verify that each
+  changed locator reaches exactly one intended element in scope, including when similar controls are
+  visible. Record rendered uniqueness as unverified if only source inspection was possible. Update
+  `Driving it` if an existing feature-map area covers the change.
 
 ## Implement Workflow
 
