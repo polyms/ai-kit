@@ -203,7 +203,7 @@ function sameCatalog(a: SkillCatalog, b: SkillCatalog): boolean {
 
 function sameManifest(a: SkillBundle, b: SkillBundle) {
   return a.revision === b.revision && a.entry === b.entry &&
-    JSON.stringify(a.contract) === JSON.stringify(b.contract) &&
+    canonicalJson(a.contract) === canonicalJson(b.contract) &&
     JSON.stringify(a.starterPaths) === JSON.stringify(b.starterPaths) &&
     JSON.stringify(a.files.map(({ path, rawUrl: url }) => [path, url])) ===
       JSON.stringify(b.files.map(({ path, rawUrl: url }) => [path, url]))
@@ -273,11 +273,11 @@ export function createSkillProvider(options: SkillProviderOptions) {
     })
     return structuredClone(catalog)
   }
-  async function getSkill(name: string, selection: SkillSelection = {}): Promise<SkillBundle> {
+  async function loadSkill(name: string, selection: SkillSelection, preloadedCatalog?: SkillCatalog): Promise<SkillBundle> {
     if (!validName.test(name)) throw new Error('Invalid skill name')
     const requested = selection.version ?? options.version ?? 'latest'
     if (requested !== 'latest' && !validVersion.test(requested)) throw new Error('Invalid version')
-    const resolvedCatalog = requested === 'latest' ? await list('latest') : null
+    const resolvedCatalog = preloadedCatalog ?? (requested === 'latest' ? await list('latest') : undefined)
     const version = resolvedCatalog?.version ?? requested
     const strategy = selection.strategy ?? 'starter'
     if (!['starter', 'full', 'manifest'].includes(strategy) ||
@@ -291,6 +291,20 @@ export function createSkillProvider(options: SkillProviderOptions) {
     function validatePaths(b: SkillBundle) {
       if (wanted(b).some(path => !b.files.some(f => f.path === path))) throw new Error('Invalid skill path')
     }
+    function validateAgainstCatalog(bundle: SkillBundle) {
+      const current = startedGeneration === generation
+      const pinned = current ? catalogs.get(version)?.data : undefined
+      const latest = current ? catalogs.get('latest')?.data : undefined
+      for (const catalog of new Set([resolvedCatalog, pinned, latest?.version === version ? latest : undefined])) {
+        if (!catalog) continue
+        if (bundle.revision !== catalog.revision) throw new Error('Immutable release changed')
+        const pack = catalog.packs.find(item => item.name === name)
+        if (pack && (canonicalJson(bundle.contract) !== canonicalJson(pack.contract) ||
+            JSON.stringify(bundle.starterPaths) !== JSON.stringify(pack.starterPaths))) {
+          throw new Error('Catalog and bundle metadata mismatch')
+        }
+      }
+    }
     function project(b: SkillBundle) {
       validatePaths(b)
       const selected = new Set(wanted(b))
@@ -298,7 +312,7 @@ export function createSkillProvider(options: SkillProviderOptions) {
     }
     const hit = cache.get(key)
     if (hit) {
-      if (resolvedCatalog && hit.revision !== resolvedCatalog.revision) throw new Error('Immutable release changed')
+      validateAgainstCatalog(hit)
       validatePaths(hit)
       if (wanted(hit).every(path => hit.files.some(f => f.path === path && f.content?.trim()))) {
         remember(cache, key, hit)
@@ -311,16 +325,7 @@ export function createSkillProvider(options: SkillProviderOptions) {
       const data = parseBundle(missing === undefined
         ? await request<unknown>('/skill-bundles/' + key + '/' + strategy + '.json')
         : await request<unknown>('/api/skills', { name, version, paths: missing }), name, version)
-      if (resolvedCatalog && data.revision !== resolvedCatalog.revision) throw new Error('Immutable release changed')
-      const pinnedCatalog = catalogs.get(version)?.data
-      if (pinnedCatalog && pinnedCatalog.revision !== data.revision) throw new Error('Immutable release changed')
-      const expectedPack = resolvedCatalog?.packs.find(pack => pack.name === name) ??
-        pinnedCatalog?.packs.find(pack => pack.name === name)
-      if (expectedPack &&
-        (JSON.stringify(data.contract) !== JSON.stringify(expectedPack.contract) ||
-         JSON.stringify(data.starterPaths) !== JSON.stringify(expectedPack.starterPaths))) {
-        throw new Error('Catalog and bundle metadata mismatch')
-      }
+      validateAgainstCatalog(data)
       validatePaths(data)
       const expected = missing ?? wanted(data)
       if (expected.some(path => !data.files.some(f => f.path === path && f.content?.trim()))) {
@@ -340,13 +345,18 @@ export function createSkillProvider(options: SkillProviderOptions) {
       if (startedGeneration === generation) remember(cache, key, merged)
       return merged
     })
+    // A deduplicated request can have started with a different catalog context.
+    validateAgainstCatalog(bundle)
     return project(bundle)
+  }
+  function getSkill(name: string, selection: SkillSelection = {}): Promise<SkillBundle> {
+    return loadSkill(name, selection)
   }
   return {
     list, getSkill,
     preload: async (names: string[], version = options.version ?? 'latest') => {
-      const resolved = version === 'latest' ? (await list('latest')).version : version
-      await Promise.all([...new Set(names)].map(name => getSkill(name, { version: resolved })))
+      const catalog = version === 'latest' ? await list('latest') : undefined
+      await Promise.all([...new Set(names)].map(name => loadSkill(name, { version }, catalog)))
     },
     clearCache: () => { generation++; cache.clear(); catalogs.clear(); pending.clear() },
   }
