@@ -4,7 +4,7 @@ The 18 synthetic scenarios use the existing paired evaluation runner.
 
 ```sh
 pnpm eval:run --suite memory --dry-run
-pnpm eval:run --suite memory --case MP-16 --model YOUR_MODEL --judge-model YOUR_JUDGE
+pnpm eval:run --suite memory --case MP-16 --model YOUR_MODEL --judge-model YOUR_JUDGE --max-requests 8
 ```
 
 Both arms receive the same historical P0/P1 skill contracts and starter content, verified against

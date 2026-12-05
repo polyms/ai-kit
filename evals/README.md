@@ -66,10 +66,17 @@ Use an environment variable for the API key; never commit it or include it in re
 ```sh
 export EVAL_CHAT_URL='https://your-provider.example/v1/chat/completions'
 # Set EVAL_API_KEY securely if the endpoint requires authentication.
-pnpm eval:run --suite routing --model YOUR_MODEL
-pnpm eval:run --suite composition --case CP-01 --model YOUR_MODEL --judge-model YOUR_JUDGE
-pnpm eval:run --suite output --model YOUR_MODEL --repeat 3 --judge-model YOUR_JUDGE
+pnpm eval:run --suite routing --model YOUR_MODEL --max-requests 100
+pnpm eval:run --suite composition --case CP-01 --model YOUR_MODEL --judge-model YOUR_JUDGE --max-requests 40
+pnpm eval:run --suite output --model YOUR_MODEL --repeat 3 --judge-model YOUR_JUDGE --max-requests 300
 ```
+
+A non-dry-run invocation requires `--max-requests N`. This hard per-run budget counts
+all attempted chat-completion HTTP requests, including generator and judge calls. When another
+request would exceed the cap, the runner stops, exits nonzero and retains the partial report
+with `maxRequests`, `requestsSent` and `requestCapHit`. Reaching the exact cap on the final
+required request is valid. A request limit is not a dollar or token-cost limit; operators must
+approve model/judge rates and the dry-run upper bound before paid execution.
 
 The endpoint must accept messages, standard function tool calls (for assisted work), and max_tokens.
 No extra model SDK. The runner does not configure any native AI clients, authenticate to production
@@ -140,8 +147,10 @@ actual paired model run has been completed, judged and reviewed.
 
 `pnpm exec node evals/mock-model-smoke.mjs` runs the full generation → synthetic
 zero external `recall_memory` calls → blinded-judge JSON protocol → paired-run JSON → Markdown
-report path against a **localhost mock** using the MP-01 fixture. This validates
-integration wiring and report coverage without network access to any model provider.
+report path against a **localhost mock** using the MP-16 fixture. It verifies a successful
+four-request run and a capped three-request run that cannot send the fourth request.
+This validates integration wiring, request limits and report coverage without network access
+to any model provider.
 It is included in SDK CI and performs **zero** real model calls. Its all-pass
 mock results must never be reported as evidence that AI Kit improves model quality.
 Real paired model benchmarks remain opt-in with an explicitly configured endpoint,
