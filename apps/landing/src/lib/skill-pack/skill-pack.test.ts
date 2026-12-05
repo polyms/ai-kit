@@ -91,6 +91,11 @@ describe('skill pack manifest', () => {
       'dev',
       'craft',
       'build-feature-map',
+      'impact',
+      'how',
+      'why',
+      'teach',
+      'copyedit',
     ])
     for (const pack of packs) {
       expect(pack.skillRawUrl).toBe(skillPackRawUrl(`skills/${pack.name}/SKILL.md`))
@@ -175,7 +180,7 @@ describe('skill pack MCP tools', () => {
       expect(body.contract).toEqual(SKILL_CONTRACTS[name])
       expect(body.files.filter((file: { content?: string }) => file.content)
         .map((file: { path: string }) => file.path).sort()).toEqual([...missing].sort())
-      missing.forEach(path => loaded.add(path))
+      for (const path of missing) loaded.add(path)
     }
     expect(fetchFile).toHaveBeenCalledTimes(loaded.size)
     expect(fetchFile.mock.calls.map(call => call[0]).sort()).toEqual([...loaded].map(skillPackRawUrl).sort())
@@ -452,7 +457,7 @@ describe('consolidated engineering packs', () => {
 
   it('lists exactly the canonical native skill entries and resolves retired names without duplicate catalog entries', async () => {
     const names = listSkillPacks().map(pack => pack.name)
-    expect(names).toHaveLength(27)
+    expect(names).toHaveLength(32)
     const nativeNames = readdirSync(join(repoRoot, 'skills')).filter(name => existsSync(join(repoRoot, 'skills', name, 'SKILL.md'))).sort()
     expect([...names].sort()).toEqual(nativeNames)
     for (const [alias, canonical] of Object.entries(LEGACY_SKILL_ALIASES)) {
@@ -464,6 +469,47 @@ describe('consolidated engineering packs', () => {
   })
 })
 describe('portable engineering packs', () => {
+  it('keeps the new entry-only workflows independently retrievable with explicit routing boundaries', async () => {
+    const boundaries = {
+      impact: ['code-review'],
+      how: ['arch', 'docs'],
+      why: ['docs'],
+      teach: ['docs'],
+      copyedit: ['polish', 'docs', 'comms'],
+    } as const
+    const catalog = listSkillPacks()
+    for (const [name, neighbors] of Object.entries(boundaries)) {
+      const summary = catalog.find(pack => pack.name === name)!
+      expect(summary).toMatchObject({ nativeInvocation: 'model', mcpSelection: 'intent' })
+      for (const neighbor of neighbors) {
+        const routing = catalog.find(pack => pack.name === neighbor)!
+        expect(routing.avoidWhen).toContain(name)
+        expect(routing.relatedSkills).toContain(name)
+      }
+
+      const entry = `skills/${name}/SKILL.md`
+      const source = readFileSync(join(repoRoot, entry), 'utf8')
+      const fetchFile = vi.fn<typeof fetch>(
+        async url =>
+          new Response(readFileSync(join(repoRoot, String(url).slice(SKILL_PACK_RAW_BASE.length)), 'utf8'))
+      )
+      const result = await executeGetSkillPack(name, fetchFile, summary.starterPaths)
+      expect(result.isError).toBeUndefined()
+      const body = JSON.parse(result.content[0]!.text)
+      expect(body.files.filter((file: { path: string }) => file.path.startsWith('skills/'))).toEqual([
+        { path: entry, rawUrl: skillPackRawUrl(entry), content: source },
+      ])
+      expect(source).toContain('Copyright (c) 2026 Lauren Tan')
+    }
+  })
+
+  it('routes visual-only changes from dev to polish while preserving their functional boundary', () => {
+    const catalog = listSkillPacks()
+    expect(catalog.find(pack => pack.name === 'dev')?.avoidWhen).toContain('polish for visual-only')
+    expect(catalog.find(pack => pack.name === 'dev')?.relatedSkills).toContain('polish')
+    expect(catalog.find(pack => pack.name === 'polish')?.avoidWhen).toContain('dev for functional bugs')
+  })
+
   it('separates native invocation from conversational selection for every canonical pack', async () => {
     const manualEngineering = ['setup', 'craft', 'build-feature-map', 'align', 'arch-refactor', 'e2e']
     const nativeManual = [...manualEngineering, 'reqs', 'design', 'docs']

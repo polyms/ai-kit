@@ -453,6 +453,9 @@ test('portable implementation authority and visual evidence gates stay distinct'
   assert.match(alternatives, /never claim independent agents that did not run/)
   assert.doesNotMatch(alternatives, /Spawn 3\+ sub-agents/)
   const visual = read('skills/dev/visual-ship.md')
+  assert.match(visual, /restricts Codex to its in-app browser, use that browser for live UI work/)
+  assert.match(visual, /If the in-app browser is unavailable, use matching\s+rendered evidence/)
+  assert.match(read('skills/dev/debug-loop.md'), /browser route\]\(visual-ship\.md#evidence-required-for-ui-slices\)/)
   assert.match(visual, /A design-spec\s+visual reference describes the target; it is not evidence/)
   assert.match(visual, /never relabel it as verification or waive a mandatory gate/)
   assert.match(visual, /Source review may proceed with visual gaps recorded/)
@@ -528,6 +531,11 @@ for (const [client, root] of [
       assert.match(body, /Resolve explicit AI Kit-owned agents\/ and docs\/ references/)
       assert.match(body, /Resolve relative kit links from the real source file/)
       assert.match(body, /Project-owned context, execution profiles, ADRs, specs and standards/)
+      const developerAdapter = join(dirname(adapter), client === 'codex' ? 'developer.toml' : 'developer.agent.md')
+      assert.ok(readFileSync(developerAdapter, 'utf8').includes(join(repo, 'agents/developer.md')))
+      const developer = readFileSync(join(repo, 'agents/developer.md'), 'utf8')
+      assert.match(developer, /discover it under `\.agents\/skills\/`/)
+      assert.doesNotMatch(developer, /~\/\.cursor\/skills/)
     }
   })
 }

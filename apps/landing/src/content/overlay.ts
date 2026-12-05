@@ -1215,4 +1215,235 @@ export const skillOverlays: SkillOverlay[] = [
     }
   },
   ...workSkillOverlays,
+  {
+    name: 'impact',
+    invoke: '/impact',
+    slug: 'impact',
+    invocation: 'model',
+    domain: 'review',
+    githubPath: 'skills/impact/',
+    description: {
+      en: 'Find what a change could break outside its diff.',
+      vi: 'Tìm phần có thể hỏng ngoài phạm vi diff.',
+    },
+    summary: {
+      en: 'Trace downstream dependencies and check the fact that determines whether the change is safe.',
+      vi: 'Lần theo các thành phần phụ thuộc và kiểm chứng điều kiện quyết định thay đổi có an toàn hay không.',
+    },
+    whenToUse: {
+      en: 'Use before shipping a change with indirect consumers or uncertain side effects.',
+      vi: 'Dùng trước khi đưa vào sử dụng một thay đổi có bên sử dụng gián tiếp hoặc tác động chưa rõ.',
+    },
+    boundaries: {
+      en: 'Use code review for Standards, Spec and Simplify checks.',
+      vi: 'Dùng code-review để rà theo ba trục Standards, Spec và Simplify.',
+    },
+    prerequisites: [
+      {
+        en: 'Provide a diff or the exact base and head.',
+        vi: 'Cung cấp diff hoặc đúng hai mốc base và head.',
+      },
+    ],
+    howTo: [
+      {
+        en: 'Identify the changed behavior and the safety fact.',
+        vi: 'Xác định hành vi thay đổi và điều kiện an toàn.',
+      },
+      {
+        en: 'Trace indirect consumers and relevant failure paths.',
+        vi: 'Lần theo bên sử dụng gián tiếp và các đường dẫn gây lỗi.',
+      },
+      {
+        en: 'Run an authorized check and record the strongest evidence reached.',
+        vi: 'Chạy phép kiểm tra được phép và ghi lại mức bằng chứng đạt được.',
+      },
+    ],
+    doneWhen: {
+      en: 'The review cites downstream risks and marks any unproven safety fact.',
+      vi: 'Kết quả dẫn nguồn cho rủi ro và nêu rõ điều kiện an toàn nào chưa được chứng minh.',
+    },
+  },
+  {
+    name: 'how',
+    invoke: '/how',
+    slug: 'how',
+    invocation: 'model',
+    domain: 'architecture',
+    githubPath: 'skills/how/',
+    description: { en: 'Understand how existing code works.', vi: 'Hiểu cách đoạn code hiện có hoạt động.' },
+    summary: {
+      en: 'Follow a representative flow through its entry points, state and ownership boundaries.',
+      vi: 'Theo một luồng điển hình qua điểm vào, trạng thái và ranh giới trách nhiệm.',
+    },
+    whenToUse: {
+      en: 'Use when onboarding or preparing to change an unfamiliar subsystem.',
+      vi: 'Dùng khi mới tiếp cận hoặc chuẩn bị sửa một subsystem chưa quen.',
+    },
+    boundaries: {
+      en: 'Use why for historical rationale and arch to design a new seam.',
+      vi: 'Dùng why để tìm lý do trong lịch sử và arch để thiết kế seam mới.',
+    },
+    prerequisites: [
+      {
+        en: 'Identify the target code and the question about its behavior.',
+        vi: 'Xác định đoạn code và câu hỏi về hành vi của nó.',
+      },
+    ],
+    howTo: [
+      { en: 'Resolve the relevant code revision.', vi: 'Xác định revision cần đọc.' },
+      { en: 'Trace a representative runtime path.', vi: 'Lần theo một luồng chạy điển hình.' },
+      {
+        en: 'Explain how state and responsibility pass between components.',
+        vi: 'Giải thích cách trạng thái và trách nhiệm đi qua các thành phần.',
+      },
+    ],
+    doneWhen: {
+      en: 'The explanation cites code and identifies any gaps in the trace.',
+      vi: 'Bài giải thích dẫn nguồn code và nêu rõ phần chưa lần theo được.',
+    },
+  },
+  {
+    name: 'why',
+    invoke: '/why',
+    slug: 'why',
+    invocation: 'model',
+    domain: 'architecture',
+    githubPath: 'skills/why/',
+    description: {
+      en: 'Learn why a change or design decision was made.',
+      vi: 'Hiểu lý do đằng sau một thay đổi hoặc quyết định thiết kế.',
+    },
+    summary: {
+      en: "Read introducing commits, PR discussions and decision records for the authors' rationale.",
+      vi: 'Đọc commit ban đầu, thảo luận trong PR và ghi chép quyết định để tìm lý do tác giả đưa ra.',
+    },
+    whenToUse: {
+      en: 'Use when current code leaves the original decision unclear.',
+      vi: 'Dùng khi code hiện tại chưa cho biết vì sao quyết định ban đầu được đưa ra.',
+    },
+    boundaries: {
+      en: 'Use how to explain the behavior of the current code.',
+      vi: 'Dùng how để giải thích hành vi của code hiện tại.',
+    },
+    prerequisites: [
+      {
+        en: 'Identify the decision or change you want explained.',
+        vi: 'Xác định quyết định hoặc thay đổi cần giải thích.',
+      },
+    ],
+    howTo: [
+      {
+        en: 'Find the introducing and relevant follow-up changes.',
+        vi: 'Tìm thay đổi ban đầu và các thay đổi tiếp theo có liên quan.',
+      },
+      {
+        en: 'Read the available discussion and decision records.',
+        vi: 'Đọc thảo luận và ghi chép quyết định có thể truy cập.',
+      },
+      {
+        en: 'Cite what the authors said and label inferences.',
+        vi: 'Dẫn nguồn lời tác giả và đánh dấu phần suy luận.',
+      },
+    ],
+    doneWhen: {
+      en: 'The answer cites documented reasons and identifies unanswered questions.',
+      vi: 'Câu trả lời dẫn nguồn cho lý do đã ghi nhận và chỉ ra câu hỏi còn bỏ ngỏ.',
+    },
+  },
+  {
+    name: 'teach',
+    invoke: '/teach',
+    slug: 'teach',
+    invocation: 'model',
+    domain: 'docs',
+    githubPath: 'skills/teach/',
+    description: {
+      en: 'Learn how a code change or subsystem works in conversation.',
+      vi: 'Tìm hiểu cách một thay đổi hoặc subsystem hoạt động qua trao đổi.',
+    },
+    summary: {
+      en: 'Combine current behavior and recorded rationale at a pace that suits the reader.',
+      vi: 'Kết hợp hành vi hiện tại và lý do đã ghi nhận, theo nhịp phù hợp với người đọc.',
+    },
+    whenToUse: {
+      en: 'Use when a new area needs a walkthrough with room for follow-up questions.',
+      vi: 'Dùng khi cần đi qua một phần mới và muốn đặt câu hỏi tiếp theo.',
+    },
+    boundaries: {
+      en: 'Use docs when the deliverable is a standalone guide.',
+      vi: 'Dùng docs khi cần một tài liệu hướng dẫn độc lập.',
+    },
+    prerequisites: [
+      {
+        en: 'Provide the target and what you want to understand.',
+        vi: 'Nêu phần cần xem và điều bạn muốn hiểu.',
+      },
+    ],
+    howTo: [
+      {
+        en: 'Identify what the reader wants to understand first.',
+        vi: 'Xác định điều người đọc cần hiểu trước.',
+      },
+      {
+        en: 'Use how for the mechanism and why for the rationale as needed.',
+        vi: 'Dùng how để tìm hiểu cơ chế và why để tìm lý do, tùy câu hỏi.',
+      },
+      {
+        en: 'Start with a short explanation and build up with examples.',
+        vi: 'Mở đầu bằng giải thích ngắn rồi mở rộng bằng ví dụ.',
+      },
+    ],
+    doneWhen: {
+      en: 'The explanation answers the question and preserves uncertainty from the sources.',
+      vi: 'Bài giải thích trả lời câu hỏi và giữ mức độ chắc chắn của nguồn.',
+    },
+  },
+  {
+    name: 'copyedit',
+    invoke: '/copyedit',
+    slug: 'copyedit',
+    invocation: 'model',
+    domain: 'authoring',
+    githubPath: 'skills/copyedit/',
+    description: {
+      en: 'Refine existing prose for clarity and flow while preserving its meaning.',
+      vi: 'Chỉnh câu chữ cho rõ ràng, mạch lạc và giữ nguyên ý.',
+    },
+    summary: {
+      en: 'Smooth awkward wording or expand terse passages to explain ideas already present in the draft.',
+      vi: 'Chỉnh câu chưa mượt hoặc viết đầy đủ hơn để làm rõ ý đã có trong bản nháp.',
+    },
+    whenToUse: {
+      en: 'Use when a draft needs more polished wording or clearer transitions.',
+      vi: 'Dùng khi bản nháp cần chỉn chu hơn hoặc cần nối ý rõ hơn.',
+    },
+    boundaries: {
+      en: 'Use polish for visual refinement of a UI.',
+      vi: 'Dùng polish để chỉnh phần nhìn của giao diện.',
+    },
+    prerequisites: [
+      {
+        en: 'Provide the prose and any audience, tone or wording constraints.',
+        vi: 'Cung cấp văn bản, đối tượng đọc, giọng văn và từ ngữ cần giữ nếu có.',
+      },
+    ],
+    howTo: [
+      {
+        en: 'Identify unclear references, abrupt transitions or formulaic wording.',
+        vi: 'Tìm câu thiếu rõ ràng, đoạn chuyển ý gấp hoặc cách diễn đạt rập khuôn.',
+      },
+      {
+        en: 'Refine the passages in the intended voice and expand wording where it clarifies an existing idea.',
+        vi: 'Chỉnh theo giọng văn mong muốn và viết đầy đủ hơn ở chỗ cần làm rõ ý có sẵn.',
+      },
+      {
+        en: 'Check the revision against the original claims, commitments and citations.',
+        vi: 'Đối chiếu bản sửa với nhận định, cam kết và nguồn trích dẫn ban đầu.',
+      },
+    ],
+    doneWhen: {
+      en: 'The revision keeps the original claims, citations and intended tone.',
+      vi: 'Bản sửa giữ nguyên nhận định, trích dẫn và giọng văn mong muốn.',
+    },
+  },
 ]

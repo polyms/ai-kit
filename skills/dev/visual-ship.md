@@ -26,8 +26,11 @@ Prefer concrete visual issues over a soft "looks fine"; do not manufacture findi
 
 ## Evidence (required for UI slices)
 
-Capture proof for the primary journey the slice ships. Prefer available browser tools, existing
-Playwright, or authorized matching rendered evidence from the target build and state. A design-spec
+Capture proof for the primary journey the slice ships. Follow the target project's browser policy.
+When the project restricts Codex to its in-app browser, use that browser for live UI work and leave
+existing browser automation to authorized CI. If the in-app browser is unavailable, use matching
+rendered evidence if accessible or record the missing checks as unverified. When the project permits
+other routes, choose a permitted browser tool, existing harness or matching CI evidence. A design-spec
 visual reference describes the target; it is not evidence of the implemented result. Do not invent
 a new E2E harness for a one-slice change.
 

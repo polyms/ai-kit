@@ -798,7 +798,8 @@
     "avoid": [
       "reqs",
       "design",
-      "collab"
+      "collab",
+      "dev"
     ],
     "notes": "Direct existing-UI refinement; no new spec or workflow chain."
   },
@@ -896,5 +897,155 @@
       "setup"
     ],
     "notes": "Preference update is scoped guidance, not a UI implementation request."
+  },
+  {
+    "id": "RT-IMPACT-01",
+    "kind": "Route",
+    "prompt": "Xem blast radius của thay đổi dọn cache này. Caller khác có thể mất entry đang dùng không?",
+    "expected": ["impact"],
+    "avoid": ["code-review", "dev"]
+  },
+  {
+    "id": "RT-HOW-01",
+    "kind": "Route",
+    "prompt": "Code nay chay the nao khi một cache entry hết hạn? Giải thích luồng hiện tại từ request tới storage.",
+    "expected": ["how"],
+    "avoid": ["arch", "why", "docs"]
+  },
+  {
+    "id": "RT-WHY-01",
+    "kind": "Route",
+    "prompt": "Why did the team choose a five-minute TTL? Check the introducing commit and PR discussion.",
+    "expected": ["why"],
+    "avoid": ["how", "review", "docs"]
+  },
+  {
+    "id": "RT-TEACH-01",
+    "kind": "Route",
+    "prompt": "Teach me this cache change. Walk me through what it does and why the team made it, one idea at a time.",
+    "expected": ["teach"],
+    "avoid": ["docs", "dev"],
+    "notes": "Teach is the entry workflow. It may invoke how and why after selection."
+  },
+  {
+    "id": "RT-COPYEDIT-01",
+    "kind": "Route",
+    "prompt": "Sửa đoạn văn này cho bớt giống AI, giữ nguyên ý và giọng: Our cache serves as a pivotal component.",
+    "expected": ["copyedit"],
+    "avoid": ["polish", "comms"]
+  },
+  {
+    "id": "RT-COPYEDIT-02",
+    "kind": "Route",
+    "prompt": "Unslop the landing page copy. Keep the claims and tone.",
+    "expected": ["copyedit"],
+    "avoid": ["polish", "docs"]
+  },
+  {
+    "id": "RT-COPYEDIT-03",
+    "kind": "Route",
+    "prompt": "Unslop trang landing, chỉnh spacing với màu để nhìn bớt giống template.",
+    "expected": ["polish"],
+    "avoid": ["copyedit", "design"]
+  },
+  {
+    "id": "RT-COPYEDIT-04",
+    "kind": "Route",
+    "prompt": "Unslop trang landing này.",
+    "expected": [],
+    "avoid": ["copyedit", "polish"],
+    "notes": "With no other context, clarify whether the request is about wording, visuals or both."
+  },
+  {
+    "id": "RT-COPYEDIT-05",
+    "kind": "Route",
+    "prompt": "Make my draft client reply sound more natural: We can deliver the export on Thursday.",
+    "expected": ["copyedit"],
+    "avoid": ["comms", "docs"]
+  },
+  {
+    "id": "RT-COPYEDIT-06",
+    "kind": "Route",
+    "prompt": "Soạn giúp mình mail báo khách là thứ Năm sẽ có file export, giọng tự nhiên nhé.",
+    "expected": ["comms"],
+    "avoid": ["copyedit", "docs"]
+  },
+  {
+    "id": "RT-COPYEDIT-07",
+    "kind": "Route",
+    "prompt": "Gọt lại đoạn mở đầu README cho tự nhiên, giữ nguyên mọi nội dung kỹ thuật.",
+    "expected": ["copyedit"],
+    "avoid": ["docs", "polish"]
+  },
+  {
+    "id": "RT-COPYEDIT-08",
+    "kind": "Route",
+    "prompt": "Sửa README vì API đã đổi tên tham số và ví dụ cũ chạy sai. Kiểm tra code rồi cập nhật hướng dẫn.",
+    "expected": ["docs"],
+    "avoid": ["copyedit", "polish"]
+  },
+  {
+    "id": "RT-COPYEDIT-09",
+    "kind": "Route",
+    "prompt": "Chỉnh mail nháp này cho chỉn chu và viết đầy đủ hơn để khách hiểu điều kiện gửi: Bản xuất có thứ Năm. Bên em gửi sau khi QA duyệt.",
+    "expected": ["copyedit"],
+    "avoid": ["comms", "docs"]
+  },
+  {
+    "id": "RT-COPYEDIT-10",
+    "kind": "Route",
+    "prompt": "Expand the README to document the new export settings. Read the config schema for supported values and add examples.",
+    "expected": ["docs"],
+    "avoid": ["copyedit", "polish"]
+  },
+  {
+    "id": "RT-HOW-02",
+    "kind": "Route",
+    "prompt": "Why does this endpoint return 429 once the request limit is reached? Trace the current request path.",
+    "expected": ["how"],
+    "avoid": ["why", "teach", "dev"]
+  },
+  {
+    "id": "RT-WHY-02",
+    "kind": "Route",
+    "prompt": "Vì sao team chọn trả 429 ở ngưỡng này hồi làm tính năng?",
+    "expected": ["why"],
+    "avoid": ["how", "teach", "dev"]
+  },
+  {
+    "id": "RT-WHY-03",
+    "kind": "Route",
+    "prompt": "Why are requests suddenly returning 429 after yesterday's change even when the limit has not been hit? Debug the regression.",
+    "expected": ["dev"],
+    "avoid": ["why", "how", "impact"]
+  },
+  {
+    "id": "RT-TEACH-02",
+    "kind": "Route",
+    "prompt": "Mình mới vào repo. Chỉ mình từng bước luồng rate limit chạy thế nào và vì sao team chọn cách này.",
+    "expected": ["teach"],
+    "avoid": ["docs", "copyedit"],
+    "notes": "How and why can be invoked within teach. The initial route is teach alone."
+  },
+  {
+    "id": "RT-TEACH-03",
+    "kind": "Route",
+    "prompt": "Viết tutorial để dev mới tự setup rate limit, có yêu cầu đầu vào và bước xác minh.",
+    "expected": ["docs"],
+    "avoid": ["teach", "how"]
+  },
+  {
+    "id": "RT-IMPACT-02",
+    "kind": "Route",
+    "prompt": "Review PR đổi TTL này xem worker và các bản client cũ có hỏng theo không.",
+    "expected": ["impact"],
+    "avoid": ["code-review", "qa"]
+  },
+  {
+    "id": "RT-IMPACT-03",
+    "kind": "Route",
+    "prompt": "Review PR đổi TTL này theo spec và coding standards, xem có chỗ nào làm phức tạp quá không.",
+    "expected": ["code-review"],
+    "avoid": ["impact", "qa"]
   }
 ]
