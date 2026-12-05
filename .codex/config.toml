@@ -1,5 +1,8 @@
 [mcp_servers.aikit]
 url = "https://ai-kit.polyms.dev/mcp"
 
+[mcp_servers.aikit.tools.list_skill_packs]
+approval_mode = "approve"
+
 [mcp_servers.ai-kit-local]
 url = "http://localhost:6300/mcp"
