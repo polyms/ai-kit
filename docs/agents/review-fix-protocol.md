@@ -90,6 +90,11 @@ without evidence.
 - A clean result is not authorization to merge or deploy. No required review or verification gate
   may be downgraded to achieve readiness. Do not claim independent review if performed inline.
 
+After each authorized fix batch, refresh `.aikit/evidence.json` and the PR/MR summary draft.
+Reference the file and link findings to claim IDs in the report. Follow the
+[evidence schema](evidence-schema.md) for `FAIL`, `NOT_RUN`, `STALE` and `UNVERIFIED` (local success).
+Reviewers never upgrade claims to `PASS`. Cite that status only from the exact commit's CI artifact.
+
 Return the number of fix batches and review passes, resolved and remaining findings with reasons,
 actual check results and revision, review isolation limitations, and final readiness. End with the
 owning workflow's single preferred next step. If the host cannot complete the loop, report the

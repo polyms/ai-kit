@@ -237,6 +237,7 @@ unchanged action.
 
 For first-time/full setup, show before writing:
 
+- Root `.gitignore` entry for `/.aikit/evidence.json`
 - `## Agent skills` block for `CLAUDE.md` or `AGENTS.md`
 - `docs/agents/language.md`
 - `docs/agents/issue-tracker.md`
@@ -260,6 +261,11 @@ Let user edit.
 ### 4. Write
 
 Enter only when setup writes are requested and authorized, with confirmed content and an available target write route. Otherwise stop with the draft and blockers.
+
+For initial/full setup or an evidence setup update, create the root `.gitignore` if missing.
+Append `/.aikit/evidence.json` on its own line only if neither that line nor `.aikit/evidence.json`
+exists. Preserve existing entries. Verify the path is ignored and untracked. Report conflicts
+or tracked evidence as blocked without changing the index.
 
 **Pick config file:** edit existing `CLAUDE.md` or `AGENTS.md`; if neither exists, ask which to create. Never
 create both.

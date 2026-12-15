@@ -158,6 +158,11 @@ Simplify still runs.
 
 ### 5. Aggregate
 
+Link findings to verification claim IDs in `.aikit/evidence.json` when available. Report missing evidence
+and follow the [evidence schema](../../docs/agents/evidence-schema.md) for each check. Preserve `FAIL`,
+`NOT_RUN` and `UNVERIFIED` (including local success). Mark mismatches `STALE`. Never upgrade a claim
+to `PASS`. Cite only the exact-head CI artifact for that status. Keep review-only work read-only.
+
 In a delegated review or intermediate review-fix pass, return a compact finding ledger to the
 coordinator, not a final user handoff. Keep axes distinct and include evidence, severity and
 spec/coverage gaps. The coordinator owns verification, fix batches and the final readiness report.

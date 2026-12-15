@@ -226,6 +226,10 @@ prerequisite still blocks the affected action.
       Fast lint and type checks on touched files are optional.
       Never run the full suite in a dev session. Report it as `NOT_RUN (CI)`.
       Local results are review evidence only. PR/MR CI on the exact commit decides the full gate set.
+- [ ] **Evidence** — write or update `.aikit/evidence.json` per the
+      [evidence schema](../../docs/agents/evidence-schema.md). Record local success as `UNVERIFIED`,
+      failures as `FAIL` and the full suite as `NOT_RUN (CI)`. Summarize claim, status and command
+      in the PR/MR description table. Draft it unless publication is authorized.
 - [ ] **Scope self-check** — fill [scope-self-check.md](scope-self-check.md); shrink
       any line that fails the pass rule (incl. **Colocate** / single-call helpers/utils)
       before declaring done
@@ -284,6 +288,8 @@ genuinely apply (each with when). When blocked: single escalate to the owner of 
    [ship checklist](#5-ship-checklist). Report the full suite as `NOT_RUN (CI)`.
 9. Run [scope-self-check.md](scope-self-check.md) — bug-fix diffs stay minimal; list
    cleanup temptations as follow-ups, do not sneak them in
+10. Update `.aikit/evidence.json` and the PR/MR summary per the [ship checklist](#5-ship-checklist),
+    including `UNVERIFIED` local successes and `NOT_RUN (CI)` for the full suite.
 
 **Completion criterion:** Loop goes green on matching workspace/CI evidence; regression test exists or seam gap
 documented; characterization done or skipped with reason; scope self-check filled. For a

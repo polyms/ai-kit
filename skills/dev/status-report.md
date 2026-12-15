@@ -26,11 +26,12 @@ after each green slice, and before ship checklist.
 
 ### Quality gates
 
-- Disk gate (related tests only) — [pending / scope, command and exit code / NOT_RUN with reason]
+- Evidence — `.aikit/evidence.json` [commit or snapshot]
+- Related tests — [claim, status, command, exit code or skip reason]
 - Full suite — `NOT_RUN (CI)`
-- Characterization (if legacy touch): [n/a / PASS before edit]
+- Characterization (if legacy touch) — [status before edit]
 - Scope self-check: [pending / filled]
-- Visual ship (UI): [n/a / pending / passed + evidence]
+- Visual ship (UI) — [status and evidence if applicable]
 - Open 🔴 from `/code-review`: [none / list]
 
 ### Blockers
@@ -43,6 +44,10 @@ after each green slice, and before ship checklist.
 ```
 
 ## Rules
+
+- Follow the [evidence schema](../../docs/agents/evidence-schema.md). Use `UNVERIFIED` for local success,
+  `FAIL` for failure, `NOT_RUN` with a reason for skips and `STALE` for revision mismatch.
+  Only cite `PASS` from CI on the exact head SHA.
 
 - One **Next** only — no option menus.
 - Blockers name the upstream skill; do not relitigate PM/design in `/dev`.
