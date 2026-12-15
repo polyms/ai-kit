@@ -1,0 +1,20 @@
+aikit-gate:
+  stage: test
+  image: node:24
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  variables:
+    GIT_DEPTH: '0'
+    AIKIT_BASE: '$CI_MERGE_REQUEST_DIFF_BASE_SHA'
+    AIKIT_HEAD: '$CI_COMMIT_SHA'
+    AIKIT_BRANCH: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME'
+    AIKIT_REPO: '$CI_PROJECT_PATH'
+    AIKIT_LABELS: '$CI_MERGE_REQUEST_LABELS'
+  # Install the runtime and dependencies in before_script. Red reuses this disposable checkout.
+  script:
+    - node scripts/aikit-gate.mjs
+  artifacts:
+    when: always
+    expose_as: 'AI Kit evidence'
+    paths:
+      - evidence.json

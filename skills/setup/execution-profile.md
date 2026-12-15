@@ -33,6 +33,13 @@ mandatory tools or permission grants. Resolve actual tool names/schemas at runti
 
 ## Write and verification policy
 
+- Full suite command: `Unknown`
+- Related-test command: `Unknown`
+
+Replace each `Unknown` above with the confirmed one-line command in backticks. The CI gate reads
+the full suite line from `docs/agents/execution-profile.md`. Keep credentials out of commands.
+Use the related-test command only for changed files in dev sessions.
+
 - Destination, branch protection, PR/commit strategy: Unknown.
 - Tracker labels, approval authority, publication/mirroring rules: Unknown.
 - Required checks, environment, QA and product approval: Unknown.

@@ -5,6 +5,7 @@ before writing. Never commit or upload it. Use secret-free commands. After each 
 file and summarize it in the PR/MR description with **Claim**, **Status** and **Command** columns.
 Draft the table when publication is unauthorized. CI independently produces an `evidence.json`
 pipeline artifact with `source` set to `ci`. Only this artifact can establish a pass.
+See the [CI gate](ci-gate.md) for execution, approval and artifact handling.
 
 ## Version 1
 

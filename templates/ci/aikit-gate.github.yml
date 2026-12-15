@@ -1,0 +1,35 @@
+name: AI Kit gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  aikit-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      # Install the project runtime and dependencies here. Red reuses this disposable checkout.
+      - name: Run AI Kit gate
+        env:
+          AIKIT_BASE: ${{ github.event.pull_request.base.sha }}
+          AIKIT_HEAD: ${{ github.event.pull_request.head.sha }}
+          AIKIT_BRANCH: ${{ github.head_ref }}
+          AIKIT_REPO: ${{ github.repository }}
+          AIKIT_GATE_ALLOW_TEST_CHANGES: ${{ contains(github.event.pull_request.labels.*.name, 'aikit:allow-test-changes') && '1' || '0' }}
+        run: node scripts/aikit-gate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aikit-evidence
+          path: evidence.json
+          if-no-files-found: error

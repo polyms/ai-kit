@@ -94,7 +94,8 @@ export const WORK_SKILL_PATHS = {
 } as const
 
 export const PORTABLE_SKILL_STANDARD = 'docs/agents/portable-skills.md'
-const REVIEW_FIX_PATHS = ['docs/agents/review-fix-protocol.md', 'docs/agents/evidence-schema.md'] as const
+const EVIDENCE_PATHS = ['docs/agents/evidence-schema.md', 'docs/agents/ci-gate.md'] as const
+const REVIEW_FIX_PATHS = ['docs/agents/review-fix-protocol.md', ...EVIDENCE_PATHS] as const
 
 export const ENGINEERING_SKILL_PATHS = {
   impact: ['skills/impact/SKILL.md'],
@@ -146,6 +147,10 @@ export const ENGINEERING_SKILL_PATHS = {
   'setup': [
     'skills/setup/SKILL.md',
     'skills/setup/execution-profile.md',
+    ...EVIDENCE_PATHS,
+    'templates/ci/aikit-gate.mjs',
+    'templates/ci/aikit-gate.github.yml',
+    'templates/ci/aikit-gate.gitlab-ci.yml',
     'docs/agents/knowledge.md',
     'docs/agents/ops-cms-mcp.md',
     'skills/setup/language.md',

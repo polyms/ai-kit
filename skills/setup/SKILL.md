@@ -222,6 +222,10 @@ actually available; never record credentials or assume preferences work for ever
 read-only access where possible. Reuse existing choices and ask only material unknowns; mark other
 entries Unknown. An explicit setup update may change only K without revisiting A–J.
 
+Detect the CI provider from existing pipeline files and repository remotes. Confirm ambiguous choices,
+full suite and related-test commands, and who can approve test changes. Include the
+[CI gate](../../docs/agents/ci-gate.md) files and runtime prerequisites in the setup preview.
+
 **Completion criterion:** For full setup, execution profile choices and unknowns recorded;
 Documentation language confirmed; all seven triage role mappings confirmed;
 issue tracker, domain layout, artifact paths, triage labels, design paths, voice choice (No or Yes +
@@ -266,6 +270,18 @@ For initial/full setup or an evidence setup update, create the root `.gitignore`
 Append `/.aikit/evidence.json` on its own line only if neither that line nor `.aikit/evidence.json`
 exists. Preserve existing entries. Verify the path is ignored and untracked. Report conflicts
 or tracked evidence as blocked without changing the index.
+
+For authorized full or CI setup, copy `templates/ci/aikit-gate.mjs` to `scripts/aikit-gate.mjs`.
+Use the kit source or selected pack. Preserve custom steps and avoid duplicate jobs or includes.
+
+- GitHub Actions — copy `templates/ci/aikit-gate.github.yml` to `.github/workflows/aikit-gate.yml`.
+- GitLab CI — copy `templates/ci/aikit-gate.gitlab-ci.yml` to `aikit-gate.gitlab-ci.yml` and add the
+  local include to `.gitlab-ci.yml` per the gate guide.
+- Other providers — call the same script with base and head, then retain evidence even on failure.
+
+Adapt runtime setup to the confirmed stack. Verify written paths and report missing prerequisites.
+Only a repository admin can require the GitHub status check via branch protection or rulesets, or
+enable GitLab **Pipelines must succeed**. Setup cannot enforce these settings.
 
 **Pick config file:** edit existing `CLAUDE.md` or `AGENTS.md`; if neither exists, ask which to create. Never
 create both.
