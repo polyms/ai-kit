@@ -34,8 +34,9 @@ Ship production code from specs. Read `CONTEXT.md` and relevant ADRs before touc
   reference: [tdd-guide.md](tdd-guide.md), [solution-ladder.md](solution-ladder.md)
 - Touch untested shipping code → [characterization.md](characterization.md) before
   red-green (Implement step 3b / Debug)
-- Bug / regression → [Debug workflow](#debug-workflow);
-  reference: [debug-loop.md](debug-loop.md)
+- Bug / regression with clear expected behavior, a confirmed reproduction and a verified cause →
+  [Small Fix](#small-fix) if the current behavior at the affected interface is already covered.
+  Otherwise use [Debug workflow](#debug-workflow).
 - Branch / PR review → **`code-review`** (pre-merge gate, not red-green loop)
 
 ## UI locators
@@ -262,6 +263,24 @@ Name the higher-priority one when both `/docs` and `/e2e` could apply; two only 
 genuinely apply (each with when). When blocked: single escalate to the owner of the blocking gate.
 
 **Completion criterion:** `## Next Step` names one preferred next action (two max with when/why).
+
+## Small Fix
+
+Use only for an authorized, bounded bug fix when scope and expected behavior are settled, the
+failure and cause are confirmed at an existing public interface, and tests already capture the
+relevant current behavior. Judge by impact, not diff size. Use the full Debug workflow when the
+cause is uncertain, existing behavior lacks coverage, or the fix changes a cross-module contract
+or a high-impact surface (such as payments, permissions, or data integrity). If a material
+behavior choice is unresolved, ask only that question before editing the affected code.
+
+1. At the existing interface, run or add a focused regression check and confirm it fails for
+   the reported reason before changing production code.
+2. Fix only the confirmed cause. Keep nearby code, comments, and formatting unchanged unless
+   required by the fix. If the evidence no longer supports the cause, return to Debug.
+3. Re-run the regression and relevant existing checks in the matching checkout, then inspect the
+   complete diff. Apply the relevant [ship checks](#5-ship-checklist) and required review/handoff;
+   the small-fix route does not waive test, UI, policy, or review gates. Report observed results
+   and flag anything not run. Do not force a PRD or a ranked hypothesis list for this route.
 
 ## Debug Workflow
 
