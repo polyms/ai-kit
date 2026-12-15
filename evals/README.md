@@ -42,6 +42,11 @@ establish model correctness or real integration behavior. Use the ordinary
 See [manual reflection scenarios](reflection/README.md) for fifteen synthetic host-client cases.
 They are structurally checked in the skill-pack suite, not part of the paired runner; no real writes.
 
+## Small Fix workflow pilot
+
+See the [manual native-client pilot](dev-small-fix/README.md) for three synthetic coding cases
+scored from actual diffs and test traces. It is separate from this runner.
+
 ## Memory Protocol pilot
 
 See [Memory Protocol evaluation](memory/README.md) for 18 paired host-agent memory scenarios.
