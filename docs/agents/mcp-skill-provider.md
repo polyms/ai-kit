@@ -288,7 +288,8 @@ The initial expansion was merged in [PR #3](https://github.com/polyms/ai-kit/pul
 V0.2 production smoke tests passed for all thirteen packs and selective retrieval; unit tests and
 comparative skill evaluations were not executed in the authoring session.
 
-Next: review the diff; run targeted and full tests/build; merge and deploy; verify full-pack and
+Next: review the diff; run related tests locally and full tests/build in PR/MR CI on the exact
+commit; merge and deploy; verify full-pack and
 selective retrieval; run the evaluation fixtures with representative clients. Keep the landing-site
 catalog and remaining legacy dependencies as explicit follow-ups. No compatibility claims for untested
 clients.

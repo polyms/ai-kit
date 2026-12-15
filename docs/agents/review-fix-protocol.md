@@ -45,16 +45,20 @@ material missing evidence or permissions block the affected action.
 1. Run a fresh `code-review` on the entire in-scope change set against the pinned comparison base
    and original requirements. Do not merely recheck the previous fixes. Include regression,
    security and scope risks in the applicable axes. Assign stable IDs to actionable findings.
-2. Run the applicable verification gates on the reviewed snapshot when matching evidence is
+2. Run the applicable local checks on the reviewed snapshot when matching evidence is
    missing. A failed check becomes a finding even if the review is clean. Validate findings
    against actual evidence. Fix confirmed, in-scope blockers and actionable suggestions through
    `dev`; do not chase cosmetic nits, speculative improvements or rejected
    findings. Record why any remaining finding is deferred, rejected or blocked. Escalate
    decisions that would change scope; do not silently mark them resolved.
-3. Run affected verification after each fix batch and the required full gate set before readiness.
-   Use actual commands or matching authorized CI evidence; missing execution or stale evidence
+3. After each fix batch and at task end, run only tests related to changed files. Record the
+   command, scope and exit code. If selection is unreliable, record `NOT_RUN` with the reason
+   and defer to CI. Fast per-file lint and type checks are optional. Never run the full suite
+   in the dev session. Report it as `NOT_RUN (CI)`. Local results provide review evidence only.
+   PR/MR CI on the exact commit is authoritative for the full gate set.
+   Inspect actual results because missing execution or stale evidence
    is not a pass.
-   Carry failed checks into the next review and fix batch. If a check is pending or unavailable,
+   Carry failed checks into the next review and fix batch. If a required local check is unavailable,
    continue independent in-scope work; report incomplete if the gate cannot be verified in this run.
 4. Refresh the entire comparison and repeat the review on the changed snapshot. A fix or a green
    test alone never completes the loop. Continue without asking for approval again for fixes
@@ -76,10 +80,12 @@ If the final comparison is empty, report no remaining changes and distinguish a 
 from a reverted or incomplete implementation; never claim the requested behavior was delivered
 without evidence.
 
-- **Ready for approval:** Fresh review of the final snapshot completed, no confirmed actionable
-  in-scope findings remain, and every required gate passes on that snapshot (or has an explicit,
-  justified not-applicable disposition). Missing required review evidence is not clean.
-- **Blocked / incomplete:** A required gate is failed, unknown or unverified; findings remain,
+- **Locally ready for review:** Fresh review of the final snapshot completed, no confirmed actionable
+  in-scope findings remain, and required local checks pass. Include related-test evidence or a
+  justified selection gap. Report CI status separately.
+- **Ready for approval:** Local review is complete and PR/MR CI confirms all required gates
+  on the exact commit. Pending CI leaves approval readiness unverified.
+- **Blocked / incomplete:** A required local check is failed, unknown or unverified, findings remain,
   the scope needs approval, or the loop budget is exhausted before readiness. Report the reason.
 - A clean result is not authorization to merge or deploy. No required review or verification gate
   may be downgraded to achieve readiness. Do not claim independent review if performed inline.

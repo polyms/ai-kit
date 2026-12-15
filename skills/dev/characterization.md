@@ -26,12 +26,12 @@ Does **not** fire: new vertical slice on a new seam; pure docs; one-line copy.
    assertions; unintended fails → regression, revert or fix.
 5. Behavior meant to stay the same → characterization still PASS.
 
-## WRITE delta · RUN full suite
+## WRITE delta · RUN related tests
 
 - **WRITE** new tests only for the delta (+ characterization of the touched area).
-- **RUN** the whole automated suite already in the repo (or the package/workspace
-  that owns the change) before declaring the slice done — green full suite is the
-  proof that untouched callers stayed intact.
+- **RUN** only tests related to changed files at task end per the [ship checklist](SKILL.md#5-ship-checklist).
+  If selection is unreliable, record `NOT_RUN` with the reason and defer to CI.
+  Never fall back to the full suite in the dev session.
 
 Do not retrofit characterization for the entire codebase in one pass.
 
@@ -45,6 +45,5 @@ Do not retrofit characterization for the entire codebase in one pass.
 
 ## Completion criterion
 
-Characterization at the touched seam PASSed before the first production edit;
-intentional assertion updates listed; full suite (WRITE-delta / RUN-all) green or
-gap documented.
+Characterization passed before the first production edit. List intentional assertion changes,
+record related-test results or the reason for `NOT_RUN`, and report the full suite as `NOT_RUN (CI)`.

@@ -189,9 +189,8 @@ One vertical slice at a time — see [tdd-guide.md](tdd-guide.md):
 3. Repeat for next slice
 4. Refactor only after green (not during the loop)
 
-**Completion criterion:** All acceptance criteria covered; tests pass on disk (see ship
-**Disk gate**); no speculative code; WRITE-delta / RUN-all per
-[characterization.md](characterization.md) when that branch fired.
+**Completion criterion:** Tests for the slice pass and cover all acceptance criteria; no speculative code.
+Keep changes scoped to the slice and follow [characterization.md](characterization.md) for legacy changes.
 
 ### 4b. Status (multi-slice only)
 
@@ -216,11 +215,17 @@ prerequisite still blocks the affected action.
 - [ ] Accessibility considered (labels, focus, contrast)
 - [ ] No secrets or credentials in code
 - [ ] Conventional commit ready
-- [ ] **Disk gate** — re-run the **gate-deciding** test/typecheck (and build if that is the
-      ship gate) in the matching checkout yourself, or inspect authorized matching CI evidence; read real exit code/logs. A sub-agent or prior turn saying
-      "green" is not enough — see [invocation.md](../../docs/agents/invocation.md)
-      (**Verification after delegation**). Skip only for diffs with no runnable gate
-      (e.g. docs-only).
+- [ ] **Disk gate** — at task end, run only tests related to the changed files in the current checkout.
+      Prefer the repository execution profile's related-test command. Otherwise use the stack's selector
+      with a nonempty file or package list, for example
+      `vitest related <files> --run`, `jest --findRelatedTests <files>`, `pytest-testmon` or a mapped list
+      of pytest test files, or `go test ./pkg/changed/...` scoped to changed packages only.
+      Record the command, scope and actual exit code per
+      [Verification after delegation](../../docs/agents/invocation.md#verification-after-delegation).
+      If selection is unreliable, record related tests as `NOT_RUN` with the reason and defer to CI.
+      Fast lint and type checks on touched files are optional.
+      Never run the full suite in a dev session. Report it as `NOT_RUN (CI)`.
+      Local results are review evidence only. PR/MR CI on the exact commit decides the full gate set.
 - [ ] **Scope self-check** — fill [scope-self-check.md](scope-self-check.md); shrink
       any line that fails the pass rule (incl. **Colocate** / single-call helpers/utils)
       before declaring done
@@ -233,9 +238,8 @@ prerequisite still blocks the affected action.
       `references/features/` file in this PR, including changed scopes and selectors in `Driving it`.
       Do not start a seed or run `/build-feature-map`.
 
-**Completion criterion:** Every required ship gate verified; a policy-permitted exception to a
-nonmandatory check is recorded separately from a pass. Disk gate exit code recorded
-(or docs-only skip); scope self-check filled; diff passes the line-by-line pass rule.
+**Completion criterion:** Required local checks pass. Record related-test results or the reason for
+`NOT_RUN` separately from passes. Complete the scope self-check and apply the line-by-line pass rule.
 
 ### 6. Handoff
 
@@ -250,12 +254,12 @@ ship checklist — prefer **exactly one**:
 - `/code-review` — only if required review remains and the host cannot execute it in this run;
   provide the exact snapshot, specification or assumptions, and actual test evidence. Mark review
   incomplete. When the protocol completes, report readiness for approval, not merge authorization.
-- Ship / done — implementation checks passed and no applicable review or other gate remains
+- Dev session done — local checks and required review complete, with CI status reported separately
 - `/docs` — public integrator surface (API, MCP, CLI) just shipped
 - `/e2e` — critical browser journey needs CI coverage (not a substitute for seam TDD)
 
-Run the protocol when source changes are reviewable; required implementation and verification
-checks must pass before readiness. If browser coverage or another prerequisite cannot be completed,
+Run the protocol when source changes are reviewable. Required local checks must pass before
+local readiness. If browser coverage or another prerequisite cannot be completed,
 report that gate as blocked while continuing independent in-scope fixes. Do not force a full
 review for a trivial change when policy and user scope do not require it, and do not skip a required review.
 Name the higher-priority one when both `/docs` and `/e2e` could apply; two only if both surfaces
@@ -276,7 +280,8 @@ genuinely apply (each with when). When blocked: single escalate to the owner of 
 6. Fix + regression test at correct seam. Apply [UI locators](#ui-locators) when the fix adds
    or changes controls or form fields.
 7. Cleanup debug logs; state hypothesis in commit message
-8. **Disk gate** — run the gate-deciding command in the matching workspace or verify authorized matching CI evidence (same rule as Implement ship)
+8. **Disk gate** — run only tests related to changed files and report results or skips per the
+   [ship checklist](#5-ship-checklist). Report the full suite as `NOT_RUN (CI)`.
 9. Run [scope-self-check.md](scope-self-check.md) — bug-fix diffs stay minimal; list
    cleanup temptations as follow-ups, do not sneak them in
 

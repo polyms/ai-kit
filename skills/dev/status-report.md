@@ -26,8 +26,8 @@ after each green slice, and before ship checklist.
 
 ### Quality gates
 
-- Disk gate (gate-deciding cmd re-run): [pending / exit 0 + note]
-- Tests: [green / red — which]
+- Disk gate (related tests only) — [pending / scope, command and exit code / NOT_RUN with reason]
+- Full suite — `NOT_RUN (CI)`
 - Characterization (if legacy touch): [n/a / PASS before edit]
 - Scope self-check: [pending / filled]
 - Visual ship (UI): [n/a / pending / passed + evidence]

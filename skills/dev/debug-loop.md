@@ -93,7 +93,8 @@ No correct seam → document the architectural gap.
 
 - [ ] Original repro no longer reproduces
 - [ ] Regression test passes (or seam gap documented)
-- [ ] Gate-deciding command re-run on disk — exit code read (not a prior "green" report)
-- [ ] Full suite RUN when characterization / WRITE-delta branch fired
+- [ ] Run only tests related to changed files per the [ship checklist](SKILL.md#5-ship-checklist).
+      Record the exit code or, if selection is unreliable, `NOT_RUN` with the reason and defer to CI.
+- [ ] Leave the full suite to CI and report `NOT_RUN (CI)`, including after characterization.
 - [ ] All `[DEBUG-...]` removed
 - [ ] Hypothesis stated in commit message
