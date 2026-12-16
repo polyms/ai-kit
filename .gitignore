@@ -157,6 +157,7 @@ vite.config.ts.timestamp-*
 
 # Local skill evaluation reports
 /evals/results/
+/.aikit/evidence.json
 
 # Generated immutable skill delivery assets
 /apps/landing/public/skill-bundles/

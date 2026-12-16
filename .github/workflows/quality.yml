@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: '24'
       - name: Run isolated verification regression tests
-        run: node --test scripts/verify-skill-release.test.mjs evals/report.test.mjs
+        run: node --test scripts/verify-skill-release.test.mjs scripts/aikit-gate.test.mjs evals/report.test.mjs

@@ -94,7 +94,8 @@ export const WORK_SKILL_PATHS = {
 } as const
 
 export const PORTABLE_SKILL_STANDARD = 'docs/agents/portable-skills.md'
-const REVIEW_FIX_PROTOCOL = 'docs/agents/review-fix-protocol.md'
+const EVIDENCE_PATHS = ['docs/agents/evidence-schema.md', 'docs/agents/ci-gate.md'] as const
+const REVIEW_FIX_PATHS = ['docs/agents/review-fix-protocol.md', ...EVIDENCE_PATHS] as const
 
 export const ENGINEERING_SKILL_PATHS = {
   impact: ['skills/impact/SKILL.md'],
@@ -134,7 +135,7 @@ export const ENGINEERING_SKILL_PATHS = {
     'skills/code-review/SKILL.md',
     'skills/code-review/standards-baseline.md',
     'skills/code-review/simplify-baseline.md',
-    REVIEW_FIX_PROTOCOL,
+    ...REVIEW_FIX_PATHS,
   ],
   'devops': [
     'skills/devops/SKILL.md',
@@ -146,6 +147,10 @@ export const ENGINEERING_SKILL_PATHS = {
   'setup': [
     'skills/setup/SKILL.md',
     'skills/setup/execution-profile.md',
+    ...EVIDENCE_PATHS,
+    'templates/ci/aikit-gate.mjs',
+    'templates/ci/aikit-gate.github.yml',
+    'templates/ci/aikit-gate.gitlab-ci.yml',
     'docs/agents/knowledge.md',
     'docs/agents/ops-cms-mcp.md',
     'skills/setup/language.md',
@@ -180,7 +185,7 @@ export const ENGINEERING_SKILL_PATHS = {
   ],
   'dev': [
     'skills/dev/SKILL.md',
-    REVIEW_FIX_PROTOCOL,
+    ...REVIEW_FIX_PATHS,
     'skills/dev/tdd-guide.md',
     'skills/dev/solution-ladder.md',
     'skills/dev/characterization.md',
@@ -222,7 +227,7 @@ const MANUAL_ENGINEERING_SKILLS: readonly EngineeringSkillName[] = ['setup', 'cr
 export type WorkSkillName = keyof typeof WORK_SKILL_PATHS
 
 export const WORK_REFERENCE_PATHS: Partial<Record<WorkSkillName, readonly string[]>> = {
-  polish: ['docs/agents/client-compatibility.md', PORTABLE_SKILL_STANDARD, REVIEW_FIX_PROTOCOL],
+  polish: ['docs/agents/client-compatibility.md', PORTABLE_SKILL_STANDARD, ...REVIEW_FIX_PATHS],
   docs: [...DOCS_REFERENCE_PATHS, PORTABLE_SKILL_STANDARD],
   research: ['docs/agents/client-compatibility.md', PORTABLE_SKILL_STANDARD],
   business: ['docs/agents/client-compatibility.md', PORTABLE_SKILL_STANDARD],
